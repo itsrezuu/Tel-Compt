@@ -1,17 +1,19 @@
 <?php
 
+use App\Http\Controllers\AdminHima\KontenController;
 use App\Http\Controllers\AdminHima\LombaController;
 use App\Http\Controllers\AdminHima\VerifikasiPrestasiController;
-use App\Http\Controllers\AdminHima\KontenController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Dosen\DashboardController;
-use App\Http\Controllers\Dosen\RiwayatController;
 use App\Http\Controllers\Dosen\ProfilKeahlianController;
+use App\Http\Controllers\Dosen\RiwayatController;
+use App\Http\Controllers\Mahasiswa\BerandaController;
 use App\Http\Controllers\Mahasiswa\LombaController as MahasiswaLombaController;
-use App\Http\Controllers\Mahasiswa\PrestasiController as MahasiswaPrestasiController;
 use App\Http\Controllers\Mahasiswa\LombaSayaController;
-use App\Http\Controllers\Mahasiswa\RiwayatAktivitasController;
 use App\Http\Controllers\Mahasiswa\PengetahuanPrestasiController;
+use App\Http\Controllers\Mahasiswa\PrestasiController as MahasiswaPrestasiController;
+use App\Http\Controllers\Mahasiswa\ProfilController;
+use App\Http\Controllers\Mahasiswa\RiwayatAktivitasController;
 use App\Http\Controllers\NotificationController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -104,7 +106,6 @@ Route::middleware('auth')->group(function () {
         ->name('mahasiswa.prestasi.berkas');
 });
 
-
 Route::prefix('dosen')->name('dosen.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
@@ -119,11 +120,13 @@ Route::prefix('dosen')->name('dosen.')->group(function () {
         ->name('riwayat');
 });
 
-
 Route::prefix('mahasiswa')
     ->name('mahasiswa.')
     ->middleware('auth')
     ->group(function () {
+        Route::get('/beranda', [BerandaController::class, 'index'])
+            ->name('beranda');
+
         // Katalog lomba
         Route::get('/lomba', [MahasiswaLombaController::class, 'index'])
             ->name('lomba.index');
@@ -139,10 +142,10 @@ Route::prefix('mahasiswa')
             ->name('lomba-saya.index');
 
         // Profil dan minat mahasiswa
-        Route::get('/profil', [\App\Http\Controllers\Mahasiswa\ProfilController::class, 'index'])
+        Route::get('/profil', [ProfilController::class, 'index'])
             ->name('profil.index');
 
-        Route::put('/profil', [\App\Http\Controllers\Mahasiswa\ProfilController::class, 'update'])
+        Route::put('/profil', [ProfilController::class, 'update'])
             ->name('profil.update');
 
         // Riwayat aktivitas mahasiswa
@@ -185,7 +188,7 @@ if (app()->environment('local')) {
         Auth::login($user);
 
         return redirect(match ($role) {
-            'mahasiswa' => route('mahasiswa.profil.index'),
+            'mahasiswa' => route('mahasiswa.beranda'),
             'dosen' => route('dosen.bimbingan.index'),
             'admin' => route('admin-hima.notifikasi.index'),
         });

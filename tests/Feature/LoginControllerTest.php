@@ -54,7 +54,7 @@ it('signs in demo accounts and redirects each role to its own area', function (s
         ->assertSee('onclick="return confirm(\'Yakin ingin keluar?\')"', false);
     expect($user->role)->toBe($role);
 })->with([
-    'Mahasiswa' => ['nadia@student.telkomuniversity.ac.id', 'mahasiswa', '/bimbingan'],
+    'Mahasiswa' => ['nadia@student.telkomuniversity.ac.id', 'mahasiswa', '/mahasiswa/beranda'],
     'Admin HIMA' => ['adminhima@student.telkomuniversity.ac.id', 'admin', '/admin-hima/notifikasi'],
     'Dosen' => ['dimasarunika@telkomuniversity.ac.id', 'dosen', '/dosen/permintaan-bimbingan'],
 ]);

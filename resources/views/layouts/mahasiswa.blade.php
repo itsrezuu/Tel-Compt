@@ -141,6 +141,24 @@
             border: 0;
         }
         .bell:hover { background: var(--page); color: var(--ink); }
+        .bell { position: relative; }
+        .notification-dot {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border: 2px solid var(--surface);
+            border-radius: 999px;
+            background: #e14b61;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 1;
+        }
         .bell svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .profile { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
         .avatar {
@@ -184,7 +202,7 @@
     $menus = [
         [
             'label' => 'Beranda',
-            'href' => url('/mahasiswa/beranda'),
+            'href' => route('mahasiswa.beranda'),
             'match' => 'mahasiswa/beranda*',
             'icon' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
         ],
@@ -250,12 +268,14 @@
         ],
     ];
 
-    $userName = auth()->user()->name ?? 'Nadia Pramesti';
+    $user = auth()->user();
+    $userName = $user?->name ?? 'Mahasiswa';
+    $programStudiDisplay = $programStudiLabel ?? ($user?->program_studi ?: 'Program studi belum diatur');
     $initials = collect(explode(' ', trim($userName)))
         ->filter()
         ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
         ->take(2)
-        ->implode('') ?: 'NP';
+        ->implode('') ?: 'M';
     $unread = $unreadNotifications ?? 0;
 @endphp
 
@@ -283,7 +303,7 @@
     <div class="sidebar-footer">
         <div class="name">{{ $userName }}</div>
         <div class="meta">
-            Sistem Informasi ·
+            {{ $programStudiDisplay }} ·
             <form method="POST" action="{{ route('logout') }}" style="display:inline">
                 @csrf
                 <button type="submit" class="logout-btn" onclick="return confirm('Yakin ingin keluar?')">Keluar</button>
