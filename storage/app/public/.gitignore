@@ -1,2 +1,6 @@
 *
 !.gitignore
+!foto-profil/
+foto-profil/*
+!foto-profil/dosen-ai/
+!foto-profil/dosen-ai/*.jpg

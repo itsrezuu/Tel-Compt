@@ -4,8 +4,8 @@ use App\Models\Bimbingan;
 use App\Models\Konsultasi;
 use App\Models\Lomba;
 use App\Models\PengajuanPrestasi;
-use App\Models\UsulanLomba;
 use App\Models\User;
+use App\Models\UsulanLomba;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 
@@ -213,7 +213,7 @@ it('only evaluates lecturers and never the kaprodi', function (): void {
 
     $this->actingAs(dasborUser('kaprodi'))->get(route('kaprodi.aktivitas.index'))
         ->assertOk()
-        ->assertSee('Dimas Arunika')
+        ->assertSee('Dimas Arunika, S.Kom., M.Kom.')
         ->assertViewHas('ringkasan', fn ($ringkasan): bool => $ringkasan->count() === 1);
 });
 
@@ -275,7 +275,7 @@ it('shows the lecturer detail with the activity list and 404s for a non lecturer
 
     $this->get(route('kaprodi.aktivitas.show', $dosen))
         ->assertOk()
-        ->assertSee('Detail aktivitas · Dimas Arunika')
+        ->assertSee('Detail aktivitas · Dimas Arunika, S.Kom., M.Kom.')
         ->assertSee($konsultasi->kode)
         ->assertSee($bimbingan->kode)
         ->assertSee('Kembali ke aktivitas dosen');

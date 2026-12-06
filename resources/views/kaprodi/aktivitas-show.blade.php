@@ -1,5 +1,6 @@
 @extends('layouts.kaprodi')
 @use('App\Models\Bimbingan')
+@use('App\Support\LecturerProfilePhoto')
 
 @section('title', 'Detail Aktivitas')
 @section('page_title', 'Detail Aktivitas')
@@ -11,6 +12,7 @@
 @php
     $inisial = collect(explode(' ', $nama))->filter()->take(2)->map(fn ($k) => mb_strtoupper(mb_substr($k, 0, 1)))->implode('');
     $maksMinggu = max(1, collect($mingguan)->max('jumlah'));
+    $photoUrl = LecturerProfilePhoto::urlFor($dosen);
 @endphp
 
 @section('content')
@@ -25,8 +27,8 @@
     <section class="dsh-card">
         <div class="dsh-profile">
             <div class="dsh-avatar">
-                @if ($dosen->foto_profil)
-                    <img src="{{ asset('storage/'.$dosen->foto_profil) }}" alt="Foto {{ $nama }}">
+                @if ($photoUrl)
+                    <img src="{{ $photoUrl }}" alt="Foto {{ $nama }}">
                 @else
                     {{ $inisial }}
                 @endif

@@ -2,13 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\Bimbingan;
 use App\Models\BidangKeahlian;
+use App\Models\Bimbingan;
 use App\Models\Konsultasi;
 use App\Models\Lomba;
 use App\Models\PengajuanPrestasi;
-use App\Models\UsulanLomba;
 use App\Models\User;
+use App\Models\UsulanLomba;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
@@ -30,20 +30,26 @@ class DasborDemoSeeder extends Seeder
         }
 
         $nadia = User::where('email', 'nadia@student.telkomuniversity.ac.id')->first();
-        $dimas = User::where('email', 'dimas.arunika@telkomuniversity.ac.id')->first();
-        $laras = User::where('email', 'laras.senandika@telkomuniversity.ac.id')->first();
+        $dimas = User::where('email', 'dimasarunika@telkomuniversity.ac.id')->first();
+        $laras = User::where('email', 'larassenandika@telkomuniversity.ac.id')->first();
+        $agus = User::query()->where([
+            'email' => 'agussantoso@telkomuniversity.ac.id',
+            'name' => 'Agus Santoso, S.Kom., M.Kom.',
+            'role' => 'dosen',
+            'nim_nip' => '20990003',
+        ])->first();
 
-        if (! $nadia || ! $dimas || ! $laras) {
+        if (! $nadia || ! $dimas || ! $laras || ! $agus) {
             $this->command?->warn('Jalankan UserDemoSeeder dulu: php artisan db:seed --class=UserDemoSeeder');
 
             return;
         }
 
-        [, $bayu, $raka, $sinta] = $this->akunTambahan();
+        [, $raka, $sinta] = $this->akunTambahan();
         $this->tagKeahlian($dimas, $laras);
 
         $mahasiswa = [$nadia, $raka, $sinta];
-        $dosen = [$dimas, $laras, $bayu];
+        $dosen = [$dimas, $laras, $agus];
 
         // Konsultasi + bimbingan tersebar di bulan ini dan bulan lalu.
         // [dosen, hari lalu dibuat, jam sampai direspons (null = belum), status]
@@ -118,7 +124,7 @@ class DasborDemoSeeder extends Seeder
     }
 
     /**
-     * @return array{0: User, 1: User, 2: User, 3: User}
+     * @return array{0: User, 1: User, 2: User}
      */
     private function akunTambahan(): array
     {
@@ -130,14 +136,13 @@ class DasborDemoSeeder extends Seeder
 
             return [
                 $buat('kaprodi@telkomuniversity.ac.id', 'Akun Kaprodi', 'kaprodi', 'KAPRODI01'),
-                $buat('bayu.aksara@telkomuniversity.ac.id', 'Bayu Aksara, M.Kom.', 'dosen', '20990003'),
                 $buat('raka@student.telkomuniversity.ac.id', 'Raka Bimantara', 'mahasiswa', '1301260002'),
                 $buat('sinta@student.telkomuniversity.ac.id', 'Sinta Kinasih', 'mahasiswa', '1301260003'),
             ];
         });
     }
 
-    /** Dimas dan Laras punya tag keahlian; Bayu sengaja dikosongkan (contoh "belum lengkap"). */
+    /** Dimas dan Laras punya tag keahlian; Agus sengaja dikosongkan (contoh "belum lengkap"). */
     private function tagKeahlian(User $dimas, User $laras): void
     {
         $ambil = fn (string ...$nama): array => collect($nama)

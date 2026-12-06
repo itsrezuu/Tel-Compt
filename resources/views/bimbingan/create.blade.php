@@ -44,8 +44,9 @@
             @endif
 
             @php
+                $selectedDosenId = old('dosen_id', $selectedDosenId);
                 $selectedDosen = collect($dosenList)->first(
-                    fn ($dosen) => (string) $dosen->getKey() === (string) old('dosen_id')
+                    fn ($dosen) => (string) $dosen->getKey() === (string) $selectedDosenId
                 );
             @endphp
             <div class="bm-field">
@@ -64,7 +65,7 @@
                         <div id="dosen_options" class="bm-lecturer-options" role="listbox" aria-label="Daftar dosen">
                             @foreach ($dosenList as $dosen)
                                 <button type="button" class="bm-lecturer-option" role="option"
-                                        aria-selected="{{ (string) old('dosen_id') === (string) $dosen->getKey() ? 'true' : 'false' }}"
+                                        aria-selected="{{ (string) $selectedDosenId === (string) $dosen->getKey() ? 'true' : 'false' }}"
                                         data-lecturer-option data-value="{{ $dosen->getKey() }}">{{ $dosen->name }}</button>
                             @endforeach
                         </div>
@@ -73,7 +74,7 @@
                     <select id="dosen_id" name="dosen_id" class="bm-visually-hidden" tabindex="-1" aria-hidden="true">
                         <option value="">Pilih dosen</option>
                         @foreach ($dosenList as $dosen)
-                            <option value="{{ $dosen->getKey() }}" @selected(old('dosen_id') == $dosen->getKey())>{{ $dosen->name }}</option>
+                            <option value="{{ $dosen->getKey() }}" @selected($selectedDosenId == $dosen->getKey())>{{ $dosen->name }}</option>
                         @endforeach
                     </select>
                 </div>

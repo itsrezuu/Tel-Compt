@@ -451,10 +451,8 @@
 
     $userName = $currentUser->name ?? 'Akun Kaprodi';
 
-    $profilePhoto = $currentUser->foto_profil ?? null;
-
-    $photoUrl = $profilePhoto
-        ? asset('storage/' . $profilePhoto)
+    $photoUrl = $currentUser instanceof \App\Models\User
+        ? \App\Support\LecturerProfilePhoto::urlFor($currentUser)
         : null;
 
     $initials = collect(explode(' ', trim($userName)))

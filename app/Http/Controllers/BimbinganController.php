@@ -7,6 +7,7 @@ use App\Models\Konsultasi;
 use App\Models\Lomba;
 use App\Models\User;
 use App\Notifications\ActivityNotification;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,9 +29,31 @@ class BimbinganController extends Controller
             ->latest()
             ->latest('bimbingan_id')
             ->get();
+        $validated = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+        ]);
+        $search = trim($validated['q'] ?? '');
+        $lecturerQuery = User::query()
+            ->whereIn('role', ['dosen', 'kaprodi'])
+            ->with('keahlian')
+            ->select(['id', 'name', 'role', 'nim_nip', 'program_studi', 'deskripsi_keahlian', 'foto_profil']);
+
+        if ($search !== '') {
+            $pattern = '%'.$search.'%';
+            $lecturerQuery->where(function (Builder $query) use ($pattern): void {
+                $query->whereLike('name', $pattern)
+                    ->orWhereHas('keahlian', function (Builder $keahlianQuery) use ($pattern): void {
+                        $keahlianQuery->whereLike('bidang_keahlian.nama_bidang', $pattern);
+                    });
+            });
+        }
+
+        $lecturers = $lecturerQuery->orderBy('name')
+            ->paginate(12)
+            ->withQueryString();
         $adaLombaTersedia = $this->lombaOptions($mahasiswaId) !== [];
 
-        return view('bimbingan.index', compact('items', 'adaLombaTersedia'));
+        return view('bimbingan.index', compact('items', 'adaLombaTersedia', 'lecturers', 'search'));
     }
 
     public function show(Request $request, Bimbingan $bimbingan): View
@@ -76,6 +99,10 @@ class BimbinganController extends Controller
             ->whereIn('role', ['dosen', 'kaprodi'])
             ->orderBy('name')
             ->get(['id', 'name']);
+        $requestedDosenId = $request->integer('dosen_id');
+        $selectedDosenId = $dosenList->contains('id', $requestedDosenId)
+            ? $requestedDosenId
+            : null;
         $lombaOptions = $this->lombaOptions((int) $user->getKey());
         $ketuaDefault = trim($user->name.($user->nim_nip ? ' · '.$user->nim_nip : ''));
         $oldMemberIds = array_filter(
@@ -93,7 +120,13 @@ class BimbinganController extends Controller
             ->filter()
             ->values();
 
-        return view('bimbingan.create', compact('dosenList', 'lombaOptions', 'ketuaDefault', 'anggotaTerpilih'));
+        return view('bimbingan.create', compact(
+            'dosenList',
+            'selectedDosenId',
+            'lombaOptions',
+            'ketuaDefault',
+            'anggotaTerpilih',
+        ));
     }
 
     public function store(Request $request): RedirectResponse

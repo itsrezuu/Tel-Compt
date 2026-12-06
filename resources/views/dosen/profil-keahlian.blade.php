@@ -1,4 +1,5 @@
 @extends('layouts.dosen')
+@use('App\Support\LecturerProfilePhoto')
 
 @section('title', 'Profil Keahlian')
 @section('page_title', 'Profil dan Bidang Keahlian')
@@ -318,17 +319,18 @@
                                 ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
                                 ->take(2)
                                 ->implode('') ?: 'D';
+                            $profilePhotoUrl = LecturerProfilePhoto::urlFor($dosen);
                         @endphp
 
-                        <span id="photoInitials" @if ($profilePhoto) hidden @endif>
+                        <span id="photoInitials" @if ($profilePhotoUrl) hidden @endif>
                             {{ $initials }}
                         </span>
 
                         <img
                             id="photoPreview"
-                            src="{{ $profilePhoto ? asset('storage/' . $profilePhoto) : '' }}"
+                            src="{{ $profilePhotoUrl ?? '' }}"
                             alt="Foto profil dosen"
-                            @if (!$profilePhoto) hidden @endif
+                            @if (!$profilePhotoUrl) hidden @endif
                         >
                     </div>
 

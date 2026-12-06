@@ -277,7 +277,7 @@ it('renders the lecturer picker closed initially and restores the selected lectu
         ->assertSee('id="dosen_dropdown" class="bm-lecturer-dropdown" data-lecturer-dropdown hidden', false)
         ->assertSee('name="dosen_id"', false)
         ->assertSee('Ketik minimal 3 karakter untuk memfilter daftar dosen.')
-        ->assertSee('Agus Santoso, M.Kom.')
+        ->assertSee('Agus Santoso, S.Kom., M.Kom.')
         ->assertSee("trigger.addEventListener('focus'", false)
         ->assertSee('term.length >= 3', false)
         ->assertSee('chooseLecturer(option)', false);
@@ -285,10 +285,10 @@ it('renders the lecturer picker closed initially and restores the selected lectu
     $this->withSession(['_old_input' => ['dosen_id' => $selectedLecturer->getKey()]])
         ->get(route('bimbingan.create'))
         ->assertOk()
-        ->assertSee('value="Dimas Arunika, M.Kom."', false)
+        ->assertSee('value="Dimas Arunika, S.Kom., M.Kom."', false)
         ->assertSee('value="'.$selectedLecturer->getKey().'" selected', false)
         ->assertSee('aria-selected="true"', false)
-        ->assertSee('Dimas Arunika, M.Kom.');
+        ->assertSee('Dimas Arunika, S.Kom., M.Kom.');
 });
 
 it('persists the ID of a member returned by search', function (): void {

@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -83,7 +82,7 @@ class AktivitasDosenController extends Controller
 
         return view('kaprodi.aktivitas-show', $periode + [
             'dosen' => $dosen,
-            'nama' => $this->namaRingkas($dosen->name),
+            'nama' => $dosen->name,
             'm' => $metrik,
             'durasi' => $this->formatDurasi($metrik['rata_jam']),
             'tags' => $dosen->keahlian->pluck('nama_bidang'),
@@ -270,7 +269,7 @@ class AktivitasDosenController extends Controller
 
             return [
                 'dosen' => $d,
-                'nama' => $this->namaRingkas($d->name),
+                'nama' => $d->name,
                 'm' => $m,
                 'durasi' => $this->formatDurasi($m['rata_jam']),
                 'keahlian' => $m['tag'] > 0 ? $m['tag'].' tag lengkap' : 'belum diisi',
@@ -302,7 +301,7 @@ class AktivitasDosenController extends Controller
             'bimbingan_otomatis' => (int) $ringkasan->sum('m.bimbingan_otomatis'),
             'rata' => $this->formatDurasi($durasi->isEmpty() ? null : (float) $durasi->avg()),
             'lengkap' => $dosen->count() - $belumLengkap->count(),
-            'belum_lengkap' => $belumLengkap->map(fn (User $d): string => $this->namaRingkas($d->name))->values()->all(),
+            'belum_lengkap' => $belumLengkap->map(fn (User $d): string => $d->name)->values()->all(),
         ];
     }
 
@@ -412,12 +411,6 @@ class AktivitasDosenController extends Controller
                 ];
             })
             ->values();
-    }
-
-    /** Nama tanpa gelar: "Dimas Arunika, M.Kom." menjadi "Dimas Arunika". */
-    private function namaRingkas(string $nama): string
-    {
-        return trim(Str::before($nama, ','));
     }
 
     /** "1,4 hari", "2 hari", "5 jam", atau "-" bila belum ada data. */
