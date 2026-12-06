@@ -118,7 +118,7 @@ class BimbinganController extends Controller
                 'distinct',
                 Rule::exists('users', 'id')->where('role', 'mahasiswa'),
             ],
-            'rencana_kegiatan' => ['required', 'string', 'max:1500'],
+            'rencana_kegiatan' => ['sometimes', 'nullable', 'string', 'max:1500'],
         ], [
             'lomba_id.required' => 'Pilih lomba yang akan diikuti.',
             'lomba_id.exists' => 'Lomba tidak tersedia untuk pengajuan bimbingan.',
@@ -127,6 +127,7 @@ class BimbinganController extends Controller
             'anggota_tim_ids.*.distinct' => 'Anggota tim tidak boleh dipilih lebih dari sekali.',
             'anggota_tim_ids.*.exists' => 'Pilih akun mahasiswa yang terdaftar sebagai anggota tim.',
         ]);
+        $data['rencana_kegiatan'] = (string) ($data['rencana_kegiatan'] ?? '');
         $anggotaTimIds = array_map('intval', $data['anggota_tim_ids']);
         unset($data['anggota_tim_ids']);
 

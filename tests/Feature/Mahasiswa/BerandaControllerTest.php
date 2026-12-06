@@ -199,7 +199,7 @@ it('shows only the signed in student’s real opportunities and progress', funct
     expect($response->getContent())->toContain('Arsip menunggu');
 });
 
-it('shows empty states and profile fallbacks when the student has no activity', function (): void {
+it('shows empty states and omits the profile fallback card when the student has no activity', function (): void {
     $mahasiswa = mahasiswaBerandaUser();
 
     $this->actingAs($mahasiswa)
@@ -207,7 +207,7 @@ it('shows empty states and profile fallbacks when the student has no activity', 
         ->assertOk()
         ->assertSee('Belum ada lomba yang mendekati tenggat')
         ->assertSee('Belum ada pengajuan baru')
-        ->assertSee('Program studi belum diatur');
+        ->assertDontSee("hero-aside");
 });
 
 it('redirects guests and forbids other roles from opening the student dashboard', function (): void {

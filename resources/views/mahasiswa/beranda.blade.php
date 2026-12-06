@@ -18,7 +18,7 @@
         box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 58px rgba(255,255,255,.035);
         pointer-events: none;
     }
-    .hero-copy, .hero-aside { position: relative; z-index: 1; }
+    .hero-copy { position: relative; z-index: 1; }
     .hero-kicker { margin: 0 0 7px; color: #d8d4ff; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .hero-title { margin: 0; color: #fff; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.03em; }
     .hero-description { max-width: 620px; margin: 10px 0 0; color: #e6e3ff; font-size: 14px; }
@@ -33,16 +33,6 @@
     .hero-button.primary { color: #30258c; background: #fff; }
     .hero-button.secondary { color: #fff; border: 1px solid rgba(255,255,255,.38); background: rgba(255,255,255,.08); }
     .hero-button svg, .shortcut-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .hero-aside {
-        width: 205px; flex: 0 0 205px; padding: 17px; border: 1px solid rgba(255,255,255,.2);
-        border-radius: 13px; background: rgba(255,255,255,.1); backdrop-filter: blur(8px);
-    }
-    .hero-aside-label { margin: 0; color: #dedaff; font-size: 11px; }
-    .hero-aside-value { margin: 5px 0 0; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; }
-    .hero-aside-divider { height: 1px; margin: 13px 0; background: rgba(255,255,255,.18); }
-    .hero-aside-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; color: #fff; font-size: 11px; font-weight: 700; }
-    .hero-aside-link:hover { text-decoration: underline; }
-    .hero-aside-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
     .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 13px; }
     .summary-card {
@@ -136,7 +126,6 @@
     @media (max-width: 600px) {
         .beranda { gap: 15px; }
         .beranda-hero { align-items: flex-start; padding: 23px 19px; }
-        .hero-aside { display: none; }
         .hero-title { font-size: 25px; }
         .hero-description { font-size: 12px; }
         .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -174,16 +163,6 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
             </div>
-        </div>
-        <div class="hero-aside">
-            <p class="hero-aside-label">Program studi</p>
-            <p class="hero-aside-value">{{ $programStudiLabel }}</p>
-            <div class="hero-aside-divider"></div>
-            <p class="hero-aside-label">Pusat aktivitas mahasiswa</p>
-            <a href="{{ route('mahasiswa.riwayat.index') }}" class="hero-aside-link">
-                Buka riwayat aktivitas
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
         </div>
     </section>
 

@@ -160,11 +160,6 @@
                 </div>
             </div>
 
-            <div class="bm-field">
-                <label class="bm-label" for="rencana_kegiatan">Rencana kegiatan *</label>
-                <textarea id="rencana_kegiatan" name="rencana_kegiatan" class="bm-textarea" maxlength="1500" required>{{ old('rencana_kegiatan') }}</textarea>
-            </div>
-
             <div class="bm-actions">
                 <button type="submit" class="bm-btn bm-btn-primary" @disabled(empty($lombaOptions))>Kirim permintaan bimbingan</button>
                 <a href="{{ route('bimbingan.index') }}" class="bm-btn bm-btn-ghost">Batal</a>

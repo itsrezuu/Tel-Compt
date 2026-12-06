@@ -8,8 +8,10 @@
             <p class="bm-text">{{ $item->lomba_judul }}</p>
         @endif
         <p class="bm-text">{{ $item->ringkasan_kebutuhan }}</p>
-        <p class="bm-sub">Rencana kegiatan</p>
-        <p class="bm-text">{{ $item->rencana_kegiatan }}</p>
+        @if (filled($item->rencana_kegiatan))
+            <p class="bm-sub">Rencana kegiatan</p>
+            <p class="bm-text">{{ $item->rencana_kegiatan }}</p>
+        @endif
     </section>
 
     <section class="bm-card">

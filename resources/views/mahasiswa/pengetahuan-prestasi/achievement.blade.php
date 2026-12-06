@@ -14,9 +14,6 @@
 .pa-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
 .pa-section h4{margin:0 0 10px;font-size:16px}
 .pa-section p{line-height:1.75;white-space:pre-line}
-.pa-files{display:flex;gap:10px;flex-wrap:wrap}
-.pa-files a{display:inline-flex;min-height:42px;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:7px;font-weight:600}
-.pa-files a:hover{border-color:var(--primary);color:var(--primary)}
 @media(max-width:640px){.pa-card{padding:20px}.pa-card h2{font-size:24px}}
 </style>
 @endpush
@@ -48,17 +45,6 @@
             <p>{{ $pengajuan->pembelajaran_saran }}</p>
         </section>
 
-        <section class="pa-section">
-            <h4>Bukti dan keluaran lomba</h4>
-            <div class="pa-files">
-                <a href="{{ route('mahasiswa.pengetahuan.berkas', [$pengajuan, 'bukti']) }}">
-                    Unduh bukti prestasi
-                </a>
-                <a href="{{ route('mahasiswa.pengetahuan.berkas', [$pengajuan, 'keluaran']) }}">
-                    Unduh keluaran lomba
-                </a>
-            </div>
-        </section>
     </article>
 </div>
 @endsection
