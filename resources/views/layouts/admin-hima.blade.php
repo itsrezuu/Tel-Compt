@@ -244,6 +244,7 @@
 
     {{-- CSS tambahan khusus per halaman --}}
     @stack('styles')
+    @include('partials.static-text-cursor')
 </head>
 <body>
 

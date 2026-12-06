@@ -196,6 +196,7 @@
     </style>
 
     @stack('styles')
+    @include('partials.static-text-cursor')
 </head>
 <body>
 @php

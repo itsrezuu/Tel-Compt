@@ -166,6 +166,7 @@
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
+    @include('partials.static-text-cursor')
 </head>
 <body>
     <div class="page">
