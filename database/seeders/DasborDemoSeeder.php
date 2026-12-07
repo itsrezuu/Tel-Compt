@@ -170,7 +170,6 @@ class DasborDemoSeeder extends Seeder
                 'tanggal_final' => Carbon::now()->addDays($hariTenggat + 14)->toDateString(),
                 'link_pendaftaran' => 'https://contoh.example/lomba-'.($i + 1),
                 'deskripsi' => 'Data contoh.',
-                'jenis_pendampingan' => 'tanpa pendampingan',
                 'status_publikasi' => 'dipublikasikan',
             ]);
         }

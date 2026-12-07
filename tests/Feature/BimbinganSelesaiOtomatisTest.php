@@ -33,7 +33,6 @@ function selesaiOtomatisLomba(array $tanggal): Lomba
         'tingkat' => 'Nasional',
         'tenggat_pendaftaran' => selesaiOtomatisHari(-30),
         'link_pendaftaran' => 'https://contoh.example/lomba',
-        'jenis_pendampingan' => 'tanpa pendampingan',
         'status_publikasi' => 'dipublikasikan',
     ]);
 }

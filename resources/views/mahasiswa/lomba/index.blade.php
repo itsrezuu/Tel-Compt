@@ -10,7 +10,7 @@
 @section('content')
 <div class="katalog">
     <h1 class="page-title">Katalog lomba</h1>
-    <p class="page-sub">Informasi lomba terkurasi. Temukan kategori dan pendampingan yang sesuai.</p>
+    <p class="page-sub">Informasi lomba terkurasi. Temukan kompetisi berdasarkan kategori dan tingkatnya.</p>
 
     <form method="GET" action="{{ route('mahasiswa.lomba.index') }}" class="card filter-card" role="search">
         <div class="search-box">
@@ -38,15 +38,6 @@
                     @endforeach
                 </select>
             </div>
-            <div class="field">
-                <label for="pendampingan">Pendampingan</label>
-                <select id="pendampingan" name="pendampingan">
-                    <option value="">Semua jenis</option>
-                    @foreach ($daftarPendampingan as $nilai => $label)
-                        <option value="{{ $nilai }}" @selected(($filter['pendampingan'] ?? '') === $nilai)>{{ $label }}</option>
-                    @endforeach
-                </select>
-            </div>
         </div>
 
         @if (!empty($filter['urut']))
@@ -63,7 +54,7 @@
         <strong>{{ $daftarLomba->total() }} lomba tersedia</strong>
 
         <form method="GET" action="{{ route('mahasiswa.lomba.index') }}" class="sort-form">
-            @foreach (['q', 'kategori', 'tingkat', 'pendampingan'] as $k)
+            @foreach (['q', 'kategori', 'tingkat'] as $k)
                 @if (!empty($filter[$k]))
                     <input type="hidden" name="{{ $k }}" value="{{ $filter[$k] }}">
                 @endif

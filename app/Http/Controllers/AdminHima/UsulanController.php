@@ -8,12 +8,9 @@ use App\Models\UsulanLomba;
 use App\Notifications\ActivityNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 
 class UsulanController extends Controller
 {
-    private const PENDAMPINGAN = ['tanpa pendampingan', 'konsultasi ringan', 'pembimbing resmi wajib'];
-
     // Aturan data lomba yang dilengkapi admin saat publikasi (sama dengan LombaController)
     private function lombaRules(): array
     {
@@ -26,7 +23,6 @@ class UsulanController extends Controller
             'tenggat_pendaftaran' => ['required', 'date', 'after_or_equal:pendaftaran_dibuka'],
             'batas_pengumpulan' => ['nullable', 'date'],
             'tanggal_final' => ['required', 'date', 'after_or_equal:tenggat_pendaftaran'],
-            'jenis_pendampingan' => ['required', Rule::in(self::PENDAMPINGAN)],
             'link_pendaftaran' => ['required', 'url'],
             'deskripsi' => ['required', 'string'],
         ];

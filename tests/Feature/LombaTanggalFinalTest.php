@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\Lomba;
-use App\Models\UsulanLomba;
 use App\Models\User;
+use App\Models\UsulanLomba;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 
@@ -36,7 +36,6 @@ function lombaFinalPayload(array $ubah = []): array
         'tenggat_pendaftaran' => lombaFinalHari(10),
         'batas_pengumpulan' => null,
         'tanggal_final' => lombaFinalHari(20),
-        'jenis_pendampingan' => 'tanpa pendampingan',
         'link_pendaftaran' => 'https://contoh.example/daftar',
         'deskripsi' => 'Deskripsi contoh.',
     ];
@@ -46,7 +45,9 @@ it('marks the final date as required on the lomba form', function (): void {
     $this->actingAs(lombaFinalAdmin())->get(route('admin.lomba.create'))
         ->assertOk()
         ->assertSee('Tanggal final *')
-        ->assertSee('selesai otomatis setelah tanggal ini');
+        ->assertSee('selesai otomatis setelah tanggal ini')
+        ->assertDontSee('Jenis pendampingan')
+        ->assertDontSee('name="jenis_pendampingan"');
 });
 
 it('rejects a new lomba without a final date', function (): void {
@@ -94,7 +95,14 @@ it('requires the final date when publishing a student proposal as a lomba', func
         'status' => 'menunggu',
     ]);
 
-    $this->actingAs(lombaFinalAdmin())
+    $admin = lombaFinalAdmin();
+    $this->actingAs($admin)
+        ->get(route('admin.usulan.show', $usulan))
+        ->assertOk()
+        ->assertDontSee('Jenis pendampingan')
+        ->assertDontSee('name="jenis_pendampingan"');
+
+    $this->actingAs($admin)
         ->post(route('admin.usulan.publikasikan', $usulan), lombaFinalPayload(['tanggal_final' => null]))
         ->assertSessionHasErrors('tanggal_final');
 

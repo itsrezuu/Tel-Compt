@@ -21,7 +21,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg>
         Batas daftar · {{ $lomba->batas_label }}
     </p>
-    <p class="comp-guidance">{{ $lomba->pendampingan_label }}</p>
 
     <div class="comp-actions">
         <a href="{{ route('mahasiswa.lomba.show', $lomba) }}" class="btn btn-outline">Lihat detail</a>

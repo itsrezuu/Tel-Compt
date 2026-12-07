@@ -29,7 +29,6 @@ function mahasiswaBerandaLomba(array $attributes = []): Lomba
         'pendaftaran_dibuka' => now()->subDay()->toDateString(),
         'tenggat_pendaftaran' => now()->addDays(10)->toDateString(),
         'link_pendaftaran' => 'https://contoh.test/daftar',
-        'jenis_pendampingan' => 'konsultasi ringan',
         'status_publikasi' => 'dipublikasikan',
     ], $attributes));
 }
@@ -207,7 +206,7 @@ it('shows empty states and omits the profile fallback card when the student has 
         ->assertOk()
         ->assertSee('Belum ada lomba yang mendekati tenggat')
         ->assertSee('Belum ada pengajuan baru')
-        ->assertDontSee("hero-aside");
+        ->assertDontSee('hero-aside');
 });
 
 it('redirects guests and forbids other roles from opening the student dashboard', function (): void {

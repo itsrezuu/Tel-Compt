@@ -11,18 +11,15 @@ use Illuminate\Database\Eloquent\Builder;
  * Mengikuti tabel `lomba` milik Admin HIMA (SCRUM-23):
  *   lomba_id, judul_lomba, penyelenggara, kategori, tingkat,
  *   tenggat_pendaftaran (date), link_pendaftaran, deskripsi,
- *   jenis_pendampingan, status_publikasi
+ *   status_publikasi
  */
 trait KatalogLomba
 {
     // Samakan dengan pilihan di form Admin HIMA (admin-hima/lomba/_form.blade.php)
     public const KATEGORI = ['Teknologi', 'Desain', 'Bisnis', 'Karya tulis'];
+
     public const TINGKAT = ['Nasional', 'Regional', 'Internasional', 'Internal kampus'];
-    public const PENDAMPINGAN = [
-        'tanpa pendampingan'     => 'Tanpa pendampingan',
-        'konsultasi ringan'      => 'Konsultasi ringan',
-        'pembimbing resmi wajib' => 'Pembimbing resmi wajib',
-    ];
+
     /** Nilai `status_publikasi` untuk lomba yang tampil di katalog. */
     public const STATUS_TAYANG = 'dipublikasikan';
 
@@ -41,7 +38,7 @@ trait KatalogLomba
         if (blank($kata)) {
             return $q;
         }
-        $like = '%' . addcslashes(trim($kata), '%_\\') . '%';
+        $like = '%'.addcslashes(trim($kata), '%_\\').'%';
 
         return $q->where(fn (Builder $w) => $w
             ->where('judul_lomba', 'like', $like)
@@ -52,8 +49,7 @@ trait KatalogLomba
     {
         return $q
             ->when($f['kategori'] ?? null, fn ($x, $v) => $x->where('kategori', $v))
-            ->when($f['tingkat'] ?? null, fn ($x, $v) => $x->where('tingkat', $v))
-            ->when($f['pendampingan'] ?? null, fn ($x, $v) => $x->where('jenis_pendampingan', $v));
+            ->when($f['tingkat'] ?? null, fn ($x, $v) => $x->where('tingkat', $v));
     }
 
     public function scopeUrutkan(Builder $q, ?string $urut): Builder
@@ -66,11 +62,6 @@ trait KatalogLomba
     public function getBatasLabelAttribute(): string
     {
         return Carbon::parse($this->tenggat_pendaftaran)->locale('id')->translatedFormat('d M Y');
-    }
-
-    public function getPendampinganLabelAttribute(): string
-    {
-        return self::PENDAMPINGAN[$this->jenis_pendampingan] ?? '-';
     }
 
     public function getSitusHostAttribute(): string

@@ -155,7 +155,7 @@ test('new usulan and each admin status change notify the correct users', functio
         'tingkat' => 'Nasional',
         'pendaftaran_dibuka' => now()->toDateString(),
         'tenggat_pendaftaran' => now()->addDays(7)->toDateString(),
-        'jenis_pendampingan' => 'konsultasi ringan',
+        'tanggal_final' => now()->addDays(14)->toDateString(),
         'link_pendaftaran' => 'https://example.test/daftar',
         'deskripsi' => 'Detail kompetisi.',
     ])->assertRedirect();

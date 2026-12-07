@@ -68,12 +68,6 @@
     if ($lomba?->kategori) { $kategoriOptions = array_values(array_unique(array_merge($kategoriOptions, [$lomba->kategori]))); }
     if ($lomba?->tingkat)  { $tingkatOptions  = array_values(array_unique(array_merge($tingkatOptions,  [$lomba->tingkat]))); }
 
-    // value (disimpan ke DB) => label (tampil)
-    $pendampinganOptions = [
-        'tanpa pendampingan'     => 'Tanpa pendampingan',
-        'konsultasi ringan'      => 'Konsultasi ringan',
-        'pembimbing resmi wajib' => 'Pembimbing resmi wajib',
-    ];
     $statusOptions = [
         'dipublikasikan' => 'Dipublikasikan',
         'diproses'       => 'Diproses',
@@ -157,16 +151,6 @@
             <div style="font-size:12px;color:var(--muted);margin-top:6px">Hari terakhir lomba. Bimbingan terkait selesai otomatis setelah tanggal ini.</div>
             @error('tanggal_final') <div class="error-text">{{ $message }}</div> @enderror
         </div>
-    </div>
-
-    <div class="field @error('jenis_pendampingan') has-error @enderror">
-        <label for="jenis_pendampingan">Jenis pendampingan *</label>
-        <select id="jenis_pendampingan" name="jenis_pendampingan" required>
-            @foreach ($pendampinganOptions as $value => $label)
-                <option value="{{ $value }}" @selected($val('jenis_pendampingan', 'konsultasi ringan') === $value)>{{ $label }}</option>
-            @endforeach
-        </select>
-        @error('jenis_pendampingan') <div class="error-text">{{ $message }}</div> @enderror
     </div>
 
     <div class="field @error('link_pendaftaran') has-error @enderror">

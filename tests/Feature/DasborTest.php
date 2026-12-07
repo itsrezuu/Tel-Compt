@@ -101,7 +101,6 @@ function dasborLomba(string $kategori): Lomba
         'tingkat' => 'Nasional',
         'tenggat_pendaftaran' => now()->addDays(30)->toDateString(),
         'link_pendaftaran' => 'https://contoh.example/lomba',
-        'jenis_pendampingan' => 'tanpa pendampingan',
         'status_publikasi' => 'dipublikasikan',
     ]);
 }

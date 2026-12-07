@@ -17,11 +17,10 @@ class LombaController extends Controller
     public function index(Request $request)
     {
         $filter = $request->validate([
-            'q'            => ['nullable', 'string', 'max:100'],
-            'kategori'     => ['nullable', Rule::in(Lomba::KATEGORI)],
-            'tingkat'      => ['nullable', Rule::in(Lomba::TINGKAT)],
-            'pendampingan' => ['nullable', Rule::in(array_keys(Lomba::PENDAMPINGAN))],
-            'urut'         => ['nullable', Rule::in(['tenggat', 'terbaru'])],
+            'q' => ['nullable', 'string', 'max:100'],
+            'kategori' => ['nullable', Rule::in(Lomba::KATEGORI)],
+            'tingkat' => ['nullable', Rule::in(Lomba::TINGKAT)],
+            'urut' => ['nullable', Rule::in(['tenggat', 'terbaru'])],
         ]);
 
         $daftarLomba = Lomba::query()
@@ -34,12 +33,11 @@ class LombaController extends Controller
             ->withQueryString();
 
         return view('mahasiswa.lomba.index', [
-            'daftarLomba'        => $daftarLomba,
-            'filter'             => $filter,
-            'idTersimpan'        => $this->idTersimpan($request),
-            'daftarKategori'     => Lomba::KATEGORI,
-            'daftarTingkat'      => Lomba::TINGKAT,
-            'daftarPendampingan' => Lomba::PENDAMPINGAN,
+            'daftarLomba' => $daftarLomba,
+            'filter' => $filter,
+            'idTersimpan' => $this->idTersimpan($request),
+            'daftarKategori' => Lomba::KATEGORI,
+            'daftarTingkat' => Lomba::TINGKAT,
         ]);
     }
 

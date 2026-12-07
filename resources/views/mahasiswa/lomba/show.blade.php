@@ -31,7 +31,6 @@
             <div><dt>Batas daftar</dt><dd>{{ $lomba->batas_label }}</dd></div>
             <div><dt>Tingkat</dt><dd>{{ $lomba->tingkat }}</dd></div>
             <div><dt>Kategori</dt><dd>{{ $lomba->kategori }}</dd></div>
-            <div><dt>Pendampingan</dt><dd>{{ $lomba->pendampingan_label }}</dd></div>
         </dl>
 
         @if ($lomba->deskripsi)

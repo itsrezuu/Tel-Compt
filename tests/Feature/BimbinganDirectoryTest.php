@@ -30,7 +30,6 @@ function bimbinganDirectoryLomba(string $title): Lomba
         'pendaftaran_dibuka' => now()->subDay()->toDateString(),
         'tenggat_pendaftaran' => now()->addMonth()->toDateString(),
         'link_pendaftaran' => 'https://example.test/daftar',
-        'jenis_pendampingan' => 'pembimbing resmi wajib',
         'status_publikasi' => 'dipublikasikan',
     ]);
 }

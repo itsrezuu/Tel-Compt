@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Lomba;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,24 +14,29 @@ class KatalogLombaTest extends TestCase
     private function buat(array $o = []): Lomba
     {
         return Lomba::create($o + [
-            'judul_lomba'         => 'Lomba Contoh',
-            'penyelenggara'       => 'Penyelenggara Contoh',
-            'kategori'            => 'Teknologi',
-            'tingkat'             => 'Nasional',
-            'jenis_pendampingan'  => 'konsultasi ringan',
-            'pendaftaran_dibuka'  => now()->subDays(3)->toDateString(),
+            'judul_lomba' => 'Lomba Contoh',
+            'penyelenggara' => 'Penyelenggara Contoh',
+            'kategori' => 'Teknologi',
+            'tingkat' => 'Nasional',
+            'pendaftaran_dibuka' => now()->subDays(3)->toDateString(),
             'tenggat_pendaftaran' => now()->addDays(10)->toDateString(),
-            'deskripsi'           => 'Deskripsi',
-            'link_pendaftaran'    => 'https://contoh.example/daftar',
-            'status_publikasi'    => 'dipublikasikan',
+            'deskripsi' => 'Deskripsi',
+            'link_pendaftaran' => 'https://contoh.example/daftar',
+            'status_publikasi' => 'dipublikasikan',
         ]);
     }
 
-    public function test_katalog_bisa_dibuka_tanpa_login(): void
+    private function mahasiswa(): User
     {
-        $this->buat(['judul_lomba' => 'Lomba Terbuka']);
+        $mahasiswa = User::factory()->create();
+        $mahasiswa->forceFill(['role' => 'mahasiswa'])->save();
 
-        $this->get('/mahasiswa/lomba')->assertOk()->assertSee('Lomba Terbuka');
+        return $mahasiswa->refresh();
+    }
+
+    public function test_katalog_mengarahkan_pengguna_yang_belum_masuk_ke_login(): void
+    {
+        $this->get('/mahasiswa/lomba')->assertRedirect(route('login'));
     }
 
     public function test_hanya_lomba_dipublikasikan_dan_masih_buka_yang_tampil(): void
@@ -39,59 +45,89 @@ class KatalogLombaTest extends TestCase
         $this->buat(['judul_lomba' => 'Masih Pending', 'status_publikasi' => 'pending']);
         $this->buat(['judul_lomba' => 'Sudah Lewat', 'tenggat_pendaftaran' => now()->subDay()->toDateString()]);
 
-        $this->get('/mahasiswa/lomba')
+        $this->actingAs($this->mahasiswa())
+            ->get('/mahasiswa/lomba')
+            ->assertOk()
             ->assertSee('Tampil')
             ->assertDontSee('Masih Pending')
-            ->assertDontSee('Sudah Lewat');
+            ->assertDontSee('Sudah Lewat')
+            ->assertDontSee('Pendampingan')
+            ->assertDontSee('jenis_pendampingan');
     }
 
     public function test_pencarian_berdasarkan_judul_dan_penyelenggara(): void
     {
         $this->buat(['judul_lomba' => 'Hackathon Kota', 'penyelenggara' => 'Lab A']);
         $this->buat(['judul_lomba' => 'Desain Poster', 'penyelenggara' => 'Studio Biru']);
+        $mahasiswa = $this->mahasiswa();
 
-        $this->get('/mahasiswa/lomba?q=Hackathon')->assertSee('Hackathon Kota')->assertDontSee('Desain Poster');
-        $this->get('/mahasiswa/lomba?q=Biru')->assertSee('Desain Poster')->assertDontSee('Hackathon Kota');
+        $this->actingAs($mahasiswa)->get('/mahasiswa/lomba?q=Hackathon')
+            ->assertSee('Hackathon Kota')
+            ->assertDontSee('Desain Poster');
+        $this->get('/mahasiswa/lomba?q=Biru')
+            ->assertSee('Desain Poster')
+            ->assertDontSee('Hackathon Kota');
     }
 
-    public function test_filter_kategori_tingkat_dan_pendampingan(): void
+    public function test_filter_kategori_dan_tingkat_dapat_dikombinasikan(): void
     {
-        $this->buat(['judul_lomba' => 'A', 'kategori' => 'Desain', 'tingkat' => 'Regional', 'jenis_pendampingan' => 'pembimbing resmi wajib']);
-        $this->buat(['judul_lomba' => 'B', 'kategori' => 'Bisnis', 'tingkat' => 'Nasional', 'jenis_pendampingan' => 'tanpa pendampingan']);
+        $this->buat(['judul_lomba' => 'A', 'kategori' => 'Desain', 'tingkat' => 'Regional']);
+        $this->buat(['judul_lomba' => 'B', 'kategori' => 'Bisnis', 'tingkat' => 'Nasional']);
+        $mahasiswa = $this->mahasiswa();
 
-        $this->get('/mahasiswa/lomba?kategori=Desain')->assertSee('1 lomba tersedia');
+        $this->actingAs($mahasiswa)->get('/mahasiswa/lomba?kategori=Desain')->assertSee('1 lomba tersedia');
         $this->get('/mahasiswa/lomba?tingkat=Nasional')->assertSee('1 lomba tersedia');
-        $this->get('/mahasiswa/lomba?' . http_build_query(['pendampingan' => 'pembimbing resmi wajib']))->assertSee('1 lomba tersedia');
         $this->get('/mahasiswa/lomba?kategori=Desain&tingkat=Nasional')->assertSee('Belum ada lomba yang cocok');
     }
 
     public function test_nilai_filter_tidak_valid_ditolak(): void
     {
-        $this->get('/mahasiswa/lomba?kategori=Ngawur')->assertSessionHasErrors('kategori');
+        $this->actingAs($this->mahasiswa())
+            ->get('/mahasiswa/lomba?kategori=Ngawur')
+            ->assertSessionHasErrors('kategori');
     }
 
     public function test_detail_menampilkan_tautan_pendaftaran(): void
     {
         $lomba = $this->buat();
 
-        $this->get('/mahasiswa/lomba/' . $lomba->getKey())
+        $this->actingAs($this->mahasiswa())
+            ->get('/mahasiswa/lomba/'.$lomba->getKey())
             ->assertOk()
-            ->assertSee('https://contoh.example/daftar');
+            ->assertSee('https://contoh.example/daftar')
+            ->assertDontSee('Pendampingan')
+            ->assertDontSee('jenis_pendampingan');
     }
 
     public function test_detail_lomba_belum_dipublikasikan_tidak_ditemukan(): void
     {
         $lomba = $this->buat(['status_publikasi' => 'pending']);
 
-        $this->get('/mahasiswa/lomba/' . $lomba->getKey())->assertNotFound();
+        $this->actingAs($this->mahasiswa())
+            ->get('/mahasiswa/lomba/'.$lomba->getKey())
+            ->assertNotFound();
     }
 
-    public function test_simpan_lomba_bisa_dinyalakan_dan_dimatikan(): void
+    public function test_simpan_lomba_menambah_dan_menghapus_bookmark_database(): void
     {
+        $mahasiswa = $this->mahasiswa();
         $lomba = $this->buat();
-        $url = '/mahasiswa/lomba/' . $lomba->getKey() . '/simpan';
+        $url = '/mahasiswa/lomba/'.$lomba->getKey().'/simpan';
 
-        $this->post($url)->assertSessionHas('lomba_tersimpan', [(int) $lomba->getKey()]);
-        $this->post($url)->assertSessionHas('lomba_tersimpan', []);
+        $this->actingAs($mahasiswa)
+            ->post($url)
+            ->assertSessionHas('success', 'Lomba berhasil disimpan ke Lomba Saya.');
+
+        $this->assertDatabaseHas('lomba_bookmarks', [
+            'user_id' => $mahasiswa->getKey(),
+            'lomba_id' => $lomba->getKey(),
+        ]);
+
+        $this->post($url)->assertSessionHas('success', 'Lomba dihapus dari Lomba Saya.');
+
+        $this->assertDatabaseMissing('lomba_bookmarks', [
+            'user_id' => $mahasiswa->getKey(),
+            'lomba_id' => $lomba->getKey(),
+        ]);
     }
 }

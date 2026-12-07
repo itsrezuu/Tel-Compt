@@ -9,24 +9,22 @@ use Illuminate\Validation\Rule;
 
 class LombaController extends Controller
 {
-    private const PENDAMPINGAN = ['tanpa pendampingan', 'konsultasi ringan', 'pembimbing resmi wajib'];
-    private const STATUS       = ['dipublikasikan', 'diproses', 'draf', 'pending'];
+    private const STATUS = ['dipublikasikan', 'diproses', 'draf', 'pending'];
 
     private function rules(): array
     {
         return [
-            'judul_lomba'         => ['required', 'string', 'max:255'],
-            'penyelenggara'       => ['required', 'string', 'max:255'],
-            'kategori'            => ['required', 'string', 'max:255'],
-            'tingkat'             => ['required', 'string', 'max:255'],
-            'pendaftaran_dibuka'  => ['required', 'date'],
+            'judul_lomba' => ['required', 'string', 'max:255'],
+            'penyelenggara' => ['required', 'string', 'max:255'],
+            'kategori' => ['required', 'string', 'max:255'],
+            'tingkat' => ['required', 'string', 'max:255'],
+            'pendaftaran_dibuka' => ['required', 'date'],
             'tenggat_pendaftaran' => ['required', 'date', 'after_or_equal:pendaftaran_dibuka'],
-            'batas_pengumpulan'   => ['nullable', 'date'],
-            'tanggal_final'       => ['required', 'date', 'after_or_equal:tenggat_pendaftaran'],
-            'jenis_pendampingan'  => ['required', Rule::in(self::PENDAMPINGAN)],
-            'link_pendaftaran'    => ['required', 'url'],
-            'deskripsi'           => ['required', 'string'],
-            'status_publikasi'    => ['nullable', Rule::in(self::STATUS)],
+            'batas_pengumpulan' => ['nullable', 'date'],
+            'tanggal_final' => ['required', 'date', 'after_or_equal:tenggat_pendaftaran'],
+            'link_pendaftaran' => ['required', 'url'],
+            'deskripsi' => ['required', 'string'],
+            'status_publikasi' => ['nullable', Rule::in(self::STATUS)],
         ];
     }
 
@@ -37,7 +35,7 @@ class LombaController extends Controller
             ->when($request->q, function ($query, $s) {
                 $query->where(function ($w) use ($s) {
                     $w->where('judul_lomba', 'like', "%{$s}%")
-                      ->orWhere('penyelenggara', 'like', "%{$s}%");
+                        ->orWhere('penyelenggara', 'like', "%{$s}%");
                 });
             })
             ->latest()

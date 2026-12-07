@@ -40,7 +40,6 @@ class BerandaController extends Controller
                 'kategori',
                 'tingkat',
                 'tenggat_pendaftaran',
-                'jenis_pendampingan',
             ]);
 
         $lombaTersimpan = $mahasiswa->lombaTersimpan()->count();

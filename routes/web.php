@@ -141,6 +141,10 @@ Route::prefix('mahasiswa')
         Route::get('/lomba-saya', [LombaSayaController::class, 'index'])
             ->name('lomba-saya.index');
 
+        Route::delete('/lomba-saya/{lomba}', [LombaSayaController::class, 'destroy'])
+            ->whereNumber('lomba')
+            ->name('lomba-saya.destroy');
+
         // Profil dan minat mahasiswa
         Route::get('/profil', [ProfilController::class, 'index'])
             ->name('profil.index');
