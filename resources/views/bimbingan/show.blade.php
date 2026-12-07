@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    @include('bimbingan._banner', ['status' => $item->status, 'auto' => $item->ditolak_otomatis, 'untuk' => 'mahasiswa', 'arsip' => (bool) $item->archived_at])
+    @include('bimbingan._banner', ['status' => $item->status, 'auto' => $item->ditolak_otomatis, 'untuk' => 'mahasiswa', 'arsip' => (bool) $item->archived_at, 'selesaiOtomatis' => (bool) $item->selesai_otomatis])
 
     @include('bimbingan._detail')
 
@@ -43,6 +43,10 @@
                 {{ $item->ditolak_otomatis ? 'Ditolak otomatis oleh sistem' : $item->dosen->name }}
                 · {{ Bimbingan::formatWaktu($item->responded_at, true) }}
             </p>
+        @endif
+
+        @if ($item->status === Bimbingan::DISETUJUI && $item->tanggal_akhir_lomba)
+            <p class="bm-hint">Bimbingan ini selesai otomatis setelah {{ Bimbingan::formatWaktu($item->tanggal_akhir_lomba) }}, saat lomba terkait berakhir.</p>
         @endif
 
         @if ($item->status === Bimbingan::DITOLAK && ! $item->archived_at)

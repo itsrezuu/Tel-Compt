@@ -15,13 +15,17 @@
     <div class="bm-banner ok">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
         <div>
-            <strong>Bimbingan selesai</strong>
+            <strong>{{ ($selesaiOtomatis ?? false) ? 'Bimbingan selesai otomatis' : 'Bimbingan selesai' }}</strong>
             <p>
                 {{ $untuk === 'dosen'
-                    ? 'Proses bimbingan ini telah ditandai selesai.'
+                    ? (($selesaiOtomatis ?? false)
+                        ? 'Lomba terkait telah berakhir, jadi bimbingan ini ditutup otomatis oleh sistem.'
+                        : 'Proses bimbingan ini telah ditandai selesai.')
                     : ($arsip
                         ? 'Pengajuan lama ini tersimpan sebagai arsip riwayat.'
-                        : 'Proses bimbingan ini selesai. Kamu tetap dapat mengajukan lomba lain.') }}
+                        : (($selesaiOtomatis ?? false)
+                            ? 'Lomba terkait telah berakhir, jadi bimbingan ini ditutup otomatis. Kamu tetap dapat mengajukan lomba lain.'
+                            : 'Proses bimbingan ini selesai. Kamu tetap dapat mengajukan lomba lain.')) }}
             </p>
         </div>
     </div>
