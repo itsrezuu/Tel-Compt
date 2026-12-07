@@ -33,6 +33,7 @@ class LombaSeeder extends Seeder
                     'jenis_pendampingan'  => $pendampingan,
                     'pendaftaran_dibuka'  => now()->subDays(7)->toDateString(),
                     'tenggat_pendaftaran' => now()->addDays($hari)->toDateString(),
+                    'tanggal_final'       => now()->addDays($hari >= 0 ? $hari + 14 : $hari)->toDateString(),
                     'deskripsi'           => "Deskripsi singkat untuk {$judul}. Data ini fiktif untuk keperluan pengembangan.",
                     'link_pendaftaran'    => "https://{$host}/daftar",
                     'status_publikasi'    => $status,

@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -476,8 +477,13 @@ class BimbinganController extends Controller
             ->pluck('lomba_id')
             ->all();
 
+        // Lomba yang sudah berakhir tidak ditawarkan: bimbingannya langsung ditutup otomatis.
         return Lomba::query()
             ->where('status_publikasi', 'dipublikasikan')
+            ->where(function (Builder $query): void {
+                $query->whereNull('tanggal_final')
+                    ->orWhere('tanggal_final', '>=', Carbon::now('Asia/Jakarta')->toDateString());
+            })
             ->whereNotIn('lomba_id', $usedLombaIds)
             ->orderBy('judul_lomba')
             ->pluck('judul_lomba', 'lomba_id')

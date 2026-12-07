@@ -25,7 +25,7 @@ class UsulanController extends Controller
             'pendaftaran_dibuka' => ['required', 'date'],
             'tenggat_pendaftaran' => ['required', 'date', 'after_or_equal:pendaftaran_dibuka'],
             'batas_pengumpulan' => ['nullable', 'date'],
-            'tanggal_final' => ['nullable', 'date'],
+            'tanggal_final' => ['required', 'date', 'after_or_equal:tenggat_pendaftaran'],
             'jenis_pendampingan' => ['required', Rule::in(self::PENDAMPINGAN)],
             'link_pendaftaran' => ['required', 'url'],
             'deskripsi' => ['required', 'string'],

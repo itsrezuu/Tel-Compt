@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class Bimbingan extends Model
@@ -34,7 +35,7 @@ class Bimbingan extends Model
         'mahasiswa_id', 'dosen_id', 'lomba_id',
         'topik_judul', 'ringkasan_kebutuhan', 'nama_tim', 'ketua_tim',
         'anggota_tim', 'rencana_kegiatan',
-        'status', 'catatan_dosen', 'ditolak_otomatis',
+        'status', 'catatan_dosen', 'ditolak_otomatis', 'selesai_otomatis',
         'batas_respons_at', 'responded_at',
     ];
 
@@ -42,6 +43,7 @@ class Bimbingan extends Model
     {
         return [
             'ditolak_otomatis' => 'boolean',
+            'selesai_otomatis' => 'boolean',
             'batas_respons_at' => 'datetime',
             'responded_at' => 'datetime',
             'archived_at' => 'datetime',
@@ -103,6 +105,17 @@ class Bimbingan extends Model
     }
 
     /**
+     * Tanggal final lomba terkait (WIB), hari terakhir lomba. Null bila bimbingan tidak terkait lomba
+     * atau lomba lama itu belum punya tanggal final (sekarang wajib diisi admin untuk lomba baru).
+     */
+    public function getTanggalAkhirLombaAttribute(): ?Carbon
+    {
+        $tanggal = $this->lomba?->tanggal_final;
+
+        return $tanggal ? Carbon::parse($tanggal->toDateString(), 'Asia/Jakarta')->startOfDay() : null;
+    }
+
+    /**
      * Format tanggal Indonesia dalam WIB, contoh "09 Okt 2026" atau "10 Okt 2026, 09.10".
      */
     public static function formatWaktu(?CarbonInterface $waktu, bool $denganJam = false): string
@@ -118,11 +131,80 @@ class Bimbingan extends Model
     }
 
     /**
+     * Selesaikan otomatis bimbingan yang disetujui bila lomba terkaitnya sudah berakhir
+     * (hari ini sudah melewati tanggal final lomba, WIB). Bimbingan tanpa lomba, lomba lama yang
+     * belum punya tanggal final, dan bimbingan yang sudah diarsipkan tidak disentuh. Dosen tetap bisa menyelesaikan lebih awal lewat tombol
+     * "Tandai bimbingan selesai". Dipanggil dari tolakKadaluarsa(), jadi ikut jalan di setiap
+     * halaman bimbingan dan di scheduler.
+     */
+    public static function selesaikanOtomatis(): int
+    {
+        $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
+
+        $ids = static::query()
+            ->join('lomba', 'lomba.lomba_id', '=', 'bimbingan.lomba_id')
+            ->whereNull('bimbingan.archived_at')
+            ->where('bimbingan.status', self::DISETUJUI)
+            ->where('lomba.tanggal_final', '<', $hariIni)
+            ->pluck('bimbingan.bimbingan_id')
+            ->all();
+
+        if ($ids === []) {
+            return 0;
+        }
+
+        $waktu = now()->startOfSecond();
+
+        $updated = static::whereKey($ids)
+            ->whereNull('archived_at')
+            ->where('status', self::DISETUJUI)
+            ->update([
+                'status' => self::SELESAI,
+                'selesai_otomatis' => true,
+                'updated_at' => $waktu,
+            ]);
+
+        if ($updated === 0) {
+            return 0;
+        }
+
+        $selesai = static::query()
+            ->whereKey($ids)
+            ->where('status', self::SELESAI)
+            ->where('selesai_otomatis', true)
+            ->where('updated_at', $waktu)
+            ->get();
+
+        $notifyMahasiswa = static function () use ($selesai): void {
+            foreach ($selesai as $bimbingan) {
+                User::find($bimbingan->mahasiswa_id)?->notify(new ActivityNotification(
+                    'Bimbingan selesai otomatis',
+                    "Bimbingan {$bimbingan->kode} selesai otomatis karena lomba terkait telah berakhir. Pengajuan untuk lomba lain tetap dapat dibuat.",
+                    'bimbingan_status',
+                    (int) $bimbingan->getKey(),
+                    route('bimbingan.show', $bimbingan),
+                ));
+            }
+        };
+
+        if (DB::transactionLevel() > 0) {
+            DB::afterCommit($notifyMahasiswa);
+        } else {
+            $notifyMahasiswa();
+        }
+
+        return $updated;
+    }
+
+    /**
      * Tolak otomatis semua pengajuan yang sudah lewat batas respons.
      * Dipanggil oleh scheduler (tiap menit) dan di awal setiap halaman/aksi bimbingan.
      */
     public static function tolakKadaluarsa(): int
     {
+        // Titik masuk tunggal pemeliharaan status otomatis: sekalian tutup bimbingan yang lombanya sudah berakhir.
+        static::selesaikanOtomatis();
+
         $respondedAt = now();
         $expired = static::query()
             ->whereNull('archived_at')

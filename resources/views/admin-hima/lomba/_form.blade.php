@@ -152,8 +152,9 @@
         </div>
 
         <div class="field @error('tanggal_final') has-error @enderror">
-            <label for="tanggal_final">Tanggal final</label>
-            <input type="date" id="tanggal_final" name="tanggal_final" value="{{ $date('tanggal_final') }}">
+            <label for="tanggal_final">Tanggal final *</label>
+            <input type="date" id="tanggal_final" name="tanggal_final" value="{{ $date('tanggal_final') }}" required>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">Hari terakhir lomba. Bimbingan terkait selesai otomatis setelah tanggal ini.</div>
             @error('tanggal_final') <div class="error-text">{{ $message }}</div> @enderror
         </div>
     </div>

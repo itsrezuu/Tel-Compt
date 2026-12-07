@@ -32,7 +32,7 @@
         </div>
     </div>
 
-    @include('bimbingan._banner', ['status' => $item->status, 'auto' => $item->ditolak_otomatis, 'untuk' => 'dosen', 'arsip' => (bool) $item->archived_at])
+    @include('bimbingan._banner', ['status' => $item->status, 'auto' => $item->ditolak_otomatis, 'untuk' => 'dosen', 'arsip' => (bool) $item->archived_at, 'selesaiOtomatis' => (bool) $item->selesai_otomatis])
 
     @include('bimbingan._detail')
 
@@ -57,8 +57,15 @@
                     <button type="submit" class="bm-btn bm-btn-primary">Tandai bimbingan selesai</button>
                 </form>
                 <p class="bm-hint">Setelah selesai, mahasiswa tetap dapat mengajukan lomba lain.</p>
+                @if ($item->tanggal_akhir_lomba)
+                    <p class="bm-hint">Bimbingan ini selesai otomatis setelah {{ Bimbingan::formatWaktu($item->tanggal_akhir_lomba) }}, saat lomba terkait berakhir. Tombol di atas untuk menyelesaikannya lebih awal.</p>
+                @endif
             @elseif ($item->status === Bimbingan::SELESAI)
-                <p class="bm-hint">Proses bimbingan ini sudah selesai dan mahasiswa dapat mengajukan bimbingan baru.</p>
+                <p class="bm-hint">
+                    {{ $item->selesai_otomatis
+                        ? 'Proses bimbingan ini selesai otomatis karena lomba terkait telah berakhir.'
+                        : 'Proses bimbingan ini sudah selesai dan mahasiswa dapat mengajukan bimbingan baru.' }}
+                </p>
             @endif
         @else
             <form method="POST" action="{{ route('dosen.bimbingan.respond', $item) }}">
