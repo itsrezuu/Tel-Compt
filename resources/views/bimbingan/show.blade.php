@@ -74,8 +74,21 @@
     </section>
 
     @if (in_array($item->status, [Bimbingan::DISETUJUI, Bimbingan::SELESAI], true))
+            @php
+            $jumlahLogDisetujui = $daftarKonsultasi->where('status', Konsultasi::DITANGGAPI)->count();
+        @endphp
         <section class="bm-card">
-            <h3>Log bimbingan</h3>
+            <div class="bm-head" style="align-items:center;margin-bottom:16px">
+                <h3 style="margin:0">Log bimbingan</h3>
+                @if ($jumlahLogDisetujui > 0)
+                    <a href="{{ route('bimbingan.cetak-log', $item) }}" target="_blank" rel="noopener" class="bm-btn bm-btn-primary">Unduh log bimbingan</a>
+                @else
+                    <span class="bm-btn bm-btn-disabled" aria-disabled="true">Unduh log bimbingan</span>
+                @endif
+            </div>
+            @if ($jumlahLogDisetujui === 0)
+                <p class="bm-hint" style="margin:-8px 0 16px">Tombol unduh aktif setelah ada log yang disetujui dosen.</p>
+            @endif
             @if ($item->status === Bimbingan::DISETUJUI)
                 @if ($item->archived_at)
                     <p class="bm-text">Pengajuan ini merupakan arsip; riwayat log hanya dapat dilihat.</p>
