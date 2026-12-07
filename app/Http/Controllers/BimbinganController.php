@@ -251,6 +251,39 @@ class BimbinganController extends Controller
         ]);
     }
 
+    /**
+     * Template log bimbingan (siap cetak / simpan PDF) untuk dilampirkan ke lomba.
+     * Hanya memuat log yang sudah disetujui dosen.
+     */
+    public function cetakLog(Request $request, Bimbingan $bimbingan): View|RedirectResponse
+    {
+        $this->pastikanRole($request, ['mahasiswa']);
+        abort_unless((int) $bimbingan->mahasiswa_id === (int) $request->user()->getKey(), 403);
+        Bimbingan::tolakKadaluarsa();
+
+        $item = $bimbingan->fresh(['dosen', 'mahasiswa', 'lomba']);
+
+        if (! in_array($item->status, [Bimbingan::DISETUJUI, Bimbingan::SELESAI], true)) {
+            return redirect()->route('bimbingan.show', $item)
+                ->with('error', 'Log bimbingan hanya dapat diunduh setelah bimbingan disetujui dosen.');
+        }
+
+        $daftarLog = $item->konsultasi()
+            ->where('status', Konsultasi::DITANGGAPI)
+            ->orderBy('konsultasi_id')
+            ->get();
+
+        if ($daftarLog->isEmpty()) {
+            return redirect()->route('bimbingan.show', $item)
+                ->with('error', 'Belum ada log yang disetujui dosen, jadi belum ada yang dapat dicetak.');
+        }
+
+        return view('bimbingan.cetak-log', [
+            'item' => $item,
+            'daftarLog' => $daftarLog,
+            'dicetakPada' => now(),
+        ]);
+    }
     public function cariMahasiswa(Request $request): JsonResponse
     {
         $this->pastikanRole($request, ['mahasiswa']);
