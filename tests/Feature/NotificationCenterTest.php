@@ -72,12 +72,16 @@ test('notification pages enforce role and user ownership and support filters', f
     $student = notificationTestUser('mahasiswa');
     $otherStudent = notificationTestUser('mahasiswa');
     $admin = notificationTestUser('admin');
+    $dosen = notificationTestUser('dosen');
     $lecturer = notificationTestUser('kaprodi');
 
     $unread = notificationTestSend($student, 'Notifikasi belum dibaca');
     $read = notificationTestSend($student, 'Notifikasi sudah dibaca');
     $read->markAsRead();
     notificationTestSend($otherStudent, 'Notifikasi milik pengguna lain');
+    notificationTestSend($admin, 'Notifikasi Admin HIMA');
+    notificationTestSend($dosen, 'Notifikasi Dosen');
+    notificationTestSend($lecturer, 'Notifikasi Kaprodi');
 
     $this->actingAs($student)
         ->get('/notifikasi')
@@ -85,6 +89,8 @@ test('notification pages enforce role and user ownership and support filters', f
         ->assertSee('Notifikasi belum dibaca')
         ->assertSee('Notifikasi sudah dibaca')
         ->assertDontSee('Notifikasi milik pengguna lain')
+        ->assertSee('Buka detail')
+        ->assertSee('Tandai dibaca')
         ->assertSee('Notifikasi (1 belum dibaca)', false);
 
     $this->get('/notifikasi?filter=unread')
@@ -98,8 +104,23 @@ test('notification pages enforce role and user ownership and support filters', f
         ->assertDontSee('Notifikasi belum dibaca');
 
     $this->get('/admin-hima/notifikasi')->assertForbidden();
-    $this->actingAs($admin)->get('/admin-hima/notifikasi')->assertOk();
-    $this->actingAs($lecturer)->get('/dosen/notifikasi')->assertOk();
+    $this->actingAs($admin)->get('/admin-hima/notifikasi')
+        ->assertOk()
+        ->assertSee('Notifikasi Admin HIMA')
+        ->assertSee('Buka detail')
+        ->assertSee('Tandai dibaca');
+
+    $this->actingAs($dosen)->get('/dosen/notifikasi')
+        ->assertOk()
+        ->assertSee('Notifikasi Dosen')
+        ->assertSee('Buka detail')
+        ->assertSee('Tandai dibaca');
+
+    $this->actingAs($lecturer)->get('/dosen/notifikasi')
+        ->assertOk()
+        ->assertSee('Notifikasi Kaprodi')
+        ->assertSee('Buka detail')
+        ->assertSee('Tandai dibaca');
 });
 
 test('read actions update only the signed in users notifications', function (): void {

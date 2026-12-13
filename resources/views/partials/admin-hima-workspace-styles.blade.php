@@ -258,17 +258,7 @@
     .notification-center--admin-hima .notification-filters { display: flex; gap: 7px; flex-wrap: wrap; }
     .notification-center--admin-hima .notification-filters a { display: inline-flex; min-height: 42px; align-items: center; padding: 9px 13px; border: 1px solid #e1e6f0; border-radius: 9px; color: #62708a; background: #fff; font-size: 15px; font-weight: 700; }
     .notification-center--admin-hima .notification-filters a.active { border-color: #d8d4ff; color: var(--admin-purple); background: #f3f2ff; }
-    .notification-center--admin-hima .notification-action { min-height: 42px; padding: 9px 13px; border: 1px solid #dedbfa; border-radius: 9px; color: var(--admin-purple); background: #f7f6ff; font-size: 15px; font-weight: 700; }
-    .notification-center--admin-hima .notification-list { display: grid; gap: 10px; }
-    .notification-center--admin-hima .notification-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: 0 3px 12px rgba(31,47,89,.025); }
-    .notification-center--admin-hima .notification-card.unread { border-left: 4px solid var(--admin-purple); background: linear-gradient(90deg,#faf9ff,#fff 46%); }
-    .notification-center--admin-hima .notification-card h2 { margin: 0 0 6px; color: #283451; font-size: 18px; }
-    .notification-center--admin-hima .notification-card p { margin: 0 0 7px; color: #68758e; font-size: 15px; line-height: 1.6; }
-    .notification-center--admin-hima .notification-card time { color: #71809a; font-size: 15px; }
-    .notification-center--admin-hima .notification-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-    .notification-center--admin-hima .notification-card-actions a { color: var(--admin-purple); font-size: 15px; font-weight: 700; }
     .notification-center--admin-hima .notification-state { display: inline-flex; margin: 0 0 6px; padding: 5px 9px; border-radius: 999px; color: var(--admin-purple); background: #f0efff; font-size: 14px; font-weight: 700; }
-    .notification-center--admin-hima .notification-empty { padding: 40px 20px; border: 1px dashed #d7deea; border-radius: 13px; color: #74819a; background: #fff; font-size: 15px; }
 
     @media (max-width: 1100px) {
         .admin-hima .dsh-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -293,8 +283,6 @@
         .admin-hima .card, .admin-hima .form-card, .admin-hima .rv-card, .admin-hima .kf-card, .admin-hima .dsh-card { padding: 16px; }
         .admin-hima .kf-grid, .admin-hima .grid-2 { grid-template-columns: 1fr; }
         .admin-hima .kf-field.full { grid-column: auto; }
-        .admin-hima .notification-card { align-items: flex-start; flex-direction: column; }
-        .admin-hima .notification-card-actions { justify-content: flex-start; }
         .admin-hima .notification-page-heading { align-items: flex-start; }
         .admin-hima .table-wrap, .admin-hima .dsh-table-wrap, .admin-hima .vh-table, .admin-hima .kc-table { overflow: visible; border: 0; background: transparent; box-shadow: none; }
         .admin-hima table.dsh-table, .admin-hima table.lomba-table, .admin-hima table.data-table, .admin-hima .vh-table table, .admin-hima .kc-table table { display: block; min-width: 0; }

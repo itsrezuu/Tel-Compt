@@ -5,6 +5,7 @@
 @section('page_title', 'Profil Mahasiswa')
 
 @push('styles')
+@include('partials.tag-editor-styles')
 <style>
     .profile-container {
         max-width: 1000px;
@@ -105,6 +106,12 @@
         box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
     }
 
+    .form-control[readonly] {
+        background: #fff;
+        color: #1b2559;
+        cursor: default;
+    }
+
     textarea.form-control {
         min-height: 115px;
         resize: vertical;
@@ -114,34 +121,6 @@
         margin-top: 6px;
         font-size: 13px;
         color: #71809f;
-    }
-
-    .interest-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .interest-option {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px;
-        border: 1px solid #dfe6f1;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 14px;
-        color: #34415e;
-    }
-
-    .interest-option:has(input:checked) {
-        border-color: #2563eb;
-        background: #eff6ff;
-        color: #1d4ed8;
-    }
-
-    .interest-option input {
-        accent-color: #2563eb;
     }
 
     .form-actions {
@@ -176,10 +155,6 @@
             padding: 18px;
         }
 
-        .interest-grid {
-            grid-template-columns: 1fr;
-        }
-
         .identity {
             align-items: flex-start;
         }
@@ -188,14 +163,6 @@
 @endpush
 
 @section('content')
-@php
-    $selectedProgramId = old('program_studi_id', $mahasiswa->program_studi_id);
-    $selectedKampus = old(
-        'kampus_filter',
-        $mahasiswa->programStudi?->kampus ?? ''
-    );
-@endphp
-
 <div class="profile-container">
 
     <div class="profile-heading">
@@ -203,33 +170,34 @@
         <p>Kelola informasi profil dan bidang minat kompetisi Anda.</p>
     </div>
 
-    <div class="profile-card">
+    <form method="POST" action="{{ route('mahasiswa.profil.update') }}">
+        @csrf
+        @method('PUT')
 
-        <div class="identity">
-            <div class="identity-avatar">
-                {{ mb_strtoupper(mb_substr($mahasiswa->name, 0, 1)) }}
+        <div class="profile-card">
+            <div class="identity">
+                <div class="identity-avatar">
+                    {{ mb_strtoupper(mb_substr($mahasiswa->name, 0, 1)) }}
+                </div>
+
+                <div>
+                    <h3>{{ $mahasiswa->name }}</h3>
+                    <p>NIM: {{ $mahasiswa->nim_nip ?: 'Belum tersedia' }}</p>
+                </div>
             </div>
 
-            <div>
-                <h3>{{ $mahasiswa->name }}</h3>
-                <p>NIM: {{ $mahasiswa->nim_nip ?: 'Belum tersedia' }}</p>
-                <p>
-                    {{ $mahasiswa->programStudi
-                        ? $mahasiswa->programStudi->nama_prodi . ' - ' . $mahasiswa->programStudi->kampus
-                        : 'Program studi belum diisi' }}
-                </p>
+            <div class="profile-card-heading">
+                <span class="profile-card-number" aria-hidden="true">01</span>
+                <div>
+                    <h3 class="section-title">Informasi Profil</h3>
+                    <p class="section-description">Nama dan program studi yang terhubung ke akun mahasiswa.</p>
+                </div>
             </div>
-        </div>
-
-        <h3 class="section-title">Informasi Profil</h3>
-
-        <form method="POST" action="{{ route('mahasiswa.profil.update') }}">
-            @csrf
-            @method('PUT')
 
             <div class="form-group">
-                <label class="form-label">Nama Lengkap</label>
+                <label class="form-label" for="student-name">Nama Lengkap</label>
                 <input
+                    id="student-name"
                     type="text"
                     class="form-control"
                     value="{{ $mahasiswa->name }}"
@@ -238,150 +206,53 @@
             </div>
 
             <div class="form-group">
-    <label for="kampus_filter" class="form-label">Kampus</label>
-
-    <select id="kampus_filter" class="form-control">
-        <option value="">Pilih Kampus</option>
-
-        @foreach ($daftarKampus as $kampus)
-            <option
-                value="{{ $kampus }}"
-                {{ $selectedKampus === $kampus ? 'selected' : '' }}
-            >
-                {{ $kampus }}
-            </option>
-        @endforeach
-    </select>
-
-    <p class="field-hint">
-        Pilih kampus untuk melihat program studi yang tersedia.
-    </p>
-</div>
-
-            <div class="form-group">
-                <label for="program_studi_id" class="form-label">
-                    Program Studi
-                </label>
-
-                <select
-                    id="program_studi_id"
-                    name="program_studi_id"
+                <label class="form-label" for="program-studi">Program Studi</label>
+                <input
+                    id="program-studi"
+                    type="text"
                     class="form-control"
+                    value="{{ $programStudiLabel ?: 'Belum diatur' }}"
+                    readonly
+                    aria-readonly="true"
                 >
-                    <option value="">Pilih Program Studi</option>
-
-                    @foreach ($daftarProgramStudi as $prodi)
-                        <option
-                            value="{{ $prodi->id }}"
-                            data-kampus="{{ $prodi->kampus }}"
-                            {{ (string) $selectedProgramId === (string) $prodi->id ? 'selected' : '' }}
-                        >
-                            {{ $prodi->nama_prodi }} ({{ $prodi->jenjang }})
-                        </option>
-                    @endforeach
-                </select>
-
-                @error('program_studi_id')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
+                <p class="field-hint">Diisi otomatis dari data mahasiswa.</p>
             </div>
+        </div>
 
-            <div class="form-group">
-                <label for="deskripsi_keahlian" class="form-label">
-                    Deskripsi Minat dan Keahlian
-                </label>
-
-                <textarea
-                    name="deskripsi_keahlian"
-                    id="deskripsi_keahlian"
-                    class="form-control"
-                    maxlength="2000"
-                    placeholder="Ceritakan minat, kemampuan, atau bidang kompetisi yang ingin Anda kembangkan..."
-                >{{ old('deskripsi_keahlian', $mahasiswa->deskripsi_keahlian) }}</textarea>
-
-                @error('deskripsi_keahlian')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Bidang Minat Kompetisi</label>
-
-                <p class="field-hint" style="margin-bottom: 12px;">
-                    Pilih satu atau beberapa bidang yang sesuai dengan minat Anda.
-                </p>
-
-                <div class="interest-grid">
-                    @forelse ($bidangKeahlian as $bidang)
-                        <label class="interest-option">
-                            <input
-                                type="checkbox"
-                                name="bidang_keahlian[]"
-                                value="{{ $bidang->bidang_keahlian_id }}"
-                                {{ in_array($bidang->bidang_keahlian_id, old('bidang_keahlian', $selectedBidang)) ? 'checked' : '' }}
-                            >
-                            <span>{{ $bidang->nama_bidang }}</span>
-                        </label>
-                    @empty
-                        <p>Belum ada pilihan bidang minat tersedia.</p>
-                    @endforelse
+        <div class="profile-card" id="student-interest-tags">
+            <div class="profile-card-heading">
+                <span class="profile-card-number" aria-hidden="true">02</span>
+                <div>
+                    <h3 class="section-title">Bidang Minat Kompetisi</h3>
+                    <p class="section-description">Pilih beberapa topik yang sesuai dengan minat Anda untuk menemukan kompetisi yang relevan.</p>
                 </div>
-
-                @error('bidang_keahlian')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-
-                @error('bidang_keahlian.*')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
             </div>
+
+            @include('partials.tag-editor', [
+                'editorId' => 'student-interests',
+                'label' => 'Tambah Bidang Minat',
+                'placeholder' => 'Contoh: UI/UX',
+                'hint' => 'Tekan Enter atau pilih Tambah. Setiap bidang maksimal 100 karakter.',
+                'emptyMessage' => 'Belum ada minat kompetensi yang dipilih.',
+                'requiredMessage' => 'Bidang minat tidak boleh kosong.',
+                'tooLongMessage' => 'Nama bidang minat maksimal 100 karakter.',
+                'duplicateMessage' => 'Bidang minat tersebut sudah ditambahkan.',
+                'removeLabel' => 'Hapus bidang minat',
+                'availableTags' => $availableTags,
+                'selectedTags' => old('tags', $selectedTags),
+            ])
 
             <div class="form-actions">
                 <button type="submit" class="btn-save">
                     Simpan Perubahan
                 </button>
             </div>
-        </form>
-
-    </div>
+        </div>
+    </form>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const kampusSelect = document.getElementById('kampus_filter');
-    const prodiSelect = document.getElementById('program_studi_id');
-
-    function filterProgramStudi() {
-        const selectedKampus = kampusSelect.value;
-
-        Array.from(prodiSelect.options).forEach(function (option) {
-            if (!option.value) {
-                return;
-            }
-
-            const sesuaiKampus = option.dataset.kampus === selectedKampus;
-
-            option.hidden = !sesuaiKampus;
-            option.disabled = !sesuaiKampus;
-        });
-
-        const pilihan = prodiSelect.selectedOptions[0];
-
-        if (
-            pilihan &&
-            pilihan.value &&
-            pilihan.dataset.kampus !== selectedKampus
-        ) {
-            prodiSelect.value = '';
-        }
-    }
-
-    kampusSelect.addEventListener('change', function () {
-        prodiSelect.value = '';
-        filterProgramStudi();
-    });
-
-    filterProgramStudi();
-});
-</script>
 @endsection
+
+@push('scripts')
+    @include('partials.tag-editor-script')
+@endpush

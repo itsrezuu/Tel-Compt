@@ -149,16 +149,34 @@ it('tells the lecturer when the bimbingan will finish by itself and still offers
         ->assertSee('selesai otomatis setelah');
 });
 
-it('does not offer lomba that have already ended on the request form but keeps old lomba without a final date', function (): void {
-    $berjalan = selesaiOtomatisLomba(['tanggal_final' => selesaiOtomatisHari(10)]);
-    $berakhir = selesaiOtomatisLomba(['tanggal_final' => selesaiOtomatisHari(-1)]);
-    $lama = selesaiOtomatisLomba(['tanggal_final' => null]);
+it('offers lomba while registration is open regardless of the final date', function (): void {
+    $pendaftaranTerbuka = selesaiOtomatisLomba([
+        'tanggal_final' => selesaiOtomatisHari(-1),
+        'tenggat_pendaftaran' => selesaiOtomatisHari(10),
+    ]);
+    $pendaftaranDitutup = selesaiOtomatisLomba([
+        'tanggal_final' => selesaiOtomatisHari(10),
+        'tenggat_pendaftaran' => selesaiOtomatisHari(-1),
+    ]);
+    $tanpaTanggalFinal = selesaiOtomatisLomba([
+        'tanggal_final' => null,
+        'tenggat_pendaftaran' => selesaiOtomatisHari(10),
+    ]);
 
-    $this->actingAs(selesaiOtomatisUser('mahasiswa'))->get(route('bimbingan.create'))
+    $mahasiswa = selesaiOtomatisUser('mahasiswa');
+    $dosen = selesaiOtomatisUser('dosen');
+
+    $this->actingAs($mahasiswa)->get(route('bimbingan.index'))
         ->assertOk()
-        ->assertViewHas('lombaOptions', fn (array $opsi): bool => array_key_exists($berjalan->lomba_id, $opsi)
-            && array_key_exists($lama->lomba_id, $opsi)
-            && ! array_key_exists($berakhir->lomba_id, $opsi));
+        ->assertViewHas('adaLombaTersedia', true)
+        ->assertSee(route('bimbingan.create', ['dosen_id' => $dosen->getKey()]), false)
+        ->assertDontSee('type="button" disabled>Ajukan Bimbingan', false);
+
+    $this->get(route('bimbingan.create'))
+        ->assertOk()
+        ->assertViewHas('lombaOptions', fn (array $opsi): bool => array_key_exists($pendaftaranTerbuka->lomba_id, $opsi)
+            && array_key_exists($tanpaTanggalFinal->lomba_id, $opsi)
+            && ! array_key_exists($pendaftaranDitutup->lomba_id, $opsi));
 });
 
 it('reports both automatic actions from the artisan command', function (): void {

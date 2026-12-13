@@ -1,6 +1,10 @@
 @extends('layouts.dosen')
 @use('App\Support\LecturerProfilePhoto')
 
+@push('styles')
+    @include('partials.tag-editor-styles')
+@endpush
+
 @section('title', 'Profil Keahlian')
 @section('page_title', 'Profil dan Bidang Keahlian')
 
@@ -74,16 +78,12 @@
                 <input
                     type="text"
                     id="program_studi"
-                    name="program_studi"
                     class="form-control"
-                    value="{{ old('program_studi', $studyProgram) }}"
-                    required
-                    maxlength="255"
+                    value="{{ $studyProgram ?: 'Belum diatur' }}"
+                    readonly
+                    aria-readonly="true"
                 >
-
-                @error('program_studi')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
+                <small class="form-hint">Diisi otomatis dari data dosen.</small>
             </div>
 
             <div class="form-group">
@@ -156,58 +156,19 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="tagInput" class="form-label">
-                    Tambah Bidang Keahlian
-                </label>
-
-                <div class="tag-input-wrapper">
-                    <input
-                        type="text"
-                        id="tagInput"
-                        class="form-control"
-                        placeholder="Contoh: Data Mining"
-                        maxlength="100"
-                        autocomplete="off"
-                        list="availableExpertiseTags"
-                        aria-describedby="tagInputHint"
-                    >
-
-                    <button
-                        type="button"
-                        id="addTagButton"
-                        class="btn-add-tag"
-                    >
-                        + Tambah
-                    </button>
-                </div>
-
-                <small class="form-hint" id="tagInputHint">
-                    Tekan Enter atau pilih Tambah. Setiap bidang maksimal 100 karakter.
-                </small>
-
-                <div id="tagList" class="tag-list" aria-live="polite"></div>
-
-                <datalist id="availableExpertiseTags">
-                    @foreach ($availableTags as $availableTag)
-                        <option value="{{ $availableTag }}"></option>
-                    @endforeach
-                </datalist>
-
-                <div id="tagInputs"></div>
-
-                @error('tags')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-
-                @if ($errors->has('tags.*'))
-                    @foreach ($errors->get('tags.*') as $messages)
-                        @foreach ($messages as $message)
-                            <div class="error-message">{{ $message }}</div>
-                        @endforeach
-                    @endforeach
-                @endif
-            </div>
+            @include('partials.tag-editor', [
+                'editorId' => 'lecturer-expertise',
+                'label' => 'Tambah Bidang Keahlian',
+                'placeholder' => 'Contoh: Data Mining',
+                'hint' => 'Tekan Enter atau pilih Tambah. Setiap bidang maksimal 100 karakter.',
+                'emptyMessage' => 'Belum ada bidang keahlian yang dipilih.',
+                'requiredMessage' => 'Bidang keahlian tidak boleh kosong.',
+                'tooLongMessage' => 'Nama bidang keahlian maksimal 100 karakter.',
+                'duplicateMessage' => 'Bidang keahlian tersebut sudah ditambahkan.',
+                'removeLabel' => 'Hapus bidang keahlian',
+                'availableTags' => $availableTags,
+                'selectedTags' => old('tags', $selectedTags),
+            ])
         </div>
 
         {{-- SIMPAN --}}
@@ -308,121 +269,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ==========================================
-    // KELOLA TAG BIDANG KEAHLIAN
-    // ==========================================
-
-    const tagInput = document.getElementById('tagInput');
-    const addTagButton = document.getElementById('addTagButton');
-    const tagList = document.getElementById('tagList');
-    const tagInputs = document.getElementById('tagInputs');
-
-    const initialTags = @json(old('tags', $selectedTags));
-
-    let selectedTags = [];
-    const existingTags = new Set();
-
-    if (Array.isArray(initialTags)) {
-        initialTags.forEach(function (tag) {
-            if (typeof tag !== 'string') {
-                return;
-            }
-
-            const normalizedTag = tag.trim().replace(/\s+/g, ' ');
-            const comparisonTag = normalizedTag.toLocaleLowerCase('id-ID');
-
-            if (normalizedTag !== '' && !existingTags.has(comparisonTag)) {
-                existingTags.add(comparisonTag);
-                selectedTags.push(normalizedTag);
-            }
-        });
-    }
-
-    function renderTags() {
-        tagList.innerHTML = '';
-        tagInputs.innerHTML = '';
-
-        if (selectedTags.length === 0) {
-            const emptyMessage = document.createElement('span');
-            emptyMessage.className = 'tag-empty';
-            emptyMessage.textContent = 'Belum ada bidang keahlian yang dipilih.';
-            tagList.appendChild(emptyMessage);
-        }
-
-        selectedTags.forEach(function (tag, index) {
-            const tagElement = document.createElement('span');
-            tagElement.className = 'tag-item';
-
-            const tagText = document.createElement('span');
-            tagText.textContent = tag;
-
-            const removeButton = document.createElement('button');
-            removeButton.type = 'button';
-            removeButton.className = 'tag-remove';
-            removeButton.textContent = '×';
-            removeButton.setAttribute('aria-label', 'Hapus ' + tag);
-
-            removeButton.addEventListener('click', function () {
-                selectedTags.splice(index, 1);
-                renderTags();
-            });
-
-            tagElement.appendChild(tagText);
-            tagElement.appendChild(removeButton);
-            tagList.appendChild(tagElement);
-
-            const hiddenInput = document.createElement('input');
-            hiddenInput.type = 'hidden';
-            hiddenInput.name = 'tags[]';
-            hiddenInput.value = tag;
-
-            tagInputs.appendChild(hiddenInput);
-        });
-    }
-
-    function addTag() {
-        const value = tagInput.value.trim().replace(/\s+/g, ' ');
-
-        if (value === '') {
-            alert('Bidang keahlian tidak boleh kosong.');
-            tagInput.focus();
-            return;
-        }
-
-        if (value.length > 100) {
-            alert('Nama bidang keahlian maksimal 100 karakter.');
-            tagInput.focus();
-            return;
-        }
-
-        const duplicate = selectedTags.some(function (tag) {
-            return tag.toLocaleLowerCase('id-ID') === value.toLocaleLowerCase('id-ID');
-        });
-
-        if (duplicate) {
-            alert('Bidang keahlian tersebut sudah ditambahkan.');
-            tagInput.focus();
-            return;
-        }
-
-        selectedTags.push(value);
-
-        tagInput.value = '';
-        tagInput.focus();
-
-        renderTags();
-    }
-
-    addTagButton.addEventListener('click', addTag);
-
-    tagInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter') {
-            event.preventDefault();
-            addTag();
-        }
-    });
-
-    renderTags();
 });
 </script>
+@endpush
+
+@push('scripts')
+    @include('partials.tag-editor-script')
 @endpush

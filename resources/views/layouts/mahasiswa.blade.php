@@ -272,7 +272,8 @@
 
     $user = auth()->user();
     $userName = $user?->name ?? 'Mahasiswa';
-    $programStudiDisplay = $programStudiLabel ?? ($user?->program_studi ?: 'Program studi belum diatur');
+    $programStudiDisplay = $programStudiLabel
+        ?? ($user?->programStudi?->nama_prodi ?: ($user?->program_studi ?: 'Program studi belum diatur'));
     $initials = collect(explode(' ', trim($userName)))
         ->filter()
         ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))

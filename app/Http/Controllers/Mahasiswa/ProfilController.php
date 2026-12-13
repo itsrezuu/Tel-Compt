@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use App\Models\BidangKeahlian;
-use App\Models\ProgramStudi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -19,76 +18,73 @@ class ProfilController extends Controller
 
         abort_unless($mahasiswa && $mahasiswa->role === 'mahasiswa', 403);
 
-        $daftarKampus = ProgramStudi::query()
-            ->select('kampus')
-            ->distinct()
-            ->orderBy('kampus')
-            ->pluck('kampus');
-
-        $daftarProgramStudi = ProgramStudi::query()
-            ->orderBy('nama_prodi')
-            ->get();
+        $mahasiswa->loadMissing('programStudi');
+        $programStudiLabel = $mahasiswa->programStudi
+            ? $mahasiswa->programStudi->nama_prodi.' ('.$mahasiswa->programStudi->jenjang.')'
+            : $mahasiswa->program_studi;
 
         return view('mahasiswa.profil.index', [
             'mahasiswa' => $mahasiswa,
-            'bidangKeahlian' => BidangKeahlian::orderBy('nama_bidang')->get(),
-            'selectedBidang' => $mahasiswa->minatBidang()
-                ->pluck('bidang_keahlian.bidang_keahlian_id')
+            'programStudiLabel' => $programStudiLabel,
+            'availableTags' => BidangKeahlian::orderBy('nama_bidang')
+                ->pluck('nama_bidang')
                 ->toArray(),
-            'daftarKampus' => $daftarKampus,
-            'daftarProgramStudi' => $daftarProgramStudi,
+            'selectedTags' => $mahasiswa->minatBidang()
+                ->pluck('nama_bidang')
+                ->toArray(),
         ]);
     }
 
     /**
-     * Memperbarui deskripsi dan bidang minat mahasiswa.
+     * Memperbarui bidang minat mahasiswa.
      */
-
     public function update(Request $request)
     {
         $mahasiswa = $request->user();
 
         abort_unless($mahasiswa && $mahasiswa->role === 'mahasiswa', 403);
 
+        $tags = $request->input('tags', []);
+
+        if (is_array($tags)) {
+            $tags = array_map(function ($tag) {
+                return is_string($tag)
+                    ? trim(preg_replace('/\s+/', ' ', $tag))
+                    : $tag;
+            }, $tags);
+        }
+
+        $request->merge(['tags' => $tags]);
+
         $validated = $request->validate([
-            'program_studi_id' => [
-                'nullable',
-                'integer',
-                'exists:program_studi,id',
-            ],
-            'deskripsi_keahlian' => [
-                'nullable',
-                'string',
-                'max:2000',
-            ],
-            'bidang_keahlian' => [
+            'tags' => [
                 'nullable',
                 'array',
             ],
-            'bidang_keahlian.*' => [
+            'tags.*' => [
                 'required',
-                'integer',
-                'distinct',
-                'exists:bidang_keahlian,bidang_keahlian_id',
+                'string',
+                'max:100',
+                'distinct:ignore_case',
             ],
         ], [
-            'program_studi_id.exists' => 'Program studi yang dipilih tidak valid.',
-            'bidang_keahlian.*.exists' => 'Pilihan bidang minat tidak valid.',
-            'bidang_keahlian.*.distinct' => 'Bidang minat tidak boleh dipilih dua kali.',
+            'tags.*.required' => 'Tag bidang minat tidak boleh kosong.',
+            'tags.*.max' => 'Nama bidang minat maksimal 100 karakter.',
+            'tags.*.distinct' => 'Bidang minat tidak boleh dipilih dua kali.',
         ]);
 
         DB::transaction(function () use ($mahasiswa, $validated) {
-            $mahasiswa->program_studi_id = $validated['program_studi_id'] ?? null;
+            $tagIds = [];
 
-            $mahasiswa->update([
-                'deskripsi_keahlian' => $validated['deskripsi_keahlian'] ?? null,
-            ]);
+            foreach ($validated['tags'] ?? [] as $namaTag) {
+                $tag = BidangKeahlian::firstOrCreate([
+                    'nama_bidang' => $namaTag,
+                ]);
 
-            $mahasiswa->save();
+                $tagIds[] = $tag->bidang_keahlian_id;
+            }
 
-            $mahasiswa->minatBidang()->sync(
-                $validated['bidang_keahlian'] ?? []
-            );
+            $mahasiswa->minatBidang()->sync($tagIds);
         });
 
         return redirect()

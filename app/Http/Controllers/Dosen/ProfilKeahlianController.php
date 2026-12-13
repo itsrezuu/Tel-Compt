@@ -7,8 +7,8 @@ use App\Models\BidangKeahlian;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 class ProfilKeahlianController extends Controller
@@ -19,6 +19,11 @@ class ProfilKeahlianController extends Controller
         $dosen = Auth::user();
 
         abort_unless($dosen && $dosen->role === 'dosen', 403);
+
+        $dosen->loadMissing('programStudi');
+        $studyProgram = $dosen->programStudi
+            ? $dosen->programStudi->nama_prodi.' ('.$dosen->programStudi->jenjang.')'
+            : $dosen->program_studi;
 
         $selectedTags = $dosen->keahlian()
             ->pluck('nama_bidang')
@@ -31,7 +36,7 @@ class ProfilKeahlianController extends Controller
         return view('dosen.profil-keahlian', [
             'dosen' => $dosen,
             'profileName' => $dosen->name,
-            'studyProgram' => $dosen->program_studi,
+            'studyProgram' => $studyProgram,
             'expertiseDescription' => $dosen->deskripsi_keahlian,
             'profilePhoto' => $dosen->foto_profil,
             'selectedTags' => $selectedTags,
@@ -64,7 +69,6 @@ class ProfilKeahlianController extends Controller
         // Validasi data profil, tag, foto, dan permintaan hapus foto.
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'program_studi' => ['required', 'string', 'max:255'],
             'deskripsi_keahlian' => ['required', 'string'],
 
             'tags' => ['required', 'array', 'min:1'],
@@ -103,7 +107,7 @@ class ProfilKeahlianController extends Controller
         // Jika foto baru diunggah, proses upload lebih diprioritaskan
         // daripada permintaan hapus foto.
         $shouldDeletePhoto = $request->boolean('hapus_foto_profil')
-            && !$request->hasFile('foto_profil');
+            && ! $request->hasFile('foto_profil');
 
         try {
             // Simpan foto baru jika dosen mengunggah foto.
@@ -111,7 +115,7 @@ class ProfilKeahlianController extends Controller
                 $newPhotoPath = $request->file('foto_profil')
                     ->store('foto-profil', 'public');
 
-                if (!$newPhotoPath) {
+                if (! $newPhotoPath) {
                     throw new \RuntimeException(
                         'Foto profil gagal disimpan.'
                     );
@@ -137,7 +141,6 @@ class ProfilKeahlianController extends Controller
 
                 $profileData = [
                     'name' => $validated['name'],
-                    'program_studi' => $validated['program_studi'],
                     'deskripsi_keahlian' => $validated['deskripsi_keahlian'],
                 ];
 

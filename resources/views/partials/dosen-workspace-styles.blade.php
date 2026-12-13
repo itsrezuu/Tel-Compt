@@ -12,6 +12,7 @@
     .role-dosen .content { padding-top: 28px; }
     .role-dosen .flash { border-radius: 10px; box-shadow: 0 3px 10px rgba(31, 47, 89, .03); }
     .role-dosen .nav-link { min-height: 42px; border-radius: 9px; }
+    .role-dosen .nav-link > span { white-space: nowrap; }
     .role-dosen .role-badge { border-radius: 9px; }
     .role-dosen .sidebar-footer { margin-top: auto; }
 
@@ -157,10 +158,6 @@
     .profile-page-header .profile-jump { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 12px; border: 1px solid #dedbfa; border-radius: 9px; color: #5144bc; background: #f7f6ff; font-size: 15px; font-weight: 700; }
     .profile-container form { display: grid; gap: 16px; }
     .profile-card { min-width: 0; margin: 0; padding: 22px; border: 1px solid #e2e8f2; border-radius: 14px; background: #fff; box-shadow: 0 4px 16px rgba(31,47,89,.025); }
-    .profile-card-heading { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 18px; }
-    .profile-card-number { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border-radius: 9px; color: #5144bc; background: #f0efff; font-size: 15px; font-weight: 800; }
-    .section-title { margin: 1px 0 3px; color: var(--dosen-ink); font-size: 17px; font-weight: 700; }
-    .section-description { margin: 0; color: #7a879d; font-size: 15px; line-height: 1.55; }
     .form-group { margin-bottom: 16px; }
     .form-group:last-child { margin-bottom: 0; }
     .form-label { display: block; margin-bottom: 6px; color: #46536c; font-size: 15px; font-weight: 700; }
@@ -177,16 +174,7 @@
     .photo-upload input[type="file"] { padding: 8px; background: #fbfcff; }
     .btn-delete-photo { width: fit-content; min-height: 34px; margin-top: 9px; padding: 7px 10px; border: 1px solid #f2cbd0; border-radius: 8px; color: #ab3447; background: #fff; font-size: 14px; font-weight: 700; transition: background .15s ease; }
     .btn-delete-photo:hover { background: #fff5f6; }
-    .tag-input-wrapper { display: flex; gap: 8px; margin-bottom: 10px; }
-    .tag-input-wrapper input { flex: 1; min-width: 0; }
-    .btn-add-tag { min-height: 42px; padding: 9px 14px; border: 0; border-radius: 9px; color: #fff; background: #5144c5; font-size: 15px; font-weight: 700; }
-    .btn-add-tag:hover { background: #4236ac; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .tag-item { display: inline-flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid #e1defb; border-radius: 999px; color: #5144bc; background: #f4f3ff; font-size: 14px; font-weight: 700; }
-    .tag-remove { display: inline-grid; width: 20px; height: 20px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #746bc3; background: transparent; font-size: 15px; line-height: 1; }
-    .tag-remove:hover { color: #a13a4b; background: #fdecef; }
-    .tag-empty { width: 100%; padding: 12px; border: 1px dashed #d9dfeb; border-radius: 9px; color: #8792a7; background: #fbfcff; font-size: 15px; }
-    .profile-save-row { position: sticky; bottom: 14px; z-index: 5; display: flex; justify-content: flex-end; }
+    .profile-save-row { display: flex; justify-content: flex-end; margin-top: 16px; }
     .btn-save { min-height: 42px; padding: 10px 18px; border: 0; border-radius: 9px; color: #fff; background: #5144c5; box-shadow: 0 8px 20px rgba(50,40,155,.18); font-size: 15px; font-weight: 700; }
     .btn-save:hover { background: #4236ac; }
 
@@ -207,18 +195,7 @@
     .notification-center--dosen .notification-filters { gap: 7px; }
     .notification-center--dosen .notification-filters a { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 11px; border-color: #e6eaf3; border-radius: 9px; color: #697790; background: #fff; font-size: 14px; font-weight: 700; }
     .notification-center--dosen .notification-filters a.active { border-color: #d8d4ff; color: #5144bc; background: #f3f2ff; }
-    .notification-center--dosen .notification-action { min-height: 36px; padding: 8px 11px; border-color: #dedbfa; border-radius: 9px; color: #5144bc; background: #f7f6ff; font-size: 14px; font-weight: 700; }
-    .notification-center--dosen .notification-action:hover { background: #efedff; }
-    .notification-center--dosen .notification-list { gap: 10px; }
-    .notification-center--dosen .notification-card { align-items: center; gap: 14px; padding: 16px; border-color: #e3e8f2; border-radius: 13px; box-shadow: 0 3px 12px rgba(31,47,89,.025); }
-    .notification-center--dosen .notification-card.unread { border-left: 4px solid #5144c5; background: linear-gradient(90deg, #faf9ff, #fff 45%); }
-    .notification-center--dosen .notification-card h2 { color: #283451; font-size: 15px; letter-spacing: -.01em; }
-    .notification-center--dosen .notification-card p { color: #74819a; font-size: 15px; }
-    .notification-center--dosen .notification-card time { color: #8792a7; font-size: 14px; }
-    .notification-center--dosen .notification-card-actions { justify-content: flex-end; }
-    .notification-center--dosen .notification-card-actions a { color: #5144bc; font-size: 14px; font-weight: 700; }
     .notification-center--dosen .notification-state { display: inline-flex; margin: 0 0 6px; padding: 3px 7px; border-radius: 999px; color: #5144bc; background: #f0efff; font-size: 13px; font-weight: 700; }
-    .notification-center--dosen .notification-empty { padding: 40px 20px; border-color: #d9dfeb; border-radius: 13px; color: #74819a; background: #fff; font-size: 15px; }
 
     @media (max-width: 1100px) {
         .dosen-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -279,15 +256,11 @@
         .profile-page-header .profile-jump { align-self: flex-start; }
         .profile-photo-section { align-items: flex-start; }
         .photo-upload { min-width: 0; }
-        .notification-center--dosen .notification-card { align-items: flex-start; flex-direction: column; }
-        .notification-center--dosen .notification-card-actions { justify-content: flex-start; }
         .notification-page-heading { align-items: flex-start; }
     }
     @media (max-width: 390px) {
         .dosen-stats { grid-template-columns: 1fr; }
         .dosen-panel-heading { flex-direction: column; }
-        .tag-input-wrapper { align-items: stretch; flex-direction: column; }
-        .tag-input-wrapper .btn-add-tag { align-self: flex-start; }
         .role-dosen .bm-tabs { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 3px; }
         .role-dosen .bm-tab { flex: 0 0 auto; }
         .role-dosen .history-period label { flex: 0 0 100%; }

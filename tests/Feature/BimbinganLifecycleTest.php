@@ -95,6 +95,23 @@ it('allows a student to apply to different competitions with the same lecturer a
     expect(Bimbingan::query()->where('mahasiswa_id', $student->getKey())->where('dosen_id', $lecturer->getKey())->count())->toBe(2);
 });
 
+it('rejects a bimbingan application when the published lomba registration deadline has passed', function (): void {
+    $student = bimbinganLifecycleUser('mahasiswa');
+    $lecturer = bimbinganLifecycleUser('dosen');
+    $competition = bimbinganLifecycleLomba('Kompetisi Pendaftaran Ditutup');
+    $competition->update(['tenggat_pendaftaran' => now()->subDay()->toDateString()]);
+
+    $this->actingAs($student)
+        ->post(route('bimbingan.store'), bimbinganLifecyclePayload(
+            $student,
+            $lecturer,
+            (int) $competition->getKey(),
+        ))
+        ->assertSessionHasErrors('lomba_id');
+
+    $this->assertDatabaseCount('bimbingan', 0);
+});
+
 it('resubmits the same rejected application to another lecturer', function (): void {
     $student = bimbinganLifecycleUser('mahasiswa');
     $oldLecturer = bimbinganLifecycleUser('dosen');
