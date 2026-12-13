@@ -4,8 +4,6 @@
 @section('page_title', 'Tinjau Usulan')
 
 @section('content')
-@include('partials.usulan-styles')
-
 @php
     $tabs = [
         'menunggu'       => 'Menunggu',
@@ -33,9 +31,15 @@
 <form method="GET" action="{{ route('admin.usulan.index') }}" role="search">
     <input type="hidden" name="status" value="{{ $status }}">
     <label for="q" class="search-label">Cari usulan</label>
-    <div class="search-box">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Judul, nomor usulan atau pengaju" autocomplete="off">
+    <div class="search-row">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Judul, nomor usulan atau pengaju" autocomplete="off">
+        </div>
+        <button class="search-submit" type="submit">Cari usulan</button>
+        @if (request()->filled('q'))
+            <a class="search-clear" href="{{ route('admin.usulan.index', ['status' => $status]) }}">Hapus filter</a>
+        @endif
     </div>
 </form>
 
@@ -53,11 +57,11 @@
         <tbody>
             @forelse ($usulans as $usulan)
                 <tr>
-                    <td class="judul">{{ $usulan->nomor }} · {{ $usulan->judul_lomba }}</td>
-                    <td>{{ $usulan->pengaju?->name ?? '-' }}</td>
-                    <td>{{ $usulan->created_at->locale('id')->translatedFormat('d M Y') }}</td>
-                    <td><span class="badge {{ $usulan->badge_class }}">{{ $usulan->status_label }}</span></td>
-                    <td><a class="link" href="{{ route('admin.usulan.show', $usulan) }}">Buka tinjauan</a></td>
+                    <td class="judul" data-label="Usulan">{{ $usulan->nomor }} · {{ $usulan->judul_lomba }}</td>
+                    <td data-label="Pengaju">{{ $usulan->pengaju?->name ?? '-' }}</td>
+                    <td data-label="Diterima">{{ $usulan->created_at->locale('id')->translatedFormat('d M Y') }}</td>
+                    <td data-label="Status"><span class="badge {{ $usulan->badge_class }}">{{ $usulan->status_label }}</span></td>
+                    <td data-label="Aksi"><a class="link" href="{{ route('admin.usulan.show', $usulan) }}">Buka tinjauan</a></td>
                 </tr>
             @empty
                 <tr>

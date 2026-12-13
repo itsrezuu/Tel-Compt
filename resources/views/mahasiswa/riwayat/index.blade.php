@@ -45,7 +45,7 @@
     .history-summary-card span {
         display: block;
         color: #64748b;
-        font-size: 13px;
+        font-size: 14px;
         margin-bottom: 6px;
     }
 
@@ -97,13 +97,13 @@
 
     .history-type {
         color: #64748b;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
     }
 
     .history-date {
         color: #94a3b8;
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .history-title {
@@ -115,7 +115,7 @@
 
     .history-description {
         color: #64748b;
-        font-size: 13px;
+        font-size: 14px;
         margin: 0 0 12px;
         overflow-wrap: anywhere;
     }
@@ -134,14 +134,14 @@
         border-radius: 20px;
         background: #f1f5f9;
         color: #475569;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
     }
 
     .history-link {
         color: #2563eb;
         text-decoration: none;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
     }
 

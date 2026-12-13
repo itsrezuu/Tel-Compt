@@ -5,244 +5,15 @@
 @section('page_title', 'Profil dan Bidang Keahlian')
 
 @section('content')
-<style>
-    .profile-container {
-        max-width: 1000px;
-        margin: 0 auto;
-    }
-
-    .profile-card {
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 24px;
-        margin-bottom: 20px;
-    }
-
-    .section-title {
-        font-size: 18px;
-        font-weight: 700;
-        color: #111827;
-        margin-bottom: 6px;
-    }
-
-    .section-description {
-        color: #6b7280;
-        font-size: 13px;
-        margin-bottom: 24px;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    .form-group:last-child {
-        margin-bottom: 0;
-    }
-
-    .form-label {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-        color: #374151;
-        margin-bottom: 8px;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 11px 13px;
-        border: 1px solid #d1d5db;
-        border-radius: 7px;
-        font-size: 13px;
-        color: #111827;
-        background: #fff;
-        outline: none;
-        box-sizing: border-box;
-    }
-
-    .form-control:focus {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, .1);
-    }
-
-    textarea.form-control {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-    .form-hint {
-        display: block;
-        color: #9ca3af;
-        font-size: 11px;
-        margin-top: 6px;
-    }
-
-    .profile-photo-section {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .photo-preview {
-        width: 100px;
-        height: 100px;
-        border-radius: 50%;
-        background: #eef2ff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        flex-shrink: 0;
-        color: #4f46e5;
-        font-size: 28px;
-        font-weight: 700;
-    }
-
-    .photo-preview img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .photo-preview img[hidden] {
-        display: none;
-    }
-
-    .photo-upload {
-        flex: 1;
-        min-width: 220px;
-    }
-
-    .btn-delete-photo {
-        width: fit-content;
-        padding: 8px 13px;
-        border: 1px solid #fecaca;
-        border-radius: 6px;
-        background: #fff;
-        color: #dc2626;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: .2s ease;
-        margin-top: 10px;
-    }
-
-    .btn-delete-photo:hover {
-        background: #fef2f2;
-        border-color: #dc2626;
-    }
-
-    .tag-input-wrapper {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 14px;
-    }
-
-    .tag-input-wrapper input {
-        flex: 1;
-    }
-
-    .btn-add-tag {
-        padding: 10px 16px;
-        border: none;
-        border-radius: 7px;
-        background: #4f46e5;
-        color: white;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .btn-add-tag:hover {
-        background: #4338ca;
-    }
-
-    .tag-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-        margin-top: 12px;
-    }
-
-    .tag-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 7px 11px;
-        border-radius: 20px;
-        background: #eef2ff;
-        color: #4338ca;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .tag-remove {
-        border: none;
-        background: transparent;
-        color: #6366f1;
-        font-size: 16px;
-        line-height: 1;
-        cursor: pointer;
-        padding: 0;
-    }
-
-    .tag-remove:hover {
-        color: #dc2626;
-    }
-
-    .tag-empty {
-        color: #9ca3af;
-        font-size: 12px;
-    }
-
-    .error-message {
-        color: #dc2626;
-        font-size: 12px;
-        margin-top: 6px;
-    }
-
-    .alert-success {
-        padding: 12px 16px;
-        margin-bottom: 20px;
-        background: #ecfdf5;
-        color: #047857;
-        border: 1px solid #a7f3d0;
-        border-radius: 8px;
-        font-size: 13px;
-    }
-
-    .btn-save {
-        padding: 12px 22px;
-        border: none;
-        border-radius: 7px;
-        background: #4f46e5;
-        color: white;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .btn-save:hover {
-        background: #4338ca;
-    }
-
-    @media (max-width: 600px) {
-        .profile-card {
-            padding: 17px;
-        }
-
-        .tag-input-wrapper {
-            flex-direction: column;
-        }
-
-        .btn-add-tag {
-            width: 100%;
-        }
-    }
-</style>
-
 <div class="profile-container">
+    <header class="profile-page-header">
+        <div>
+            <p class="profile-page-kicker">Profil publik dosen</p>
+            <h2>Profil &amp; Keahlian</h2>
+            <p>Pastikan informasi dan bidang keahlian Anda selalu terbaru agar mahasiswa mudah menemukan pendamping yang sesuai.</p>
+        </div>
+        <a class="profile-jump" href="#expertise-tags">Kelola bidang keahlian <span aria-hidden="true">↓</span></a>
+    </header>
 
     {{-- INFORMASI PROFIL --}}
     <form
@@ -261,10 +32,13 @@
         >
 
         <div class="profile-card">
-            <h3 class="section-title">Informasi Profil</h3>
-            <p class="section-description">
-                Kelola informasi dasar dan foto profil dosen.
-            </p>
+            <div class="profile-card-heading">
+                <span class="profile-card-number" aria-hidden="true">01</span>
+                <div>
+                    <h3 class="section-title">Informasi dasar</h3>
+                    <p class="section-description">Nama, program studi, dan foto yang tampil di profil dosen.</p>
+                </div>
+            </div>
 
             <div class="form-group">
                 <label for="name" class="form-label">
@@ -329,7 +103,7 @@
                         <img
                             id="photoPreview"
                             src="{{ $profilePhotoUrl ?? '' }}"
-                            alt="Foto profil dosen"
+                            alt=""
                             @if (!$profilePhotoUrl) hidden @endif
                         >
                     </div>
@@ -368,10 +142,13 @@
 
         {{-- DESKRIPSI KEAHLIAN --}}
         <div class="profile-card">
-            <h3 class="section-title">Deskripsi Keahlian</h3>
-            <p class="section-description">
-                Jelaskan bidang keahlian, pengalaman, atau fokus penelitian.
-            </p>
+            <div class="profile-card-heading">
+                <span class="profile-card-number" aria-hidden="true">02</span>
+                <div>
+                    <h3 class="section-title">Ringkasan keahlian</h3>
+                    <p class="section-description">Ceritakan pengalaman, fokus penelitian, atau topik pendampingan yang Anda kuasai.</p>
+                </div>
+            </div>
 
             <div class="form-group">
                 <label
@@ -395,12 +172,14 @@
         </div>
 
         {{-- BIDANG KEAHLIAN --}}
-        <div class="profile-card">
-            <h3 class="section-title">Bidang Keahlian</h3>
-            <p class="section-description">
-                Tambahkan bidang keahlian yang sesuai dengan kompetensi dosen.
-                Bidang keahlian ini dapat digunakan mahasiswa untuk mencari dosen.
-            </p>
+        <div class="profile-card" id="expertise-tags">
+            <div class="profile-card-heading">
+                <span class="profile-card-number" aria-hidden="true">03</span>
+                <div>
+                    <h3 class="section-title">Bidang keahlian</h3>
+                    <p class="section-description">Pilih beberapa topik agar mahasiswa dapat menemukan Anda melalui pencarian bidang keahlian.</p>
+                </div>
+            </div>
 
             <div class="form-group">
                 <label for="tagInput" class="form-label">
@@ -414,6 +193,9 @@
                         class="form-control"
                         placeholder="Contoh: Data Mining"
                         maxlength="100"
+                        autocomplete="off"
+                        list="availableExpertiseTags"
+                        aria-describedby="tagInputHint"
                     >
 
                     <button
@@ -425,11 +207,17 @@
                     </button>
                 </div>
 
-                <small class="form-hint">
-                    Tekan tombol Tambah untuk memasukkan bidang keahlian.
+                <small class="form-hint" id="tagInputHint">
+                    Tekan Enter atau pilih Tambah. Setiap bidang maksimal 100 karakter.
                 </small>
 
-                <div id="tagList" class="tag-list"></div>
+                <div id="tagList" class="tag-list" aria-live="polite"></div>
+
+                <datalist id="availableExpertiseTags">
+                    @foreach ($availableTags as $availableTag)
+                        <option value="{{ $availableTag }}"></option>
+                    @endforeach
+                </datalist>
 
                 <div id="tagInputs"></div>
 
@@ -448,7 +236,7 @@
         </div>
 
         {{-- SIMPAN --}}
-        <div style="display: flex; justify-content: flex-end; margin-bottom: 30px;">
+        <div class="profile-save-row">
             <button type="submit" class="btn-save">
                 Simpan Perubahan
             </button>

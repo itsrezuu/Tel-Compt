@@ -2,12 +2,8 @@
 @use('App\Models\Bimbingan')
 @use('App\Models\Konsultasi')
 
-@section('title', 'Log Bimbingan')
-@section('page_title', 'Log Bimbingan')
-
-@push('styles')
-    @include('bimbingan._styles')
-@endpush
+@section('title', 'Detail Konsultasi')
+@section('page_title', 'Detail Konsultasi')
 
 @php
     $selesai = $item->status !== Konsultasi::MENUNGGU;
@@ -19,9 +15,12 @@
     @include('bimbingan._errors')
 
     <div>
-        <p class="bm-crumb"><a href="{{ route('dosen.konsultasi.index') }}">Log bimbingan</a> / {{ $item->mahasiswa->name }}</p>
+        <p class="bm-crumb"><a href="{{ route('dosen.konsultasi.index') }}">Permintaan konsultasi</a> / {{ $item->mahasiswa->name }}</p>
         <div class="bm-head">
-            <h2>Log {{ $item->kode }}</h2>
+            <div>
+                <h2>Log konsultasi {{ $item->kode }}</h2>
+                <p>Periksa isi log dan konteks bimbingan sebelum memberi tanggapan.</p>
+            </div>
             @include('bimbingan._status', ['status' => $item->status])
         </div>
     </div>
@@ -37,8 +36,9 @@
                     @csrf
                     @method('PATCH')
                     <div class="bm-field">
-                        <label class="bm-label" for="pertanyaan">Isi log *</label>
+                    <label class="bm-label" for="pertanyaan">Isi log mahasiswa *</label>
                         <textarea id="pertanyaan" name="pertanyaan" class="bm-textarea" maxlength="1000" required>{{ old('pertanyaan', $item->pertanyaan) }}</textarea>
+                    <p class="bm-hint">Perubahan hanya dapat disimpan selama log masih menunggu keputusan.</p>
                     </div>
                     <button type="submit" class="bm-btn bm-btn-ghost">Simpan perubahan isi log</button>
                 </form>
@@ -76,7 +76,7 @@
                 @csrf
                 @method('PATCH')
                 <div class="bm-field">
-                    <label class="bm-label" for="catatan">Catatan keputusan *</label>
+                    <label class="bm-label" for="catatan">Arahan atau catatan keputusan *</label>
                     <textarea id="catatan" name="catatan" class="bm-textarea" maxlength="2000" required>{{ old('catatan') }}</textarea>
                 </div>
                 <div class="bm-actions">

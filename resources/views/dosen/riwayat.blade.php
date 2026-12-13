@@ -3,26 +3,8 @@
 @use('Illuminate\Support\Carbon')
 @use('Illuminate\Support\Str')
 
-@section('title', 'Riwayat konsultasi & bimbingan')
+@section('title', 'Riwayat')
 @section('page_title', 'Riwayat')
-
-@push('styles')
-    @include('bimbingan._styles')
-    <style>
-        .history-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-        .history-period { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .history-period label { color: var(--muted); font-size: 13px; }
-        .history-period .bm-input { width: 170px; padding: 10px 12px; }
-        .history-period .bm-btn { padding: 10px 14px; }
-        .history-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-        .history-pagination p { margin: 0; color: var(--muted); font-size: 12px; }
-        .history-note { white-space: pre-line; }
-        @media (max-width: 620px) {
-            .history-period { width: 100%; }
-            .history-period .bm-input { flex: 1; min-width: 140px; }
-        }
-    </style>
-@endpush
 
 @php
     $jenisFilter = [
@@ -36,8 +18,8 @@
 <div class="bm-page">
     <div class="bm-head">
         <div>
-            <h2>Riwayat konsultasi &amp; bimbingan</h2>
-            <p>Permintaan yang telah Anda tanggapi dan putuskan.</p>
+            <h2>Riwayat pendampingan</h2>
+            <p>Temukan kembali keputusan dan arahan yang telah diberikan kepada mahasiswa.</p>
         </div>
     </div>
 
@@ -54,7 +36,7 @@
 
         <form class="history-period" method="GET" action="{{ route('dosen.riwayat') }}">
             <input type="hidden" name="jenis" value="{{ $jenis }}">
-            <label for="periode">Periode bulan</label>
+            <label for="periode">Saring menurut bulan</label>
             <input class="bm-input" type="month" id="periode" name="periode" value="{{ $periode }}">
             <button class="bm-btn bm-btn-ghost" type="submit">Terapkan</button>
             @if ($periode !== '')
@@ -62,6 +44,8 @@
             @endif
         </form>
     </div>
+
+    <p class="bm-meta dosen-result-count">{{ $items->total() }} catatan ditemukan{{ $periode ? ' pada '.$periode : '' }}.</p>
 
     <div class="bm-table-wrap">
         <table class="bm-table">
@@ -77,14 +61,14 @@
             <tbody>
                 @forelse ($items as $item)
                     <tr class="{{ $pilih && $pilih->kode === $item->kode ? 'selected' : '' }}">
-                        <td>
+                        <td data-label="Permintaan">
                             <span class="strong">{{ $item->kode }} · {{ Str::limit($item->permintaan, 46) }}</span>
                             <span class="sub">{{ $item->jenis === 'konsultasi' ? 'Konsultasi' : 'Bimbingan' }}</span>
                         </td>
-                        <td>{{ $item->jenis === 'bimbingan' ? $item->nama_tim : $item->mahasiswa }}</td>
-                        <td>{{ Bimbingan::formatWaktu(Carbon::parse($item->selesai)) }}</td>
-                        <td>@include('bimbingan._status', ['status' => $item->status])</td>
-                        <td>
+                        <td data-label="Mahasiswa / tim">{{ $item->jenis === 'bimbingan' ? $item->nama_tim : $item->mahasiswa }}</td>
+                        <td data-label="Selesai">{{ Bimbingan::formatWaktu(Carbon::parse($item->selesai)) }}</td>
+                        <td data-label="Status">@include('bimbingan._status', ['status' => $item->status])</td>
+                        <td data-label="Aksi">
                             <a
                                 class="bm-link"
                                 href="{{ route('dosen.riwayat', [

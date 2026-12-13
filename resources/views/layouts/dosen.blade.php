@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Profil & Keahlian') · TEL-COMPT</title>
+    <title>@yield('title', 'Dasbor Dosen') · TEL-COMPT</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,17 +13,17 @@
 
     <style>
         :root {
-            --sidebar-bg: #32289b;
+            --sidebar-bg: #34278f;
             --sidebar-active: rgba(255, 255, 255, .16);
             --sidebar-hover: rgba(255, 255, 255, .08);
             --sidebar-text: #d8d6f5;
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --ink: #1b2559;
+            --primary: #5144c5;
+            --primary-dark: #4236ac;
+            --ink: #1e2b50;
             --muted: #71809f;
-            --line: #dfe6f1;
+            --line: #e3e8f2;
             --surface: #ffffff;
-            --page: #f7f9fc;
+            --page: #f6f7fb;
             --sidebar-w: 222px;
             --topbar-h: 65px;
         }
@@ -42,8 +42,8 @@
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background: var(--page);
             color: var(--ink);
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 16px;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -94,7 +94,7 @@
         }
 
         .brand-sub {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--sidebar-text);
             margin-top: 5px;
         }
@@ -102,7 +102,7 @@
         .role-badge {
             background: var(--sidebar-active);
             color: #fff;
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 500;
             padding: 8px 12px;
             border-radius: 7px;
@@ -123,7 +123,7 @@
             padding: 10px 12px;
             border-radius: 7px;
             color: var(--sidebar-text);
-            font-size: 13px;
+            font-size: 16px;
             transition: background .15s ease, color .15s ease;
         }
 
@@ -170,7 +170,7 @@
             justify-content: center;
             background: #edf4ff;
             color: #2563eb;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
         }
 
@@ -189,12 +189,12 @@
         .sidebar-footer .name {
             color: #fff;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 15px;
             overflow-wrap: anywhere;
         }
 
         .sidebar-footer .meta {
-            font-size: 12px;
+            font-size: 14px;
             margin-top: 5px;
         }
 
@@ -203,7 +203,7 @@
             border: 0;
             padding: 0;
             color: inherit;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .logout-btn:hover {
@@ -242,7 +242,7 @@
         }
 
         .topbar-title {
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 600;
             margin: 0;
             color: #1e2a4b;
@@ -305,20 +305,20 @@
 
         .bell .notification-dot {
             position: absolute;
-            top: 6px;
-            right: 6px;
-            min-width: 16px;
-            height: 16px;
+            top: -2px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
             padding: 0 4px;
+            border: 2px solid var(--surface);
             border-radius: 999px;
             background: #dc2626;
             color: #fff;
-            font-size: 10px;
-            font-weight: 600;
-            line-height: 16px;
-            text-align: center;
-            border: 2px solid var(--surface);
-            box-sizing: content-box;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
         }
 
         .profile {
@@ -326,7 +326,7 @@
             align-items: center;
             gap: 12px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 15px;
         }
 
         /* Avatar pojok kanan atas */
@@ -337,7 +337,7 @@
             border-radius: 50%;
             background: #edf4ff;
             color: var(--primary);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -363,7 +363,7 @@
             border-radius: 8px;
             padding: 12px 16px;
             margin-bottom: 20px;
-            font-size: 14px;
+            font-size: 15px;
         }
 
         .flash.success {
@@ -442,11 +442,14 @@
         }
     </style>
 
+    @include('bimbingan._styles')
+    @include('partials.dosen-workspace-styles')
     @stack('styles')
+    @include('partials.workspace-typography')
     @include('partials.static-text-cursor')
 </head>
 
-<body>
+<body class="role-dosen">
 @php
     $currentUser = auth()->user();
 
@@ -467,37 +470,37 @@
     $menus = [
         [
             'label' => 'Dasbor',
-            'href' => url('/dosen/dashboard'),
+            'href' => route('dosen.dashboard'),
             'match' => 'dosen/dashboard*',
             'icon' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
         ],
         [
             'label' => 'Profil & Keahlian',
-            'href' => url('/dosen/profil-keahlian'),
+            'href' => route('dosen.profil-keahlian'),
             'match' => 'dosen/profil-keahlian*',
             'icon' => '<path d="M8 21h8M12 17v4M7 4h10l-1 8-4 3-4-3-1-8Z"/><path d="M7 6H4v3c0 2 1 3 4 3M17 6h3v3c0 2-1 3-4 3"/>',
         ],
         [
             'label' => 'Permintaan Konsultasi',
-            'href' => url('/dosen/permintaan-konsultasi'),
+            'href' => route('dosen.konsultasi.index'),
             'match' => 'dosen/permintaan-konsultasi*',
-            'icon' => '<path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Z"/>',
+            'icon' => '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 10h8M8 14h5"/>',
         ],
         [
             'label' => 'Permintaan Bimbingan',
-            'href' => url('/dosen/permintaan-bimbingan'),
+            'href' => route('dosen.bimbingan.index'),
             'match' => 'dosen/permintaan-bimbingan*',
             'icon' => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>',
         ],
         [
             'label' => 'Riwayat',
-            'href' => url('/dosen/riwayat'),
+            'href' => route('dosen.riwayat'),
             'match' => 'dosen/riwayat*',
-            'icon' => '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>',
+            'icon' => '<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
         ],
         [
             'label' => 'Notifikasi',
-            'href' => url('/dosen/notifikasi'),
+            'href' => route('dosen.notifikasi.index'),
             'match' => 'dosen/notifikasi*',
             'icon' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
         ],
@@ -533,7 +536,7 @@
     <div class="sidebar-footer">
         <div class="sidebar-avatar">
             @if ($photoUrl)
-                <img src="{{ $photoUrl }}" alt="Foto {{ $userName }}">
+                <img src="{{ $photoUrl }}" alt="">
             @else
                 {{ $initials }}
             @endif
@@ -570,12 +573,12 @@
                 </svg>
             </button>
 
-            <h1 class="topbar-title">@yield('page_title', 'Profil & Keahlian')</h1>
+            <h1 class="topbar-title">@yield('page_title', 'Dasbor')</h1>
         </div>
 
         <div class="topbar-right">
             <a
-                href="{{ url('/dosen/notifikasi') }}"
+                href="{{ route('dosen.notifikasi.index') }}"
                 class="bell"
                 aria-label="Notifikasi{{ $unread ? ' ('.$unread.' belum dibaca)' : '' }}"
             >
@@ -595,9 +598,9 @@
                 <span>Dosen</span>
 
                 {{-- Avatar pojok kanan atas --}}
-                <span class="avatar">
+                <span class="avatar" aria-hidden="true">
                     @if ($photoUrl)
-                        <img src="{{ $photoUrl }}" alt="Foto {{ $userName }}">
+                        <img src="{{ $photoUrl }}" alt="">
                     @else
                         {{ $initials }}
                     @endif

@@ -34,8 +34,8 @@
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background: var(--page);
             color: var(--ink);
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 16px;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
         a { color: inherit; text-decoration: none; }
@@ -59,11 +59,11 @@
         }
         .brand { padding: 0 12px; margin-bottom: 24px; }
         .brand-name { font-size: 22px; font-weight: 700; letter-spacing: .2px; color: #fff; line-height: 1.2; }
-        .brand-sub { font-size: 12px; color: var(--sidebar-text); margin-top: 5px; }
+        .brand-sub { font-size: 14px; color: var(--sidebar-text); margin-top: 5px; }
         .role-badge {
             background: var(--sidebar-active);
             color: #fff;
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 500;
             padding: 8px 12px;
             border-radius: 7px;
@@ -78,7 +78,7 @@
             padding: 10px 12px;
             border-radius: 7px;
             color: var(--sidebar-text);
-            font-size: 13px;
+            font-size: 16px;
             transition: background .15s ease, color .15s ease;
         }
         .nav-link svg {
@@ -94,9 +94,9 @@
         .nav-link:hover { background: var(--sidebar-hover); color: #fff; }
         .nav-link.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
         .sidebar-footer { margin-top: auto; padding: 24px 12px 0; border-top: 1px solid rgba(255,255,255,.15); }
-        .sidebar-footer .name { color: #fff; font-weight: 600; font-size: 13px; }
-        .sidebar-footer .meta { font-size: 12px; margin-top: 5px; }
-        .logout-btn { background: none; border: 0; padding: 0; color: inherit; font-size: 12px; }
+        .sidebar-footer .name { color: #fff; font-weight: 600; font-size: 15px; }
+        .sidebar-footer .meta { font-size: 14px; margin-top: 5px; }
+        .logout-btn { background: none; border: 0; padding: 0; color: inherit; font-size: 14px; }
         .logout-btn:hover { color: #fff; text-decoration: underline; }
 
         /* Main content and topbar */
@@ -115,7 +115,7 @@
             padding: 0 30px;
         }
         .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .topbar-title { font-size: 13px; font-weight: 600; margin: 0; color: #1e2a4b; }
+        .topbar-title { font-size: 16px; font-weight: 600; margin: 0; color: #1e2a4b; }
         .menu-toggle {
             display: none;
             background: none;
@@ -155,25 +155,25 @@
             color: #fff;
             display: grid;
             place-items: center;
-            font-size: 9px;
+            font-size: 13px;
             font-weight: 700;
             line-height: 1;
         }
         .bell svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .profile { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+        .profile { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
         .avatar {
             width: 32px;
             height: 32px;
             border-radius: 50%;
             background: #edf4ff;
             color: var(--primary);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
             display: grid;
             place-items: center;
         }
         .content { flex: 1; width: 100%; padding: 31px 30px 20px; }
-        .flash { border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
+        .flash { border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 15px; }
         .flash.success { background: #e8f7ee; color: #14703a; border: 1px solid #bfe6cf; }
         .flash.error { background: #fdecec; color: #a62121; border: 1px solid #f5c2c2; }
         .overlay { display: none; position: fixed; inset: 0; background: rgba(15, 18, 50, .45); z-index: 35; }
@@ -196,9 +196,10 @@
     </style>
 
     @stack('styles')
+    @include('partials.workspace-typography')
     @include('partials.static-text-cursor')
 </head>
-<body>
+<body class="role-mahasiswa">
 @php
     $menus = [
         [

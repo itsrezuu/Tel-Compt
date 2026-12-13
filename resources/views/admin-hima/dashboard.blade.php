@@ -11,31 +11,30 @@
 @section('content')
 <div class="dsh-page">
     <div class="dsh-head">
-        <h2>Ringkasan operasional</h2>
-        <p>Prioritaskan tinjauan usulan, verifikasi prestasi dan moderasi arsip.</p>
+        <div>
+            <p class="dsh-eyebrow">Ruang kerja Admin HIMA</p>
+            <h2>Ringkasan operasional</h2>
+            <p>Prioritaskan tinjauan usulan, verifikasi prestasi dan moderasi arsip.</p>
+        </div>
     </div>
 
     <div class="dsh-stats">
-        <div class="dsh-stat">
-            <div class="label">Usulan menunggu</div>
-            <div class="value">{{ $usulanMenunggu }}</div>
-            <div class="sub">{{ $usulanBaru }} baru hari ini</div>
-        </div>
-        <div class="dsh-stat">
-            <div class="label">Prestasi menunggu</div>
-            <div class="value">{{ $prestasiMenunggu }}</div>
-            <div class="sub">Perlu verifikasi bukti</div>
-        </div>
-        <div class="dsh-stat">
-            <div class="label">Arsip menunggu</div>
-            <div class="value">{{ $arsipMenunggu }}</div>
-            <div class="sub">Perlu moderasi</div>
-        </div>
-        <div class="dsh-stat">
-            <div class="label">Lomba aktif</div>
-            <div class="value">{{ $lombaAktif }}</div>
-            <div class="sub">Dikurasi manual</div>
-        </div>
+        <a href="{{ route('admin.usulan.index', ['status' => 'menunggu']) }}" class="dsh-stat dsh-stat-link">
+            <span class="dsh-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+            <span class="dsh-stat-copy"><span class="label">Usulan menunggu</span><span class="value">{{ $usulanMenunggu }}</span><span class="sub">{{ $usulanBaru }} baru hari ini</span></span>
+        </a>
+        <a href="{{ route('admin.verifikasi.index', ['status' => 'menunggu_verifikasi']) }}" class="dsh-stat dsh-stat-link">
+            <span class="dsh-stat-icon icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="dsh-stat-copy"><span class="label">Prestasi menunggu</span><span class="value">{{ $prestasiMenunggu }}</span><span class="sub">Perlu verifikasi bukti</span></span>
+        </a>
+        <a href="{{ route('admin.verifikasi.index', ['status' => 'arsip_menunggu']) }}" class="dsh-stat dsh-stat-link">
+            <span class="dsh-stat-icon icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 8v12h14V8M9 12h6"/></svg></span>
+            <span class="dsh-stat-copy"><span class="label">Arsip menunggu</span><span class="value">{{ $arsipMenunggu }}</span><span class="sub">Perlu moderasi</span></span>
+        </a>
+        <a href="{{ route('admin.lomba.index') }}" class="dsh-stat dsh-stat-link">
+            <span class="dsh-stat-icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0V3ZM4 21h16M12 15v6M6 6H3v2a4 4 0 0 0 4 4M18 6h3v2a4 4 0 0 1-4 4"/></svg></span>
+            <span class="dsh-stat-copy"><span class="label">Lomba aktif</span><span class="value">{{ $lombaAktif }}</span><span class="sub">Lihat lomba terkurasi</span></span>
+        </a>
     </div>
 
     @if ($lombaMendekatiTenggat > 0)
@@ -65,11 +64,11 @@
                 <tbody>
                     @forelse ($antrean as $baris)
                         <tr>
-                            <td class="strong">{{ $baris['kode'] }}</td>
-                            <td>{{ $baris['jenis'] }}</td>
-                            <td>{{ Bimbingan::formatWaktu($baris['diterima']) }}</td>
-                            <td><span class="dsh-badge {{ $baris['badge'] }}">{{ $baris['status'] }}</span></td>
-                            <td><a class="dsh-link" href="{{ $baris['url'] }}">{{ $baris['aksi'] }}</a></td>
+                            <td class="strong" data-label="Pengajuan">{{ $baris['kode'] }}</td>
+                            <td data-label="Jenis">{{ $baris['jenis'] }}</td>
+                            <td data-label="Diterima">{{ Bimbingan::formatWaktu($baris['diterima']) }}</td>
+                            <td data-label="Status"><span class="dsh-badge {{ $baris['badge'] }}">{{ $baris['status'] }}</span></td>
+                            <td data-label="Aksi"><a class="dsh-link" href="{{ $baris['url'] }}">{{ $baris['aksi'] }}</a></td>
                         </tr>
                     @empty
                         <tr><td colspan="5" class="empty">Tidak ada pengajuan yang menunggu. Semua sudah ditinjau.</td></tr>
@@ -132,7 +131,7 @@
         <div class="dsh-card">
             <h3>Publikasi terverifikasi</h3>
             <p class="text">Prestasi dan pengalaman hanya dipublikasikan setelah bukti dan isi selesai ditinjau.</p>
-            <div class="btn-row"><a class="dsh-btn" href="{{ url('/admin-hima/konten') }}">Kelola konten</a></div>
+            <div class="btn-row"><a class="dsh-btn" href="{{ route('admin.konten.index') }}">Kelola konten</a></div>
         </div>
     </section>
 </div>

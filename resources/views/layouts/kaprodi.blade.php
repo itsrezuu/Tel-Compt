@@ -443,10 +443,11 @@
     </style>
 
     @stack('styles')
+    @include('partials.workspace-typography')
     @include('partials.static-text-cursor')
 </head>
 
-<body>
+<body class="role-kaprodi">
 @php
     $currentUser = auth()->user();
 

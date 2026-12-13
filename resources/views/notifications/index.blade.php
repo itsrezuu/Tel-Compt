@@ -4,6 +4,25 @@
 @section('page_title', 'Notifikasi')
 
 @section('content')
+@if ($layout === 'layouts.dosen')
+    <header class="notification-page-heading">
+        <div>
+            <p class="notification-page-kicker">Pembaruan aktivitas</p>
+            <h2>Pusat notifikasi</h2>
+            <p>Ikuti permintaan dan perubahan terbaru terkait pendampingan mahasiswa.</p>
+        </div>
+        <div class="notification-unread-summary"><strong>{{ $unreadCount }}</strong><span>belum dibaca</span></div>
+    </header>
+@elseif ($layout === 'layouts.admin-hima')
+    <header class="notification-page-heading">
+        <div>
+            <p class="notification-page-kicker">Pembaruan aktivitas</p>
+            <h2>Pusat notifikasi</h2>
+            <p>Pantau usulan, verifikasi, dan publikasi yang perlu ditindaklanjuti.</p>
+        </div>
+        <div class="notification-unread-summary"><strong>{{ $unreadCount }}</strong><span>belum dibaca</span></div>
+    </header>
+@endif
 <style>
     .notification-center { max-width: 980px; margin: 0 auto; }
     .notification-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -21,7 +40,7 @@
     .notification-empty { padding: 36px 18px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--muted); }
 </style>
 
-<div class="notification-center">
+<div class="notification-center {{ $layout === 'layouts.dosen' ? 'notification-center--dosen' : ($layout === 'layouts.admin-hima' ? 'notification-center--admin-hima' : '') }}">
     <div class="notification-toolbar">
         <nav class="notification-filters" aria-label="Filter notifikasi">
             @foreach (['all' => 'Semua', 'unread' => 'Belum dibaca', 'read' => 'Sudah dibaca'] as $value => $label)
@@ -43,6 +62,11 @@
         @forelse ($notifications as $notification)
             <article class="notification-card {{ $notification->read_at ? '' : 'unread' }}">
                 <div>
+                    @if ($layout === 'layouts.dosen')
+                        <span class="notification-state">{{ $notification->read_at ? 'Sudah dibaca' : 'Belum dibaca' }}</span>
+                    @elseif ($layout === 'layouts.admin-hima')
+                        <span class="notification-state">{{ $notification->read_at ? 'Sudah dibaca' : 'Belum dibaca' }}</span>
+                    @endif
                     <h2>{{ $notification->data['title'] ?? 'Notifikasi' }}</h2>
                     <p>{{ $notification->data['message'] ?? '' }}</p>
                     <time datetime="{{ $notification->created_at?->toIso8601String() }}">

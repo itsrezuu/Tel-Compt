@@ -2,27 +2,6 @@
 @section('title', $article->exists ? 'Edit Konten' : 'Tambah Konten')
 @section('page_title', 'Kelola Konten')
 
-@push('styles')
-<style>
-.kf-wrap{max-width:920px}
-.kf-head h2{margin:0 0 6px;font-size:27px}
-.kf-head p{margin:0 0 24px;color:var(--muted)}
-.kf-card{padding:26px;border:1px solid var(--line);border-radius:11px;background:#fff}
-.kf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.kf-field{display:grid;gap:7px;margin-bottom:18px}
-.kf-field.full{grid-column:1/-1}
-.kf-field label{font-weight:600}
-.kf-field input,.kf-field select,.kf-field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit}
-.kf-field textarea{min-height:120px;resize:vertical}
-.kf-field .large{min-height:240px}
-.kf-error{color:#b42318;font-size:12px}
-.kf-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:6px}
-.kf-actions a,.kf-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-weight:600}
-.kf-actions button{border-color:var(--primary);background:var(--primary);color:#fff}
-.kf-actions button:hover{background:var(--primary-dark)}
-@media(max-width:640px){.kf-grid{grid-template-columns:1fr}.kf-field.full{grid-column:auto}.kf-card{padding:18px}}
-</style>
-@endpush
 
 @section('content')
 <div class="kf-wrap">

@@ -4,8 +4,6 @@
 @section('page_title', 'Tinjau Usulan')
 
 @section('content')
-@include('partials.usulan-styles')
-
 @php
     $aktif = in_array($usulan->status, ['menunggu', 'diproses'], true);
 

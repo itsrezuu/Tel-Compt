@@ -3,60 +3,6 @@
 @section('title', 'Kelola Lomba')
 @section('page_title', 'Kelola Lomba')
 
-@push('styles')
-<style>
-    .page-head h2 { font-size: 28px; font-weight: 700; margin: 0 0 6px; color: var(--ink); letter-spacing: -.2px; }
-    .page-head p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 28px 0 24px; flex-wrap: wrap; }
-    .toolbar .count { font-weight: 600; font-size: 14px; }
-
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 8px; border: 0; transition: background .15s ease; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-primary svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
-
-    .search-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
-    .search-box { position: relative; margin-bottom: 24px; }
-    .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; pointer-events: none; }
-    .search-box input { width: 100%; padding: 13px 16px 13px 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; color: var(--ink); }
-    .search-box input::placeholder { color: #7d88ab; }
-    .search-box input:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
-
-    .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
-    table.lomba-table { width: 100%; border-collapse: collapse; min-width: 720px; }
-    .lomba-table thead th { text-align: left; font-size: 13px; font-weight: 500; color: var(--muted); padding: 16px 20px; background: #fbfcfe; }
-    .lomba-table tbody td { padding: 20px; border-top: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
-    .lomba-table tbody tr:first-child td { border-top: 0; }
-    .lomba-table .judul { font-weight: 600; }
-    .lomba-table .penyelenggara { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-    .badge.published { background: #e8f7ee; color: #14803f; }
-    .badge.process   { background: #e6f0ff; color: #1d4ed8; }
-    .badge.draft     { background: #eef0f6; color: #5b6488; }
-
-    .aksi { display: flex; align-items: center; gap: 6px; color: var(--muted); }
-    .aksi a, .aksi button.link { color: var(--primary); font-weight: 500; background: none; border: 0; padding: 0; font-size: 14px; }
-    .aksi a:hover, .aksi button.link:hover { text-decoration: underline; }
-    .aksi form { display: inline; margin: 0; }
-
-    .empty { text-align: center; color: var(--muted); padding: 40px 20px !important; }
-
-    .table-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
-    .table-foot .info { font-size: 13px; color: var(--muted); }
-
-    .pager { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .pager a, .pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; color: var(--ink); }
-    .pager a:hover { border-color: var(--primary); }
-    .pager .current { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .pager .disabled { background: #e6eaf3; border-color: #e6eaf3; color: var(--muted); }
-    .pager .gap { border: 0; background: none; min-width: auto; padding: 0 2px; }
-
-    .note { font-size: 13px; color: var(--muted); margin: 28px 0 0; }
-
-    @media (max-width: 600px) { .page-head h2 { font-size: 24px; } }
-</style>
-@endpush
 
 @section('content')
 @php
@@ -84,9 +30,15 @@
 
 <form method="GET" action="{{ route('admin.lomba.index') }}" role="search">
     <label for="q" class="search-label">Cari lomba</label>
-    <div class="search-box">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Judul atau penyelenggara" autocomplete="off">
+    <div class="search-row">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Judul atau penyelenggara" autocomplete="off">
+        </div>
+        <button class="search-submit" type="submit">Cari lomba</button>
+        @if (request()->filled('q'))
+            <a class="search-clear" href="{{ route('admin.lomba.index') }}">Hapus filter</a>
+        @endif
     </div>
 </form>
 
@@ -105,26 +57,26 @@
             @forelse ($lombas as $lomba)
                 @php $status = strtolower($lomba->status_publikasi ?? 'draf'); @endphp
                 <tr>
-                    <td class="judul">
+                    <td class="judul" data-label="Lomba">
                         {{ $lomba->judul_lomba }}
                         @if (!empty($lomba->penyelenggara))
                             <span class="penyelenggara">{{ $lomba->penyelenggara }}</span>
                         @endif
                     </td>
-                    <td>{{ $lomba->kategori }} · {{ $lomba->tingkat }}</td>
-                    <td>
+                    <td data-label="Kategori / tingkat">{{ $lomba->kategori }} · {{ $lomba->tingkat }}</td>
+                    <td data-label="Tenggat">
                         @if ($lomba->tenggat_pendaftaran)
                             {{ \Illuminate\Support\Carbon::parse($lomba->tenggat_pendaftaran)->locale('id')->translatedFormat('d M Y') }}
                         @else
                             -
                         @endif
                     </td>
-                    <td>
+                    <td data-label="Status">
                         <span class="badge {{ $statusClass[$status] ?? 'draft' }}">
                             {{ $statusLabel[$status] ?? ucfirst($status) }}
                         </span>
                     </td>
-                    <td>
+                    <td data-label="Aksi">
                         <div class="aksi">
                             <a href="{{ route('admin.lomba.edit', $lomba) }}">Edit</a>
                             <span aria-hidden="true">·</span>

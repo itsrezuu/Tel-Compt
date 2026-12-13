@@ -4,10 +4,6 @@
 @section('title', 'Permintaan Bimbingan')
 @section('page_title', 'Permintaan Bimbingan')
 
-@push('styles')
-    @include('bimbingan._styles')
-@endpush
-
 @php
     $sudahDirespons = $item->status !== Bimbingan::MENUNGGU || $item->archived_at !== null;
 @endphp
@@ -17,12 +13,15 @@
     @include('bimbingan._errors')
 
     <div>
-        <p class="bm-crumb"><a href="{{ route('dosen.bimbingan.index') }}">Permintaan Bimbingan</a> / Informasi topik dan tim</p>
+        <p class="bm-crumb"><a href="{{ route('dosen.bimbingan.index') }}">Permintaan bimbingan</a> / Informasi topik dan tim</p>
         <div class="bm-head">
-            <h2>
-                @if ($sudahDirespons) Bimbingan {{ $item->kode }} · {{ ucfirst($item->status) }}
-                @else Detail bimbingan {{ $item->kode }} @endif
-            </h2>
+            <div>
+                <h2>
+                    @if ($sudahDirespons) Bimbingan {{ $item->kode }} · {{ ucfirst($item->status) }}
+                    @else Detail bimbingan {{ $item->kode }} @endif
+                </h2>
+                <p>Informasi pengajuan, profil tim, dan keputusan pendampingan.</p>
+            </div>
             <div class="bm-actions">
                 @if ($item->archived_at)
                     <span class="bm-badge arsip">Arsip riwayat</span>
@@ -72,7 +71,7 @@
                 @csrf
                 @method('PATCH')
                 <div class="bm-field">
-                    <label class="bm-label" for="catatan">Catatan keputusan / alasan penolakan *</label>
+                    <label class="bm-label" for="catatan">Catatan keputusan atau alasan penolakan *</label>
                     <textarea id="catatan" name="catatan" class="bm-textarea" maxlength="2000" required>{{ old('catatan') }}</textarea>
                 </div>
                 <div class="bm-actions">

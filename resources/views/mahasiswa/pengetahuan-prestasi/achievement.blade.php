@@ -7,10 +7,10 @@
 .pa-wrap{max-width:920px}
 .pa-back{display:inline-flex;margin-bottom:20px;color:var(--primary);font-weight:600}
 .pa-card{padding:28px;border:1px solid var(--line);border-radius:11px;background:#fff}
-.pa-tag{display:inline-flex;padding:4px 9px;border-radius:6px;background:#effbf3;color:#14803f;font-size:12px;font-weight:600}
+.pa-tag{display:inline-flex;padding:4px 9px;border-radius:6px;background:#effbf3;color:#14803f;font-size:13px;font-weight:600}
 .pa-card h2{margin:16px 0 6px;font-size:30px}
 .pa-card h3{margin:0 0 18px;font-size:20px}
-.pa-meta{color:var(--muted);font-size:13px}
+.pa-meta{color:var(--muted);font-size:14px}
 .pa-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
 .pa-section h4{margin:0 0 10px;font-size:16px}
 .pa-section p{line-height:1.75;white-space:pre-line}

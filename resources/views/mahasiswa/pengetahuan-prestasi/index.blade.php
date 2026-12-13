@@ -14,9 +14,9 @@
 .pp-card h3{margin:0 0 17px;font-size:18px}
 .pp-entry{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 .pp-entry:last-child{padding:0;margin:0;border:0}
-.pp-tag{display:inline-flex;padding:4px 9px;border-radius:6px;background:#effbf3;color:#14803f;font-size:12px;font-weight:600}
+.pp-tag{display:inline-flex;padding:4px 9px;border-radius:6px;background:#effbf3;color:#14803f;font-size:13px;font-weight:600}
 .pp-entry h4{margin:14px 0 10px;font-size:17px;line-height:1.4}
-.pp-entry .meta{margin:0 0 14px;color:var(--muted);font-size:12px}
+.pp-entry .meta{margin:0 0 14px;color:var(--muted);font-size:13px}
 .pp-entry .summary{margin:0 0 14px;line-height:1.55}
 .pp-entry .rank{font-size:24px;color:var(--ink);margin:16px 0 8px}
 .pp-entry .competition{font-size:17px;margin:0 0 10px}
@@ -24,8 +24,8 @@
 .pp-btn:hover{border-color:var(--primary);color:var(--primary)}
 .pp-empty{padding:20px 0;color:var(--muted)}
 .pp-pager{display:flex;justify-content:flex-end;margin-top:18px}
-.pp-foot{margin-top:26px;color:var(--muted);font-size:12px}
-.pp-footer{margin-top:38px;color:var(--muted);font-size:11px}
+.pp-foot{margin-top:26px;color:var(--muted);font-size:13px}
+.pp-footer{margin-top:38px;color:var(--muted);font-size:13px}
 @media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.pp-head h2{font-size:23px}.pp-card{padding:19px}}
 </style>

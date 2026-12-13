@@ -25,7 +25,7 @@
     .profile-heading p {
         margin: 0;
         color: #71809f;
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .profile-card {
@@ -67,7 +67,7 @@
     .identity p {
         margin: 0;
         color: #71809f;
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .section-title {
@@ -83,7 +83,7 @@
 
     .form-label {
         display: block;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
         color: #34415e;
         margin-bottom: 8px;
@@ -94,7 +94,7 @@
         border: 1px solid #dfe6f1;
         border-radius: 8px;
         padding: 11px 13px;
-        font-size: 13px;
+        font-size: 14px;
         color: #1b2559;
         background: #fff;
     }
@@ -112,7 +112,7 @@
 
     .field-hint {
         margin-top: 6px;
-        font-size: 11px;
+        font-size: 13px;
         color: #71809f;
     }
 
@@ -130,7 +130,7 @@
         border: 1px solid #dfe6f1;
         border-radius: 8px;
         cursor: pointer;
-        font-size: 13px;
+        font-size: 14px;
         color: #34415e;
     }
 
@@ -158,7 +158,7 @@
         border-radius: 8px;
         padding: 11px 20px;
         font-weight: 600;
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .btn-save:hover {
@@ -167,7 +167,7 @@
 
     .error-message {
         color: #dc2626;
-        font-size: 12px;
+        font-size: 13px;
         margin-top: 6px;
     }
 

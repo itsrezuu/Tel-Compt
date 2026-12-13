@@ -2,58 +2,6 @@
     Partial form lomba, dipakai bersama oleh create & edit.
     Variabel: $lomba (null saat create), $action, $method (POST|PUT), $submitLabel
 --}}
-@push('styles')
-<style>
-    .page-head h2 { font-size: 28px; font-weight: 700; margin: 0 0 6px; color: var(--ink); letter-spacing: -.2px; }
-    .page-head p { margin: 0; color: var(--muted); font-size: 14px; }
-    .page-head p a:hover { text-decoration: underline; }
-
-    .info-banner { display: flex; gap: 12px; align-items: flex-start; background: #eff6ff; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
-    .info-banner svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; stroke: var(--primary); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .info-banner .title { color: var(--primary); font-weight: 600; font-size: 14px; }
-    .info-banner .desc { color: var(--muted); font-size: 13px; margin-top: 2px; }
-
-    .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-top: 24px; }
-    .form-card h3 { margin: 0 0 20px; font-size: 18px; font-weight: 600; }
-
-    .error-summary { background: #fdecec; border: 1px solid #f5c2c2; color: #a62121; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
-
-    .field { margin-bottom: 20px; }
-    .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
-
-    .field input[type="text"], .field input[type="url"], .field input[type="date"], .field select, .field textarea {
-        width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 8px;
-        background: var(--surface); font: inherit; color: var(--ink);
-    }
-    .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
-    .field input::placeholder, .field textarea::placeholder { color: #8a94b3; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
-
-    .field select {
-        appearance: none; -webkit-appearance: none; padding-right: 36px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364709a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat; background-position: right 14px center;
-    }
-
-    .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: #dc2626; }
-    .field .error-text { color: #b42318; font-size: 12px; margin-top: 6px; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-
-    .form-actions { display: flex; align-items: center; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid transparent; transition: background .15s ease, border-color .15s ease; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
-    .btn-ghost:hover { border-color: var(--primary); }
-
-    @media (max-width: 700px) {
-        .page-head h2 { font-size: 24px; }
-        .grid-2 { grid-template-columns: 1fr; }
-        .form-card { padding: 18px; }
-    }
-</style>
-@endpush
 
 @php
     $lomba = $lomba ?? null;
