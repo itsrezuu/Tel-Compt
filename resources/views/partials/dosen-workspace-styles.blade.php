@@ -33,15 +33,6 @@
     .dosen-hero h2 { margin: 0; color: #fff; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.03em; }
     .dosen-hero-copy > p:not(.dosen-hero-kicker) { max-width: 620px; margin: 10px 0 0; color: #e6e3ff; font-size: 15px; }
     .dosen-hero-date { margin-top: 9px !important; color: #d0ccff !important; font-size: 15px !important; }
-    .dosen-hero-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px; }
-    .dosen-hero-button {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 14px;
-        border: 1px solid rgba(255,255,255,.38); border-radius: 9px; color: #fff; background: rgba(255,255,255,.08);
-        font-size: 15px; font-weight: 700; transition: transform .16s ease, background .16s ease;
-    }
-    .dosen-hero-button:hover { transform: translateY(-1px); background: rgba(255,255,255,.16); }
-    .dosen-hero-button.primary { border-color: #fff; color: #30258c; background: #fff; }
-    .dosen-hero-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .dosen-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .dosen-stat {
         display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 16px;
@@ -295,8 +286,6 @@
     @media (max-width: 390px) {
         .dosen-stats { grid-template-columns: 1fr; }
         .dosen-panel-heading { flex-direction: column; }
-        .dosen-hero-actions { width: 100%; }
-        .dosen-hero-button { flex: 1 1 auto; }
         .tag-input-wrapper { align-items: stretch; flex-direction: column; }
         .tag-input-wrapper .btn-add-tag { align-self: flex-start; }
         .role-dosen .bm-tabs { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 3px; }
@@ -305,6 +294,6 @@
         .notification-page-heading { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-        .role-dosen .dosen-stat, .role-dosen .dosen-hero-button, .role-dosen .bm-tab { transition: none; }
+        .role-dosen .dosen-stat, .role-dosen .bm-tab { transition: none; }
     }
 </style>

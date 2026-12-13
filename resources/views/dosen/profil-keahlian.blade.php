@@ -31,6 +31,12 @@
             value="0"
         >
 
+        <input
+            type="hidden"
+            name="deskripsi_keahlian"
+            value="{{ old('deskripsi_keahlian', $expertiseDescription) }}"
+        >
+
         <div class="profile-card">
             <div class="profile-card-heading">
                 <span class="profile-card-number" aria-hidden="true">01</span>
@@ -140,41 +146,10 @@
             </div>
         </div>
 
-        {{-- DESKRIPSI KEAHLIAN --}}
-        <div class="profile-card">
-            <div class="profile-card-heading">
-                <span class="profile-card-number" aria-hidden="true">02</span>
-                <div>
-                    <h3 class="section-title">Ringkasan keahlian</h3>
-                    <p class="section-description">Ceritakan pengalaman, fokus penelitian, atau topik pendampingan yang Anda kuasai.</p>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label
-                    for="deskripsi_keahlian"
-                    class="form-label"
-                >
-                    Deskripsi Keahlian
-                </label>
-
-                <textarea
-                    id="deskripsi_keahlian"
-                    name="deskripsi_keahlian"
-                    class="form-control"
-                    required
-                >{{ old('deskripsi_keahlian', $expertiseDescription) }}</textarea>
-
-                @error('deskripsi_keahlian')
-                    <div class="error-message">{{ $message }}</div>
-                @enderror
-            </div>
-        </div>
-
         {{-- BIDANG KEAHLIAN --}}
         <div class="profile-card" id="expertise-tags">
             <div class="profile-card-heading">
-                <span class="profile-card-number" aria-hidden="true">03</span>
+                <span class="profile-card-number" aria-hidden="true">02</span>
                 <div>
                     <h3 class="section-title">Bidang keahlian</h3>
                     <p class="section-description">Pilih beberapa topik agar mahasiswa dapat menemukan Anda melalui pencarian bidang keahlian.</p>

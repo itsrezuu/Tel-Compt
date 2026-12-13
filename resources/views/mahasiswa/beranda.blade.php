@@ -22,6 +22,7 @@
     .hero-kicker { margin: 0 0 7px; color: #d8d4ff; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .hero-title { margin: 0; color: #fff; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.03em; }
     .hero-description { max-width: 620px; margin: 10px 0 0; color: #e6e3ff; font-size: 15px; }
+    .hero-brand { white-space: nowrap; }
     .hero-date { margin: 13px 0 0; color: #d0ccff; font-size: 13px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .hero-button {
@@ -151,7 +152,7 @@
         <div class="hero-copy">
             <p class="hero-kicker">Ruang prestasi mahasiswa</p>
             <h2 class="hero-title" id="beranda-title">Selamat datang, {{ $mahasiswa->name }}</h2>
-            <p class="hero-description">Temukan peluang kompetisi, pantau pengajuan, dan lanjutkan langkahmu bersama TEL-COMPT.</p>
+            <p class="hero-description">Temukan peluang kompetisi, pantau pengajuan, dan lanjutkan langkahmu bersama <span class="hero-brand">TEL-COMPT</span>.</p>
             <p class="hero-date">{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y') }}</p>
             <div class="hero-actions">
                 <a href="{{ route('mahasiswa.lomba.index') }}" class="hero-button primary">

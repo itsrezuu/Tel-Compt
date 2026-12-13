@@ -12,13 +12,6 @@
             <p>Pantau konsultasi, tinjau pengajuan bimbingan, dan lanjutkan pendampingan mahasiswa dari satu tempat.</p>
             <p class="dosen-hero-date">{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y') }}</p>
         </div>
-        <div class="dosen-hero-actions">
-            <a class="dosen-hero-button primary" href="{{ route('dosen.bimbingan.index', ['status' => 'menunggu']) }}">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
-                Tinjau bimbingan
-            </a>
-            <a class="dosen-hero-button" href="{{ route('dosen.profil-keahlian') }}">Perbarui profil</a>
-        </div>
     </section>
 
     <section class="dosen-stats" aria-label="Ringkasan aktivitas">

@@ -10,13 +10,14 @@
 
 @section('content')
 <div class="dsh-page">
-    <div class="dsh-head">
-        <div>
+    <section class="dsh-head dsh-hero" aria-labelledby="admin-dashboard-heading">
+        <div class="dsh-hero-copy">
             <p class="dsh-eyebrow">Ruang kerja Admin HIMA</p>
-            <h2>Ringkasan operasional</h2>
+            <h2 id="admin-dashboard-heading">Ringkasan operasional</h2>
             <p>Prioritaskan tinjauan usulan, verifikasi prestasi dan moderasi arsip.</p>
+            <p class="dsh-date dsh-hero-date">{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y') }}</p>
         </div>
-    </div>
+    </section>
 
     <div class="dsh-stats">
         <a href="{{ route('admin.usulan.index', ['status' => 'menunggu']) }}" class="dsh-stat dsh-stat-link">
