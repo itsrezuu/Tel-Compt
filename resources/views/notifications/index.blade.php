@@ -14,14 +14,12 @@
         <div class="notification-unread-summary"><strong>{{ $unreadCount }}</strong><span>belum dibaca</span></div>
     </header>
 @elseif ($layout === 'layouts.admin-hima')
-    <header class="notification-page-heading">
-        <div>
-            <p class="notification-page-kicker">Pembaruan aktivitas</p>
-            <h2>Pusat notifikasi</h2>
-            <p>Pantau usulan, verifikasi, dan publikasi yang perlu ditindaklanjuti.</p>
-        </div>
-        <div class="notification-unread-summary"><strong>{{ $unreadCount }}</strong><span>belum dibaca</span></div>
-    </header>
+    <div style="max-width:1100px;margin:0 auto">
+        <x-admin.hero eyebrow="Pembaruan aktivitas" title="Pusat notifikasi"
+            subtitle="Pantau usulan, verifikasi, dan publikasi yang perlu ditindaklanjuti.">
+            <div class="notification-unread-summary"><strong>{{ $unreadCount }}</strong><span>belum dibaca</span></div>
+        </x-admin.hero>
+    </div>
 @endif
 <style>
     .notification-center { max-width: 980px; margin: 0 auto; }

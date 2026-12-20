@@ -13,10 +13,8 @@
     ];
 @endphp
 
-<div class="page-head">
-    <h2>Antrean usulan lomba</h2>
-    <p>Tinjau sumber dan kelengkapan informasi sebelum publikasi.</p>
-</div>
+<x-admin.hero eyebrow="Tinjau usulan" title="Antrean usulan lomba"
+    subtitle="Tinjau sumber dan kelengkapan informasi sebelum publikasi." />
 
 <div class="tabs">
     @foreach ($tabs as $key => $label)

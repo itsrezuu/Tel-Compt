@@ -13,10 +13,8 @@
     ];
 @endphp
 
-<header class="vh-head">
-    <h2>Verifikasi prestasi &amp; moderasi arsip</h2>
-    <p>Periksa bukti prestasi, keluaran lomba dan kelayakan pengalaman untuk publikasi.</p>
-</header>
+<x-admin.hero eyebrow="Verifikasi & arsip" title="Verifikasi prestasi & moderasi arsip"
+    subtitle="Periksa bukti prestasi, keluaran lomba dan kelayakan pengalaman untuk publikasi." />
 
 <nav class="vh-tabs" aria-label="Filter status">
     @foreach ($labels as $key => $label)
