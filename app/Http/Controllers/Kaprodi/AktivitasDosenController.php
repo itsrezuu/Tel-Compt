@@ -71,7 +71,14 @@ class AktivitasDosenController extends Controller
     public function show(Request $request, User $dosen): View
     {
         $this->siapkan($request);
-        abort_unless($dosen->role === 'dosen', 404);
+        $kaprodi = $request->user();
+        abort_unless(
+            $kaprodi instanceof User
+                && $dosen->role === 'dosen'
+                && filled($kaprodi->program_studi)
+                && $dosen->program_studi === $kaprodi->program_studi,
+            404,
+        );
 
         $periode = $this->periode($request);
         $dosen->loadCount('keahlian')->load('keahlian');
@@ -143,7 +150,15 @@ class AktivitasDosenController extends Controller
      */
     private function daftarDosen(Request $request): array
     {
-        $semua = User::query()->where('role', 'dosen')->withCount('keahlian')->orderBy('name')->get();
+        $kaprodi = $request->user();
+        $semua = $kaprodi instanceof User && filled($kaprodi->program_studi)
+            ? User::query()
+                ->where('role', 'dosen')
+                ->where('program_studi', $kaprodi->program_studi)
+                ->withCount('keahlian')
+                ->orderBy('name')
+                ->get()
+            : collect();
         $id = (int) $request->query('dosen');
         $dipilih = $id > 0 ? $semua->firstWhere('id', $id) : null;
 
@@ -315,28 +330,40 @@ class AktivitasDosenController extends Controller
      */
     private function grafik(Collection $ringkasan, array $mingguan): array
     {
-        $labels = $ringkasan->pluck('nama')->all();
+        $aktivitasDosen = $ringkasan
+            ->filter(fn (array $dosen): bool => $dosen['m']['konsultasi_ditanggapi'] > 0 || $dosen['m']['bimbingan_diproses'] > 0)
+            ->values();
+        $waktuTanggapan = $ringkasan
+            ->filter(fn (array $dosen): bool => $dosen['m']['rata_jam'] !== null)
+            ->values();
+        $statusBimbingan = $ringkasan
+            ->filter(fn (array $dosen): bool => $dosen['m']['bimbingan_setuju'] > 0
+                || $dosen['m']['bimbingan_tolak'] > 0
+                || $dosen['m']['bimbingan_otomatis'] > 0
+                || $dosen['m']['bimbingan_menunggu'] > 0
+            )
+            ->values();
 
         return [
             'perDosen' => [
-                'labels' => $labels,
+                'labels' => $aktivitasDosen->pluck('nama')->all(),
                 'series' => [
-                    ['name' => 'Konsultasi ditanggapi', 'color' => '#2563eb', 'values' => $ringkasan->pluck('m.konsultasi_ditanggapi')->all()],
-                    ['name' => 'Bimbingan diproses', 'color' => '#16a34a', 'values' => $ringkasan->pluck('m.bimbingan_diproses')->all()],
+                    ['name' => 'Konsultasi ditanggapi', 'color' => '#2563eb', 'values' => $aktivitasDosen->pluck('m.konsultasi_ditanggapi')->all()],
+                    ['name' => 'Bimbingan diproses', 'color' => '#16a34a', 'values' => $aktivitasDosen->pluck('m.bimbingan_diproses')->all()],
                 ],
             ],
             'waktu' => [
-                'labels' => $labels,
-                'values' => $ringkasan->map(fn (array $r): ?float => $r['m']['rata_jam'] === null ? null : round($r['m']['rata_jam'] / 24, 2))->all(),
-                'teks' => $ringkasan->pluck('durasi')->all(),
+                'labels' => $waktuTanggapan->pluck('nama')->all(),
+                'values' => $waktuTanggapan->map(fn (array $dosen): float => round($dosen['m']['rata_jam'] / 24, 2))->all(),
+                'teks' => $waktuTanggapan->pluck('durasi')->all(),
             ],
             'keputusan' => [
-                'labels' => $labels,
+                'labels' => $statusBimbingan->pluck('nama')->all(),
                 'series' => [
-                    ['name' => 'Disetujui', 'color' => '#16a34a', 'values' => $ringkasan->pluck('m.bimbingan_setuju')->all()],
-                    ['name' => 'Ditolak dosen', 'color' => '#dc2626', 'values' => $ringkasan->pluck('m.bimbingan_tolak')->all()],
-                    ['name' => 'Tidak direspons', 'color' => '#94a3b8', 'values' => $ringkasan->pluck('m.bimbingan_otomatis')->all()],
-                    ['name' => 'Menunggu', 'color' => '#d97706', 'values' => $ringkasan->pluck('m.bimbingan_menunggu')->all()],
+                    ['name' => 'Disetujui', 'color' => '#16a34a', 'values' => $statusBimbingan->pluck('m.bimbingan_setuju')->all()],
+                    ['name' => 'Ditolak dosen', 'color' => '#dc2626', 'values' => $statusBimbingan->pluck('m.bimbingan_tolak')->all()],
+                    ['name' => 'Tidak direspons', 'color' => '#94a3b8', 'values' => $statusBimbingan->pluck('m.bimbingan_otomatis')->all()],
+                    ['name' => 'Menunggu', 'color' => '#d97706', 'values' => $statusBimbingan->pluck('m.bimbingan_menunggu')->all()],
                 ],
             ],
             'mingguan' => [

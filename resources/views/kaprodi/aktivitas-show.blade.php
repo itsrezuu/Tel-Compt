@@ -7,6 +7,7 @@
 
 @push('styles')
     @include('partials.dasbor-styles')
+    @include('partials.kaprodi-aktivitas-styles')
 @endpush
 
 @php
@@ -16,16 +17,27 @@
 @endphp
 
 @section('content')
-<div class="dsh-page">
-    <div class="dsh-head">
-        <h2>Detail aktivitas · {{ $nama }}</h2>
-        <p class="dsh-crumb" style="margin:6px 0 0">
-            <a href="{{ route('kaprodi.aktivitas.index', ['periode' => $periodeKey]) }}">Aktivitas Dosen</a> / {{ $nama }} · {{ $periodeLabel }}
-        </p>
-    </div>
+<div class="dsh-page kaprodi-activity-page">
+    <section class="ka-hero ka-detail-hero" aria-labelledby="detail-aktivitas-title">
+        <div class="ka-hero-copy">
+            <a class="ka-backlink" href="{{ route('kaprodi.aktivitas.index', ['periode' => $periodeKey]) }}">← Aktivitas Dosen</a>
+            <p class="ka-hero-eyebrow">Pemantauan dosen</p>
+            <h2 id="detail-aktivitas-title">Detail aktivitas</h2>
+            <p class="ka-hero-description">Rangkuman konsultasi, bimbingan, dan waktu tanggapan dosen pada periode terpilih.</p>
+            <div class="ka-hero-meta">
+                <span>{{ $nama }}</span>
+                <span>Periode {{ $periodeLabel }}</span>
+            </div>
+        </div>
+        <div class="ka-hero-aside" aria-label="Kelengkapan keahlian dosen">
+            <span class="ka-hero-aside-label">Tag keahlian</span>
+            <strong class="ka-hero-aside-value">{{ $tags->count() }} bidang</strong>
+            <span class="ka-hero-aside-note">Data hingga {{ Bimbingan::formatWaktu($dataHingga) }}</span>
+        </div>
+    </section>
 
-    <section class="dsh-card">
-        <div class="dsh-profile">
+    <section class="dsh-card" aria-label="Profil dosen">
+        <div class="dsh-profile ka-detail-profile">
             <div class="dsh-avatar">
                 @if ($photoUrl)
                     <img src="{{ $photoUrl }}" alt="Foto {{ $nama }}">
@@ -33,7 +45,7 @@
                     {{ $inisial }}
                 @endif
             </div>
-            <div>
+            <div class="ka-detail-profile-copy">
                 <h3>{{ $dosen->name }}</h3>
                 <p class="meta">Dosen · {{ $dosen->program_studi ?: 'Sistem Informasi' }}</p>
                 @if ($dosen->deskripsi_keahlian)
@@ -46,46 +58,54 @@
                             <span class="dsh-tag">{{ $tag }}</span>
                         @endforeach
                     </div>
-                    <p class="meta" style="margin:0">
+                    <p class="meta">
                         Keahlian lengkap · {{ $tags->count() }} tag
                         @if ($diperbarui) · Diperbarui {{ Bimbingan::formatWaktu($diperbarui) }} @endif
                     </p>
                 @else
-                    <p class="meta" style="margin-top:10px">Tag keahlian belum diisi.</p>
+                    <p class="meta">Tag keahlian belum diisi.</p>
                 @endif
             </div>
         </div>
     </section>
 
-    <div class="dsh-stats">
-        <div class="dsh-stat">
-            <div class="label">Konsultasi ditanggapi</div>
-            <div class="value">{{ $m['konsultasi_ditanggapi'] }}</div>
-            <div class="sub">{{ $m['konsultasi_menunggu'] }} masih menunggu</div>
-        </div>
-        <div class="dsh-stat">
-            <div class="label">Bimbingan diproses</div>
-            <div class="value">{{ $m['bimbingan_diproses'] }}</div>
-            <div class="sub">
-                {{ $m['bimbingan_setuju'] }} setuju · {{ $m['bimbingan_tolak'] }} tolak
-                @if ($m['bimbingan_otomatis'] > 0) · {{ $m['bimbingan_otomatis'] }} tidak direspons @endif
+    <section aria-label="Ringkasan aktivitas {{ $nama }}">
+        <div class="dsh-stats">
+            <div class="dsh-stat">
+                <div class="label">Konsultasi ditanggapi</div>
+                <div class="value">{{ $m['konsultasi_ditanggapi'] }}</div>
+                <div class="sub">{{ $m['konsultasi_menunggu'] }} masih menunggu</div>
+            </div>
+            <div class="dsh-stat">
+                <div class="label">Bimbingan diproses</div>
+                <div class="value">{{ $m['bimbingan_diproses'] }}</div>
+                <div class="sub">
+                    {{ $m['bimbingan_setuju'] }} setuju · {{ $m['bimbingan_tolak'] }} tolak
+                    @if ($m['bimbingan_otomatis'] > 0) · {{ $m['bimbingan_otomatis'] }} tidak direspons @endif
+                </div>
+            </div>
+            <div class="dsh-stat">
+                <div class="label">Waktu tanggapan</div>
+                <div class="value">{{ $durasi }}</div>
+                <div class="sub">Rata-rata periode terpilih</div>
+            </div>
+            <div class="dsh-stat">
+                <div class="label">Tag keahlian</div>
+                <div class="value">{{ $m['tag'] > 0 ? 'Lengkap' : 'Belum diisi' }}</div>
+                <div class="sub">{{ $m['tag'] }} bidang keahlian</div>
             </div>
         </div>
-        <div class="dsh-stat">
-            <div class="label">Waktu tanggapan</div>
-            <div class="value">{{ $durasi }}</div>
-            <div class="sub">Rata-rata bulan ini</div>
-        </div>
-        <div class="dsh-stat">
-            <div class="label">Tag keahlian</div>
-            <div class="value">{{ $m['tag'] > 0 ? 'Lengkap' : 'Belum diisi' }}</div>
-            <div class="sub">{{ $m['tag'] }} bidang keahlian</div>
-        </div>
-    </div>
+    </section>
 
-    <section class="dsh-card">
-        <h3>Aktivitas mingguan · {{ \Illuminate\Support\Str::before($periodeLabel, ' ') }}</h3>
-        <div style="margin-top:16px">
+    <section class="dsh-card" aria-labelledby="aktivitas-mingguan-title">
+        <div class="ka-panel-heading">
+            <div>
+                <h3 id="aktivitas-mingguan-title">Aktivitas mingguan</h3>
+                <p>Jumlah konsultasi dan bimbingan yang mendapat respons.</p>
+            </div>
+            <span class="ka-count-pill">{{ $periodeLabel }}</span>
+        </div>
+        <div class="ka-week-list">
             @foreach ($mingguan as $minggu)
                 <div class="dsh-week">
                     <span>{{ $minggu['label'] }} · {{ $minggu['jumlah'] }} aktivitas diproses</span>
@@ -101,10 +121,16 @@
         </p>
     </section>
 
-    <section class="dsh-card">
-        <h3>Rincian aktivitas</h3>
-        <div class="dsh-table-wrap" style="margin-top:16px">
-            <table class="dsh-table">
+    <section class="dsh-card" aria-labelledby="rincian-aktivitas-title">
+        <div class="ka-panel-heading">
+            <div>
+                <h3 id="rincian-aktivitas-title">Rincian aktivitas</h3>
+                <p>Permintaan pada periode {{ $periodeLabel }}, dengan aktivitas terbaru di bagian atas.</p>
+            </div>
+            <span class="ka-count-pill">{{ $rincian->count() }} aktivitas</span>
+        </div>
+        <div class="ka-table-wrap">
+            <table class="ka-table">
                 <thead>
                     <tr>
                         <th>Permintaan</th>
@@ -116,21 +142,23 @@
                 <tbody>
                     @forelse ($rincian as $baris)
                         <tr>
-                            <td class="strong">{{ $baris['judul'] }}</td>
-                            <td>{{ $baris['jenis'] }}</td>
-                            <td>{{ $baris['waktu'] }}</td>
-                            <td><span class="dsh-badge {{ $baris['badge'] }}">{{ $baris['status'] }}</span></td>
+                            <td data-label="Permintaan"><span class="ka-dosen-name">{{ $baris['judul'] }}</span></td>
+                            <td data-label="Jenis">{{ $baris['jenis'] }}</td>
+                            <td data-label="Waktu tanggapan">{{ $baris['waktu'] }}</td>
+                            <td data-label="Status"><span class="dsh-badge {{ $baris['badge'] }}">{{ $baris['status'] }}</span></td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="empty">Belum ada aktivitas pada periode ini.</td></tr>
+                        <tr>
+                            <td colspan="4" class="ka-empty-state">Belum ada aktivitas pada periode ini.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
     </section>
 
-    <div>
-        <a class="dsh-btn" href="{{ route('kaprodi.aktivitas.index', ['periode' => $periodeKey]) }}">Kembali ke aktivitas dosen</a>
+    <div class="ka-detail-footer">
+        <a class="dsh-btn" href="{{ route('kaprodi.aktivitas.index', ['periode' => $periodeKey]) }}">← Kembali ke aktivitas dosen</a>
     </div>
 </div>
 @endsection

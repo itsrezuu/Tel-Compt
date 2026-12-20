@@ -50,7 +50,8 @@ class LoginController extends Controller
         $redirect = match ($user?->role) {
             'mahasiswa' => route('mahasiswa.beranda'),
             'admin' => route('admin-hima.notifikasi.index'),
-            'dosen', 'kaprodi' => route('dosen.bimbingan.index'),
+            'dosen' => route('dosen.bimbingan.index'),
+            'kaprodi' => route('kaprodi.dashboard'),
             default => null,
         };
 

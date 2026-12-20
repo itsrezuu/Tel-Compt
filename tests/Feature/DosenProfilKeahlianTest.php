@@ -96,3 +96,37 @@ it('seeds every demo lecturer with a supported program study', function (): void
 
     expect($dimas?->program_studi)->toBe('Sistem Informasi');
 });
+
+it('lets a kaprodi view and update the profile in the kaprodi workspace', function (): void {
+    $kaprodi = User::factory()->create();
+    $kaprodi->forceFill([
+        'role' => 'kaprodi',
+        'program_studi' => 'Sistem Informasi',
+        'deskripsi_keahlian' => 'Deskripsi lama.',
+    ])->save();
+    $bidang = BidangKeahlian::query()->create(['nama_bidang' => 'Sistem Informasi']);
+
+    $this->actingAs($kaprodi)
+        ->get(route('dosen.profil-keahlian'))
+        ->assertOk()
+        ->assertSee('role-kaprodi', false)
+        ->assertSee('Profil &amp; Keahlian', false)
+        ->assertSee('.profile-container', false)
+        ->assertSee('.tag-editor .form-control', false);
+
+    $this->post(route('dosen.profil-keahlian.update'), [
+        'name' => 'Kaprodi Contoh',
+        'deskripsi_keahlian' => 'Fokus pada tata kelola program studi.',
+        'tags' => ['Sistem Informasi'],
+        'hapus_foto_profil' => '0',
+    ])->assertRedirect(route('dosen.profil-keahlian'))
+        ->assertSessionHasNoErrors();
+
+    $this->assertDatabaseHas('users', [
+        'id' => $kaprodi->getKey(),
+        'name' => 'Kaprodi Contoh',
+        'role' => 'kaprodi',
+        'deskripsi_keahlian' => 'Fokus pada tata kelola program studi.',
+    ]);
+    expect($kaprodi->fresh()->keahlian()->whereKey($bidang->getKey())->exists())->toBeTrue();
+});

@@ -1,3 +1,13 @@
+@php
+    $isSharedDosenWorkspace = request()->routeIs(
+        'dosen.dashboard',
+        'dosen.bimbingan.*',
+        'dosen.konsultasi.*',
+        'dosen.notifikasi.*',
+        'dosen.riwayat',
+    );
+    $isBimbinganWorkspace = request()->routeIs('dosen.bimbingan.*', 'dosen.konsultasi.*', 'dosen.riwayat');
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,17 +23,17 @@
 
     <style>
         :root {
-            --sidebar-bg: #32289b;
+            --sidebar-bg: #34278f;
             --sidebar-active: rgba(255, 255, 255, .16);
             --sidebar-hover: rgba(255, 255, 255, .08);
             --sidebar-text: #d8d6f5;
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --ink: #1b2559;
+            --primary: #5144c5;
+            --primary-dark: #4236ac;
+            --ink: #1e2b50;
             --muted: #71809f;
-            --line: #dfe6f1;
+            --line: #e3e8f2;
             --surface: #ffffff;
-            --page: #f7f9fc;
+            --page: #f6f7fb;
             --sidebar-w: 222px;
             --topbar-h: 65px;
         }
@@ -42,8 +52,8 @@
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background: var(--page);
             color: var(--ink);
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 16px;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -94,7 +104,7 @@
         }
 
         .brand-sub {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--sidebar-text);
             margin-top: 5px;
         }
@@ -102,10 +112,10 @@
         .role-badge {
             background: var(--sidebar-active);
             color: #fff;
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 500;
             padding: 8px 12px;
-            border-radius: 7px;
+            border-radius: 9px;
             margin-bottom: 27px;
         }
 
@@ -119,11 +129,11 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            min-height: 40px;
+            min-height: 42px;
             padding: 10px 12px;
-            border-radius: 7px;
+            border-radius: 9px;
             color: var(--sidebar-text);
-            font-size: 13px;
+            font-size: 16px;
             transition: background .15s ease, color .15s ease;
         }
 
@@ -136,6 +146,10 @@
             stroke-width: 1.8;
             stroke-linecap: round;
             stroke-linejoin: round;
+        }
+
+        .nav-link > span {
+            white-space: nowrap;
         }
 
         .nav-link:hover {
@@ -170,7 +184,7 @@
             justify-content: center;
             background: #edf4ff;
             color: #2563eb;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
         }
 
@@ -189,12 +203,12 @@
         .sidebar-footer .name {
             color: #fff;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 15px;
             overflow-wrap: anywhere;
         }
 
         .sidebar-footer .meta {
-            font-size: 12px;
+            font-size: 14px;
             margin-top: 5px;
         }
 
@@ -203,7 +217,7 @@
             border: 0;
             padding: 0;
             color: inherit;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .logout-btn:hover {
@@ -242,7 +256,7 @@
         }
 
         .topbar-title {
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 600;
             margin: 0;
             color: #1e2a4b;
@@ -305,20 +319,20 @@
 
         .bell .notification-dot {
             position: absolute;
-            top: 6px;
-            right: 6px;
-            min-width: 16px;
-            height: 16px;
+            top: -2px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
             padding: 0 4px;
+            border: 2px solid var(--surface);
             border-radius: 999px;
             background: #dc2626;
             color: #fff;
-            font-size: 10px;
-            font-weight: 600;
-            line-height: 16px;
-            text-align: center;
-            border: 2px solid var(--surface);
-            box-sizing: content-box;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
         }
 
         .profile {
@@ -326,7 +340,7 @@
             align-items: center;
             gap: 12px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 15px;
         }
 
         /* Avatar pojok kanan atas */
@@ -337,7 +351,7 @@
             border-radius: 50%;
             background: #edf4ff;
             color: var(--primary);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -356,14 +370,15 @@
         .content {
             flex: 1;
             width: 100%;
-            padding: 31px 30px 20px;
+            padding: 28px 30px 20px;
         }
 
         .flash {
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 12px 16px;
             margin-bottom: 20px;
-            font-size: 14px;
+            font-size: 15px;
+            box-shadow: 0 3px 10px rgba(31, 47, 89, .03);
         }
 
         .flash.success {
@@ -416,6 +431,12 @@
             }
         }
 
+        @media (max-width: 680px) {
+            .content {
+                padding-top: 20px;
+            }
+        }
+
         @media (max-width: 480px) {
             .content {
                 padding: 20px 12px 16px;
@@ -442,12 +463,18 @@
         }
     </style>
 
+    @if ($isSharedDosenWorkspace)
+        @if ($isBimbinganWorkspace)
+            @include('bimbingan._styles')
+        @endif
+        @include('partials.dosen-workspace-styles')
+    @endif
     @stack('styles')
     @include('partials.workspace-typography')
     @include('partials.static-text-cursor')
 </head>
 
-<body class="role-kaprodi">
+<body class="role-kaprodi{{ $isSharedDosenWorkspace ? ' role-dosen' : '' }}">
 @php
     $currentUser = auth()->user();
 

@@ -4,12 +4,12 @@
 @section('page_title', 'Notifikasi')
 
 @section('content')
-@if ($layout === 'layouts.dosen')
+@if (in_array($layout, ['layouts.dosen', 'layouts.kaprodi'], true))
     <header class="notification-page-heading">
         <div>
             <p class="notification-page-kicker">Pembaruan aktivitas</p>
             <h2>Pusat notifikasi</h2>
-            <p>Ikuti permintaan dan perubahan terbaru terkait pendampingan mahasiswa.</p>
+            <p>{{ $layout === 'layouts.kaprodi' ? 'Pantau aktivitas konsultasi dan bimbingan dosen serta pendampingan mahasiswa.' : 'Ikuti permintaan dan perubahan terbaru terkait pendampingan mahasiswa.' }}</p>
         </div>
         <div class="notification-unread-summary"><strong>{{ $unreadCount }}</strong><span>belum dibaca</span></div>
     </header>
@@ -57,7 +57,7 @@
     }
 </style>
 
-<div class="notification-center {{ $layout === 'layouts.dosen' ? 'notification-center--dosen' : ($layout === 'layouts.admin-hima' ? 'notification-center--admin-hima' : '') }}">
+<div class="notification-center {{ in_array($layout, ['layouts.dosen', 'layouts.kaprodi'], true) ? 'notification-center--dosen' : ($layout === 'layouts.admin-hima' ? 'notification-center--admin-hima' : '') }}">
     <div class="notification-toolbar">
         <nav class="notification-filters" aria-label="Filter notifikasi">
             @foreach (['all' => 'Semua', 'unread' => 'Belum dibaca', 'read' => 'Sudah dibaca'] as $value => $label)
@@ -79,7 +79,7 @@
         @forelse ($notifications as $notification)
             <article class="notification-card {{ $notification->read_at ? '' : 'unread' }}">
                 <div class="notification-card-content">
-                    @if ($layout === 'layouts.dosen')
+                    @if (in_array($layout, ['layouts.dosen', 'layouts.kaprodi'], true))
                         <span class="notification-state">{{ $notification->read_at ? 'Sudah dibaca' : 'Belum dibaca' }}</span>
                     @elseif ($layout === 'layouts.admin-hima')
                         <span class="notification-state">{{ $notification->read_at ? 'Sudah dibaca' : 'Belum dibaca' }}</span>

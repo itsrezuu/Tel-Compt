@@ -1,7 +1,8 @@
-@extends('layouts.dosen')
+@extends($layout)
 @use('App\Support\LecturerProfilePhoto')
 
 @push('styles')
+    @include('partials.profile-keahlian-styles')
     @include('partials.tag-editor-styles')
 @endpush
 

@@ -85,6 +85,77 @@
 
     /* Halaman permintaan dan riwayat */
     .role-dosen .bm-page { max-width: 1440px; gap: 17px; }
+    .role-dosen .dosen-request-page { gap: 16px; }
+    .role-dosen .dosen-request-heading { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 22px; overflow: hidden; padding: 23px 25px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; color: #fff; background: linear-gradient(120deg, #34278f 0%, #5144c5 58%, #756be0 100%); box-shadow: 0 12px 28px rgba(50,40,155,.14); }
+    .role-dosen .dosen-request-heading::after { position: absolute; z-index: -1; top: -155px; right: 10%; width: 245px; height: 245px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.04), 0 0 0 50px rgba(255,255,255,.035); content: ''; pointer-events: none; }
+    .role-dosen .dosen-request-heading-copy { position: relative; z-index: 1; min-width: 0; }
+    .role-dosen .dosen-request-eyebrow { margin: 0 0 5px; color: #d8d4ff; font-size: 13px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .role-dosen .dosen-request-heading h2 { margin: 0 0 5px; color: #fff; font-size: clamp(24px, 2.4vw, 29px); letter-spacing: -.03em; }
+    .role-dosen .dosen-request-heading-copy > p:last-child { max-width: 720px; margin: 0; color: #eeefff; font-size: 15px; line-height: 1.55; }
+    .role-dosen .dosen-request-summary { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(116px, 1fr)); min-width: 280px; border: 1px solid rgba(255,255,255,.24); border-radius: 12px; background: rgba(255,255,255,.1); box-shadow: 0 7px 18px rgba(27,22,104,.1); backdrop-filter: blur(8px); }
+    .role-dosen .dosen-request-summary > div { display: grid; gap: 2px; padding: 12px 15px; }
+    .role-dosen .dosen-request-summary > div + div { border-left: 1px solid rgba(255,255,255,.2); }
+    .role-dosen .dosen-request-summary span { color: #e1deff; font-size: 12px; line-height: 1.35; }
+    .role-dosen .dosen-request-summary strong { color: #fff; font-size: 21px; line-height: 1.2; }
+    .role-dosen .dosen-request-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 400px); align-items: end; gap: 18px 24px; padding: 17px 18px; border: 1px solid #e2e8f2; border-radius: 13px; background: #fff; box-shadow: 0 3px 12px rgba(31,47,89,.025); }
+    .role-dosen .dosen-request-filter { display: grid; gap: 10px; min-width: 0; }
+    .role-dosen .dosen-request-controls-heading h3 { margin: 0; color: var(--dosen-ink); font-size: 15px; font-weight: 700; }
+    .role-dosen .dosen-request-controls-heading p { margin: 2px 0 0; color: #8490a7; font-size: 13px; }
+    .role-dosen .dosen-request-search { display: grid; gap: 6px; width: 100%; min-width: 0; }
+    .role-dosen .dosen-request-search-label { color: #46536c; font-size: 13px; font-weight: 700; }
+    .role-dosen .dosen-request-search-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .role-dosen .dosen-request-search-row .bm-search { flex: 1 1 auto; min-width: 0; }
+    .role-dosen .dosen-request-search .bm-search input { min-height: 42px; padding-top: 9px; padding-bottom: 9px; }
+    .role-dosen .dosen-request-search .bm-btn { flex: 0 0 auto; min-height: 42px; padding: 9px 13px; }
+    .role-dosen .dosen-request-search .dosen-request-clear { flex: 0 0 auto; }
+    .role-dosen .dosen-request-list-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .role-dosen .dosen-request-list-heading .dosen-request-eyebrow { margin-bottom: 2px; }
+    .role-dosen .dosen-request-list-heading .dosen-result-count { margin: 0; }
+    .role-dosen .dosen-request-list-total { flex: 0 0 auto; padding: 5px 9px; border: 1px solid #e2e0fa; border-radius: 999px; color: #5c50bd; background: #f7f6ff; font-size: 12px; font-weight: 700; }
+    .role-dosen .dosen-request-record { display: grid; justify-items: start; gap: 5px; }
+    .role-dosen .dosen-request-code { display: inline-flex; padding: 3px 7px; border-radius: 6px; color: #5144bc; background: #f0efff; font-size: 12px; font-weight: 750; letter-spacing: .02em; }
+    .role-dosen .dosen-request-person { display: grid; gap: 3px; min-width: 0; }
+    .role-dosen .dosen-request-person-name { color: #283451; font-size: 14px; font-weight: 650; line-height: 1.4; }
+    .role-dosen .dosen-request-person-detail { color: #8490a7; font-size: 13px; line-height: 1.4; }
+    .role-dosen .dosen-request-excerpt { max-width: 390px; }
+    .role-dosen .dosen-request-action { justify-content: center; gap: 7px; min-height: 34px; padding: 6px 10px; border: 1px solid #e2e0fa; border-radius: 8px; background: #faf9ff; white-space: nowrap; }
+    .role-dosen .dosen-request-action:hover { border-color: #c9c5f6; background: #f2f0ff; text-decoration: none; }
+    .role-dosen .dosen-request-action span { font-size: 17px; line-height: 1; }
+    .role-dosen .dosen-request-empty-state { display: grid; justify-items: center; gap: 5px; }
+    .role-dosen .dosen-request-empty-icon { display: grid; width: 34px; height: 34px; margin-bottom: 3px; place-items: center; border-radius: 10px; color: #6256c3; background: #f0efff; font-size: 17px; font-weight: 800; }
+    .role-dosen .dosen-request-empty-state strong { color: #35415e; font-size: 15px; }
+    .role-dosen .dosen-request-empty-state > span:not(.dosen-request-empty-icon) { color: #8490a7; font-size: 14px; }
+    .role-dosen .dosen-request-empty-state .bm-link { margin-top: 5px; }
+    .role-dosen .dosen-request-selected { display: grid; gap: 8px; }
+    .role-dosen .dosen-request-selected h3 { margin-bottom: 2px; }
+    .role-dosen .dosen-history-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(350px, 470px); align-items: end; gap: 18px 24px; padding: 17px 18px; border: 1px solid #e2e8f2; border-radius: 13px; background: #fff; box-shadow: 0 3px 12px rgba(31,47,89,.025); }
+    .role-dosen .dosen-history-period { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 8px; width: 100%; margin: 0; }
+    .role-dosen .history-period-field { display: grid; gap: 6px; min-width: 0; }
+    .role-dosen .history-period-field label { color: #46536c; font-size: 13px; font-weight: 700; }
+    .role-dosen .history-period-field .bm-input { width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 9px; font-size: 14px; }
+    .role-dosen .dosen-history-period .bm-btn { min-height: 42px; padding: 9px 13px; }
+    .role-dosen .history-clear-filter { padding: 0 3px; font-size: 13px; white-space: nowrap; }
+    .role-dosen .history-summary-kind { font-size: 14px !important; }
+    .role-dosen .history-table-wrap { border-radius: 12px; box-shadow: 0 4px 16px rgba(31,47,89,.025); }
+    .role-dosen table.history-table { min-width: 780px; }
+    .role-dosen .history-record-type { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+    .role-dosen .history-kind-pill { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 7px; border-radius: 6px; color: #51617b; background: #eef2f7; font-size: 11px; font-weight: 750; }
+    .role-dosen .history-kind-pill.konsultasi { color: #2761b7; background: #edf4ff; }
+    .role-dosen .history-kind-pill.bimbingan { color: #5144bc; background: #f0efff; }
+    .role-dosen .history-record-title { display: block; line-height: 1.45; }
+    .role-dosen .history-table time { color: #526078; font-size: 14px; white-space: nowrap; }
+    .role-dosen .history-pagination { padding: 11px 13px; border: 1px solid #e6eaf3; border-radius: 10px; background: #fff; }
+    .role-dosen .history-pagination p { color: #71809a; }
+    .role-dosen .history-selection { display: grid; gap: 12px; border-left: 4px solid #5144c5; }
+    .role-dosen .history-selection-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .role-dosen .history-selection-heading .dosen-request-eyebrow { margin-bottom: 3px; }
+    .role-dosen .history-selection-heading h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; }
+    .role-dosen .history-selection-status { display: grid; justify-items: end; gap: 6px; }
+    .role-dosen .history-selection-status time { color: #8490a7; font-size: 13px; white-space: nowrap; }
+    .role-dosen .history-selection-request { margin: 0; padding-bottom: 11px; border-bottom: 1px solid #edf0f5; color: #283451; font-weight: 650; }
+    .role-dosen .history-selection-note { padding: 13px 14px; border: 1px solid #e7e9f2; border-left: 3px solid #8b83df; border-radius: 9px; background: #f8f9fc; }
+    .role-dosen .history-selection-note > strong { display: block; margin-bottom: 5px; color: #46536c; font-size: 13px; }
+    .role-dosen .history-selection-note .history-note { margin: 0; }
     .role-dosen .bm-head { align-items: center; }
     .role-dosen .bm-head h2 { margin: 0 0 5px; color: var(--dosen-ink); font-size: clamp(24px, 2.4vw, 29px); letter-spacing: -.03em; }
     .role-dosen .bm-head p { color: #78859c; font-size: 15px; }
@@ -93,12 +164,6 @@
     .role-dosen .bm-card { padding: 21px; border-color: #e2e8f2; border-radius: 14px; box-shadow: 0 4px 16px rgba(31,47,89,.025); }
     .role-dosen .bm-card h3 { margin-bottom: 13px; color: var(--dosen-ink); font-size: 18px; letter-spacing: -.01em; }
     .role-dosen .bm-tabs { gap: 7px; }
-    .role-dosen .dosen-request-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .role-dosen .dosen-request-search { display: flex; align-items: center; gap: 7px; width: min(100%, 420px); }
-    .role-dosen .dosen-request-search .bm-search { flex: 1 1 auto; min-width: 0; }
-    .role-dosen .dosen-request-search .bm-btn { flex: 0 0 auto; min-height: 42px; padding: 9px 13px; }
-    .role-dosen .dosen-request-search .bm-link { flex: 0 0 auto; }
-    .role-dosen .dosen-result-count { margin: -8px 0 -7px; }
     .role-dosen .bm-tab { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-color: #e6eaf3; border-radius: 9px; color: #697790; background: #fff; font-size: 15px; font-weight: 600; transition: background .15s ease, border-color .15s ease, color .15s ease; }
     .role-dosen .bm-tab:hover { border-color: #d4d0f8; color: #5144bc; background: #faf9ff; }
     .role-dosen .bm-tab.active { border-color: #d8d4ff; color: #5144bc; background: #f3f2ff; font-weight: 700; }
@@ -149,35 +214,6 @@
     .role-dosen .history-pagination p { margin: 0; color: #7d899f; font-size: 14px; }
     .role-dosen .history-note { white-space: pre-line; }
 
-    /* Profil dan keahlian */
-    .profile-container { display: grid; gap: 16px; max-width: 1100px; margin: 0 auto; }
-    .profile-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-    .profile-page-kicker { margin: 0 0 5px; color: #7165d5; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .profile-page-header h2 { margin: 0; color: var(--dosen-ink); font-size: clamp(24px, 2.4vw, 29px); letter-spacing: -.03em; }
-    .profile-page-header p:last-child { margin: 6px 0 0; color: #78859c; font-size: 15px; }
-    .profile-page-header .profile-jump { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 12px; border: 1px solid #dedbfa; border-radius: 9px; color: #5144bc; background: #f7f6ff; font-size: 15px; font-weight: 700; }
-    .profile-container form { display: grid; gap: 16px; }
-    .profile-card { min-width: 0; margin: 0; padding: 22px; border: 1px solid #e2e8f2; border-radius: 14px; background: #fff; box-shadow: 0 4px 16px rgba(31,47,89,.025); }
-    .form-group { margin-bottom: 16px; }
-    .form-group:last-child { margin-bottom: 0; }
-    .form-label { display: block; margin-bottom: 6px; color: #46536c; font-size: 15px; font-weight: 700; }
-    .form-control { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #e2e7f0; border-radius: 9px; color: #293653; background: #fff; font-size: 15px; transition: border-color .15s ease, box-shadow .15s ease; }
-    .form-control:focus { border-color: #aaa2f1; outline: 0; box-shadow: 0 0 0 3px rgba(81,68,197,.1); }
-    textarea.form-control { min-height: 140px; resize: vertical; line-height: 1.6; }
-    .form-hint { display: block; margin-top: 6px; color: #8792a7; font-size: 14px; line-height: 1.5; }
-    .error-message { margin-top: 6px; color: #ab3447; font-size: 15px; }
-    .profile-photo-section { display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
-    .photo-preview { display: grid; flex: 0 0 82px; width: 82px; height: 82px; place-items: center; overflow: hidden; border: 3px solid #f0efff; border-radius: 50%; color: #5144bc; background: #f0efff; font-size: 22px; font-weight: 700; }
-    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-preview img[hidden] { display: none; }
-    .photo-upload { flex: 1; min-width: 220px; }
-    .photo-upload input[type="file"] { padding: 8px; background: #fbfcff; }
-    .btn-delete-photo { width: fit-content; min-height: 34px; margin-top: 9px; padding: 7px 10px; border: 1px solid #f2cbd0; border-radius: 8px; color: #ab3447; background: #fff; font-size: 14px; font-weight: 700; transition: background .15s ease; }
-    .btn-delete-photo:hover { background: #fff5f6; }
-    .profile-save-row { display: flex; justify-content: flex-end; margin-top: 16px; }
-    .btn-save { min-height: 42px; padding: 10px 18px; border: 0; border-radius: 9px; color: #fff; background: #5144c5; box-shadow: 0 8px 20px rgba(50,40,155,.18); font-size: 15px; font-weight: 700; }
-    .btn-save:hover { background: #4236ac; }
-
     /* Pager dan notifikasi Dosen */
     .role-dosen .pager { gap: 7px; }
     .role-dosen .pager a, .role-dosen .pager span { min-width: 34px; height: 36px; padding: 0 10px; border-radius: 8px; border-color: #e3e8f2; color: #526078; font-size: 14px; }
@@ -222,9 +258,17 @@
         .dosen-dashboard-aside { display: flex; }
         .dosen-panel, .role-dosen .bm-card, .profile-card { padding: 16px; }
         .dosen-competition-grid { grid-template-columns: 1fr; }
-        .role-dosen .dosen-request-toolbar { align-items: stretch; }
-        .role-dosen .dosen-request-search { width: 100%; }
-        .role-dosen .dosen-result-count { margin: -6px 0 -5px; }
+        .role-dosen .dosen-request-heading { grid-template-columns: 1fr; align-items: stretch; gap: 14px; padding: 19px; border-radius: 14px; }
+        .role-dosen .dosen-request-heading::after { top: -160px; right: -120px; }
+        .role-dosen .dosen-request-summary { width: 100%; min-width: 0; }
+        .role-dosen .dosen-request-controls { grid-template-columns: 1fr; gap: 16px; padding: 15px; }
+        .role-dosen .dosen-history-controls { grid-template-columns: 1fr; gap: 16px; padding: 15px; }
+        .role-dosen .dosen-history-period { grid-template-columns: minmax(0, 1fr) auto; }
+        .role-dosen .history-period-field { grid-column: 1 / -1; }
+        .role-dosen .history-clear-filter { grid-column: 1 / -1; justify-self: end; }
+        .role-dosen .dosen-request-search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+        .role-dosen .dosen-request-search-row .dosen-request-clear { grid-column: 1 / -1; justify-self: end; }
+        .role-dosen .dosen-request-list-heading { align-items: flex-start; }
         .dosen-table-wrap { overflow: visible; border: 0; box-shadow: none; }
         .dosen-table { display: block; min-width: 0; }
         .dosen-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -249,13 +293,14 @@
         .role-dosen .bm-table tbody td.empty { display: block; padding: 18px; border: 0; text-align: center; }
         .role-dosen .bm-table tbody td.empty::before { content: none; }
         .role-dosen .bm-table .sub { text-align: right; }
+        .role-dosen .dosen-request-person { justify-items: end; text-align: right; }
+        .role-dosen .dosen-request-excerpt { max-width: none; text-align: right; }
+        .role-dosen .dosen-request-action { min-height: 32px; }
+        .role-dosen .history-selection-heading { flex-direction: column; }
+        .role-dosen .history-selection-status { justify-items: start; }
         .role-dosen .history-filter-row { align-items: stretch; }
         .role-dosen .history-period { width: 100%; }
         .role-dosen .history-period .bm-input { flex: 1; min-width: 130px; }
-        .profile-page-header { align-items: flex-start; flex-direction: column; }
-        .profile-page-header .profile-jump { align-self: flex-start; }
-        .profile-photo-section { align-items: flex-start; }
-        .photo-upload { min-width: 0; }
         .notification-page-heading { align-items: flex-start; }
     }
     @media (max-width: 390px) {
@@ -263,6 +308,7 @@
         .dosen-panel-heading { flex-direction: column; }
         .role-dosen .bm-tabs { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 3px; }
         .role-dosen .bm-tab { flex: 0 0 auto; }
+        .role-dosen .dosen-request-list-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
         .role-dosen .history-period label { flex: 0 0 100%; }
         .notification-page-heading { flex-direction: column; }
     }

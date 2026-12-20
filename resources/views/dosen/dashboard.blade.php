@@ -1,4 +1,4 @@
-@extends('layouts.dosen')
+@extends(auth()->user()?->role === 'kaprodi' ? 'layouts.kaprodi' : 'layouts.dosen')
 
 @section('title', 'Dasbor Dosen')
 @section('page_title', 'Dasbor')

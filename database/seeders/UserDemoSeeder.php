@@ -65,9 +65,19 @@ class UserDemoSeeder extends Seeder
         ['name' => 'Tia Oktaviani, S.T., M.T.', 'email' => 'tiaoktaviani@telkomuniversity.ac.id', 'nim_nip' => '20990020', 'program_studi' => 'Sistem Informasi'],
     ];
 
+    /**
+     * @var list<array{name: string, email: string, nim_nip: string, program_studi: string}>
+     */
+    private const KAPRODI = [
+        ['name' => 'Kaprodi Sistem Informasi', 'email' => 'kaprodisisteminformasi@telkomuniversity.ac.id', 'nim_nip' => 'KAPRODI01', 'program_studi' => 'Sistem Informasi'],
+        ['name' => 'Kaprodi Informatika', 'email' => 'kaprodiinformatika@telkomuniversity.ac.id', 'nim_nip' => 'KAPRODI02', 'program_studi' => 'Informatika'],
+        ['name' => 'Kaprodi Bisnis Digital', 'email' => 'kaprodibisnisdigital@telkomuniversity.ac.id', 'nim_nip' => 'KAPRODI03', 'program_studi' => 'Bisnis Digital'],
+    ];
+
     public function run(): void
     {
         $this->renameLegacyLecturerEmails();
+        $this->renameLegacyKaprodiEmail();
 
         User::unguarded(function (): void {
             foreach (self::MAHASISWA as $mahasiswa) {
@@ -94,6 +104,19 @@ class UserDemoSeeder extends Seeder
                         'role' => 'dosen',
                         'nim_nip' => $dosen['nim_nip'],
                         'program_studi' => $dosen['program_studi'],
+                    ],
+                );
+            }
+
+            foreach (self::KAPRODI as $kaprodi) {
+                User::updateOrCreate(
+                    ['email' => $kaprodi['email']],
+                    [
+                        'name' => $kaprodi['name'],
+                        'password' => 'password',
+                        'role' => 'kaprodi',
+                        'nim_nip' => $kaprodi['nim_nip'],
+                        'program_studi' => $kaprodi['program_studi'],
                     ],
                 );
             }
@@ -130,5 +153,24 @@ class UserDemoSeeder extends Seeder
 
             $legacyUser->forceFill(['email' => $email])->save();
         }
+    }
+
+    private function renameLegacyKaprodiEmail(): void
+    {
+        $legacyEmail = 'kaprodi@telkomuniversity.ac.id';
+        $email = 'kaprodisisteminformasi@telkomuniversity.ac.id';
+        $legacyUser = User::query()->where('email', $legacyEmail)->first();
+
+        if ($legacyUser === null) {
+            return;
+        }
+
+        $existingUser = User::query()->where('email', $email)->first();
+
+        if ($existingUser !== null && (int) $existingUser->getKey() !== (int) $legacyUser->getKey()) {
+            throw new LogicException('Akun Kaprodi '.$legacyEmail.' dan '.$email.' sudah sama-sama ada; rekonsiliasi diperlukan.');
+        }
+
+        $legacyUser->forceFill(['email' => $email])->save();
     }
 }

@@ -45,7 +45,7 @@ class DasborDemoSeeder extends Seeder
             return;
         }
 
-        [, $raka, $sinta] = $this->akunTambahan();
+        [$raka, $sinta] = $this->akunTambahan();
         $this->tagKeahlian($dimas, $laras);
 
         $mahasiswa = [$nadia, $raka, $sinta];
@@ -124,7 +124,7 @@ class DasborDemoSeeder extends Seeder
     }
 
     /**
-     * @return array{0: User, 1: User, 2: User}
+     * @return array{0: User, 1: User}
      */
     private function akunTambahan(): array
     {
@@ -135,7 +135,6 @@ class DasborDemoSeeder extends Seeder
             );
 
             return [
-                $buat('kaprodi@telkomuniversity.ac.id', 'Akun Kaprodi', 'kaprodi', 'KAPRODI01'),
                 $buat('raka@student.telkomuniversity.ac.id', 'Raka Bimantara', 'mahasiswa', '1301260002'),
                 $buat('sinta@student.telkomuniversity.ac.id', 'Sinta Kinasih', 'mahasiswa', '1301260003'),
             ];

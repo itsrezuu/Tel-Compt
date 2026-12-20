@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('seeds twenty students and lecturers without duplicating email addresses or adding admins', function (): void {
+it('seeds demo accounts for every role without duplicating email addresses', function (): void {
     $legacyDimas = User::factory()->create([
         'email' => 'dimas.arunika@telkomuniversity.ac.id',
         'role' => 'dosen',
@@ -20,16 +20,26 @@ it('seeds twenty students and lecturers without duplicating email addresses or a
         'role' => 'dosen',
         'nim_nip' => '20990002',
     ]);
+    $legacyKaprodi = User::factory()->create([
+        'email' => 'kaprodi@telkomuniversity.ac.id',
+        'role' => 'kaprodi',
+        'nim_nip' => 'KAPRODI01',
+    ]);
     $this->seed(UserDemoSeeder::class);
     $this->seed(UserDemoSeeder::class);
 
     expect($legacyDimas->fresh()->email)->toBe('dimasarunika@telkomuniversity.ac.id');
     expect($legacyLaras->fresh()->email)->toBe('larassenandika@telkomuniversity.ac.id');
-    $this->assertDatabaseCount('users', 41);
+    expect($legacyKaprodi->fresh()->email)->toBe('kaprodisisteminformasi@telkomuniversity.ac.id');
+    $this->assertDatabaseCount('users', 44);
     expect(User::query()->where('role', 'mahasiswa')->count())->toBe(20);
     expect(User::query()->where('role', 'dosen')->count())->toBe(20);
+    expect(User::query()->where('role', 'kaprodi')->count())->toBe(3);
+    expect(User::query()->where('email', 'kaprodisisteminformasi@telkomuniversity.ac.id')->value('program_studi'))->toBe('Sistem Informasi');
+    expect(User::query()->where('email', 'kaprodiinformatika@telkomuniversity.ac.id')->value('program_studi'))->toBe('Informatika');
+    expect(User::query()->where('email', 'kaprodibisnisdigital@telkomuniversity.ac.id')->value('program_studi'))->toBe('Bisnis Digital');
     expect(User::query()->where('role', 'admin')->count())->toBe(1);
-    expect(User::query()->distinct()->count('email'))->toBe(41);
+    expect(User::query()->distinct()->count('email'))->toBe(44);
 
     foreach (User::query()->where('role', 'dosen')->pluck('email') as $email) {
         expect(explode('@', $email, 2)[0])->not->toContain('.');
@@ -57,6 +67,9 @@ it('signs in demo accounts and redirects each role to its own area', function (s
     'Mahasiswa' => ['nadia@student.telkomuniversity.ac.id', 'mahasiswa', '/mahasiswa/beranda'],
     'Admin HIMA' => ['adminhima@student.telkomuniversity.ac.id', 'admin', '/admin-hima/notifikasi'],
     'Dosen' => ['dimasarunika@telkomuniversity.ac.id', 'dosen', '/dosen/permintaan-bimbingan'],
+    'Kaprodi Sistem Informasi' => ['kaprodisisteminformasi@telkomuniversity.ac.id', 'kaprodi', '/kaprodi/dashboard'],
+    'Kaprodi Informatika' => ['kaprodiinformatika@telkomuniversity.ac.id', 'kaprodi', '/kaprodi/dashboard'],
+    'Kaprodi Bisnis Digital' => ['kaprodibisnisdigital@telkomuniversity.ac.id', 'kaprodi', '/kaprodi/dashboard'],
 ]);
 
 it('invalidates the session and rotates the CSRF token when each role logs out', function (string $email) {
@@ -76,6 +89,9 @@ it('invalidates the session and rotates the CSRF token when each role logs out',
     'Mahasiswa' => ['nadia@student.telkomuniversity.ac.id'],
     'Admin HIMA' => ['adminhima@student.telkomuniversity.ac.id'],
     'Dosen' => ['dimasarunika@telkomuniversity.ac.id'],
+    'Kaprodi Sistem Informasi' => ['kaprodisisteminformasi@telkomuniversity.ac.id'],
+    'Kaprodi Informatika' => ['kaprodiinformatika@telkomuniversity.ac.id'],
+    'Kaprodi Bisnis Digital' => ['kaprodibisnisdigital@telkomuniversity.ac.id'],
 ]);
 
 it('rejects login attempts from email domains outside the campus accounts', function () {

@@ -13,7 +13,8 @@ uses(RefreshDatabase::class);
 
 function dasborUser(string $role, array $atribut = []): User
 {
-    $user = User::factory()->create($atribut);
+    $programStudiDefault = in_array($role, ['dosen', 'kaprodi'], true) ? 'Sistem Informasi' : null;
+    $user = User::factory()->create(array_replace(['program_studi' => $programStudiDefault], $atribut));
     $user->forceFill(['role' => $role])->save();
 
     return $user->refresh();
@@ -216,6 +217,35 @@ it('only evaluates lecturers and never the kaprodi', function (): void {
         ->assertViewHas('ringkasan', fn ($ringkasan): bool => $ringkasan->count() === 1);
 });
 
+it('limits kaprodi activity pages and lecturer details to the kaprodis program study', function (): void {
+    $kaprodi = dasborUser('kaprodi', ['program_studi' => 'Informatika']);
+    $dosenInformatika = dasborUser('dosen', ['name' => 'Dosen Informatika', 'program_studi' => 'Informatika']);
+    $dosenSistemInformasi = dasborUser('dosen', ['name' => 'Dosen Sistem Informasi', 'program_studi' => 'Sistem Informasi']);
+
+    $this->actingAs($kaprodi)->get(route('kaprodi.dashboard'))
+        ->assertOk()
+        ->assertSee('Dosen Informatika')
+        ->assertDontSee('Dosen Sistem Informasi')
+        ->assertViewHas('stat', fn (array $stat): bool => $stat['jumlah_dosen'] === 1);
+
+    $this->get(route('kaprodi.aktivitas.index'))
+        ->assertOk()
+        ->assertSee('Dosen Informatika')
+        ->assertDontSee('Dosen Sistem Informasi')
+        ->assertViewHas('semuaDosen', fn ($dosen): bool => $dosen->modelKeys() === [$dosenInformatika->getKey()]);
+
+    $this->get(route('kaprodi.aktivitas.show', $dosenSistemInformasi))->assertNotFound();
+});
+
+it('shows no lecturer data when a kaprodi has no program study assigned', function (): void {
+    dasborUser('dosen', ['program_studi' => 'Sistem Informasi']);
+    $kaprodi = dasborUser('kaprodi', ['program_studi' => null]);
+
+    $this->actingAs($kaprodi)->get(route('kaprodi.aktivitas.index'))
+        ->assertOk()
+        ->assertViewHas('semuaDosen', fn ($dosen): bool => $dosen->isEmpty());
+});
+
 it('filters by period and falls back to the current month for an invalid period', function (): void {
     $dosen = dasborUser('dosen');
     $mahasiswa = dasborUser('mahasiswa');
@@ -290,7 +320,7 @@ it('draws at least three charts on the kaprodi dashboard', function (): void {
         ->assertOk()
         ->assertSee('Aktivitas per dosen')
         ->assertSee('Rata-rata waktu tanggapan')
-        ->assertSee('Keputusan bimbingan per dosen')
+        ->assertSee('Status bimbingan')
         ->assertSee('Aktivitas mingguan')
         ->assertViewHas('grafik', fn (array $grafik): bool => array_keys($grafik) === ['perDosen', 'waktu', 'keputusan', 'mingguan'])
         ->getContent();

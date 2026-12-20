@@ -1,4 +1,4 @@
-@extends('layouts.dosen')
+@extends(auth()->user()?->role === 'kaprodi' ? 'layouts.kaprodi' : 'layouts.dosen')
 @use('App\Models\Bimbingan')
 
 @section('title', 'Permintaan Bimbingan')

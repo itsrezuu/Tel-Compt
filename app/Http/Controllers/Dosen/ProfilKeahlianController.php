@@ -18,7 +18,7 @@ class ProfilKeahlianController extends Controller
         /** @var User|null $dosen */
         $dosen = Auth::user();
 
-        abort_unless($dosen && $dosen->role === 'dosen', 403);
+        abort_unless($dosen && in_array($dosen->role, ['dosen', 'kaprodi'], true), 403);
 
         $dosen->loadMissing('programStudi');
         $studyProgram = $dosen->programStudi
@@ -34,6 +34,7 @@ class ProfilKeahlianController extends Controller
             ->toArray();
 
         return view('dosen.profil-keahlian', [
+            'layout' => $dosen->role === 'kaprodi' ? 'layouts.kaprodi' : 'layouts.dosen',
             'dosen' => $dosen,
             'profileName' => $dosen->name,
             'studyProgram' => $studyProgram,
@@ -49,7 +50,7 @@ class ProfilKeahlianController extends Controller
         /** @var User|null $dosen */
         $dosen = Auth::user();
 
-        abort_unless($dosen && $dosen->role === 'dosen', 403);
+        abort_unless($dosen && in_array($dosen->role, ['dosen', 'kaprodi'], true), 403);
 
         // Normalisasi tag sebelum validasi.
         $tags = $request->input('tags', []);

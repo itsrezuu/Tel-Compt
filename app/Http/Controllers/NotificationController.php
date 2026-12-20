@@ -77,7 +77,7 @@ class NotificationController extends Controller
         if ($request->routeIs('dosen.notifikasi.*')) {
             return [
                 'roles' => ['dosen', 'kaprodi'],
-                'layout' => 'layouts.dosen',
+                'layout' => $request->user()?->role === 'kaprodi' ? 'layouts.kaprodi' : 'layouts.dosen',
                 'routePrefix' => 'dosen.notifikasi',
             ];
         }
