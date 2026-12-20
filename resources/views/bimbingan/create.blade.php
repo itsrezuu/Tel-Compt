@@ -110,7 +110,7 @@
             </div>
 
             <div class="bm-field">
-                <label class="bm-label" for="anggota_tim_trigger">Anggota tim *</label>
+                <label class="bm-label" for="anggota_tim_trigger">Anggota tim (opsional)</label>
                 <div class="bm-member-picker" data-member-picker>
                     <button id="anggota_tim_trigger" type="button" class="bm-input bm-member-trigger"
                             aria-expanded="false" aria-controls="anggota_tim_panel" aria-describedby="anggota_tim_help"
@@ -156,7 +156,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <p class="bm-hint" id="anggota_tim_help">Pilih satu nama per anggota. Anggota yang sama tidak dapat dipilih dua kali. Batas informasi anggota tim adalah 1000 karakter.</p>
+                    <p class="bm-hint" id="anggota_tim_help">Boleh dikosongkan jika belum ada anggota tambahan. Pilih satu nama per anggota; nama yang sama tidak dapat dipilih dua kali.</p>
                     <p class="bm-hint bm-member-error" data-member-error role="alert" hidden></p>
                 </div>
             </div>

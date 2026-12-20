@@ -144,7 +144,7 @@ class BimbinganController extends Controller
             'ringkasan_kebutuhan' => ['required', 'string', 'max:1500'],
             'nama_tim' => ['required', 'string', 'max:100'],
             'ketua_tim' => ['required', 'string', 'max:100'],
-            'anggota_tim_ids' => ['required', 'array', 'min:1'],
+            'anggota_tim_ids' => ['sometimes', 'array'],
             'anggota_tim_ids.*' => [
                 'required',
                 'integer',
@@ -155,13 +155,11 @@ class BimbinganController extends Controller
         ], [
             'lomba_id.required' => 'Pilih lomba yang akan diikuti.',
             'lomba_id.exists' => 'Lomba tidak tersedia untuk pengajuan bimbingan.',
-            'anggota_tim_ids.required' => 'Pilih minimal satu anggota tim.',
-            'anggota_tim_ids.min' => 'Pilih minimal satu anggota tim.',
             'anggota_tim_ids.*.distinct' => 'Anggota tim tidak boleh dipilih lebih dari sekali.',
             'anggota_tim_ids.*.exists' => 'Pilih akun mahasiswa yang terdaftar sebagai anggota tim.',
         ]);
         $data['rencana_kegiatan'] = (string) ($data['rencana_kegiatan'] ?? '');
-        $anggotaTimIds = array_map('intval', $data['anggota_tim_ids']);
+        $anggotaTimIds = array_map('intval', $data['anggota_tim_ids'] ?? []);
         unset($data['anggota_tim_ids']);
 
         $baru = DB::transaction(function () use ($request, $data, $anggotaTimIds): Bimbingan {

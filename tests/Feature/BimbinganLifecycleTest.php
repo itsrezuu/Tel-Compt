@@ -95,6 +95,24 @@ it('allows a student to apply to different competitions with the same lecturer a
     expect(Bimbingan::query()->where('mahasiswa_id', $student->getKey())->where('dosen_id', $lecturer->getKey())->count())->toBe(2);
 });
 
+it('allows a student to submit a bimbingan application without additional team members', function (): void {
+    $student = bimbinganLifecycleUser('mahasiswa');
+    $lecturer = bimbinganLifecycleUser('dosen');
+    $competition = bimbinganLifecycleLomba('Kompetisi Tanpa Anggota Tambahan');
+    $payload = bimbinganLifecyclePayload($student, $lecturer, (int) $competition->getKey());
+    unset($payload['anggota_tim_ids']);
+
+    $this->actingAs($student)
+        ->post(route('bimbingan.store'), $payload)
+        ->assertRedirect(route('bimbingan.index'))
+        ->assertSessionHasNoErrors();
+
+    $application = Bimbingan::query()->firstOrFail();
+
+    expect($application->anggota_tim)->toBe('')
+        ->and($application->anggotaTim()->count())->toBe(0);
+});
+
 it('rejects a bimbingan application when the published lomba registration deadline has passed', function (): void {
     $student = bimbinganLifecycleUser('mahasiswa');
     $lecturer = bimbinganLifecycleUser('dosen');
