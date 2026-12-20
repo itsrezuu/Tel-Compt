@@ -15,10 +15,8 @@
     $statusLabel = ['dipublikasikan' => 'Dipublikasikan', 'diproses' => 'Diproses', 'draf' => 'Draf', 'pending' => 'Menunggu'];
 @endphp
 
-<div class="page-head">
-    <h2>Kelola lomba</h2>
-    <p>Tambah, perbarui atau hapus informasi lomba terkurasi.</p>
-</div>
+<x-admin.hero eyebrow="Kelola lomba" title="Kelola lomba"
+    subtitle="Tambah, perbarui atau hapus informasi lomba terkurasi." />
 
 <div class="toolbar">
     <div class="count">{{ $total }} lomba · {{ $shown }} ditampilkan</div>

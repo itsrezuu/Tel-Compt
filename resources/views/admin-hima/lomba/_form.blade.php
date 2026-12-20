@@ -16,12 +16,17 @@
     if ($lomba?->kategori) { $kategoriOptions = array_values(array_unique(array_merge($kategoriOptions, [$lomba->kategori]))); }
     if ($lomba?->tingkat)  { $tingkatOptions  = array_values(array_unique(array_merge($tingkatOptions,  [$lomba->tingkat]))); }
 
+    // Admin hanya memilih tayang atau belum. Status lama (diproses/pending) tetap
+    // tampil hanya jika data lomba tersebut memang masih memakainya.
     $statusOptions = [
         'dipublikasikan' => 'Dipublikasikan',
-        'diproses'       => 'Diproses',
         'draf'           => 'Draf',
-        'pending'        => 'Menunggu',
     ];
+    $statusLama = ['diproses' => 'Diproses', 'pending' => 'Menunggu'];
+    $statusSekarang = $lomba?->status_publikasi;
+    if ($statusSekarang && isset($statusLama[$statusSekarang])) {
+        $statusOptions[$statusSekarang] = $statusLama[$statusSekarang];
+    }
 @endphp
 
 <form method="POST" action="{{ $action }}" class="form-card" novalidate>
@@ -86,19 +91,11 @@
         </div>
     </div>
 
-    <div class="grid-2">
-        <div class="field @error('batas_pengumpulan') has-error @enderror">
-            <label for="batas_pengumpulan">Batas pengumpulan</label>
-            <input type="date" id="batas_pengumpulan" name="batas_pengumpulan" value="{{ $date('batas_pengumpulan') }}">
-            @error('batas_pengumpulan') <div class="error-text">{{ $message }}</div> @enderror
-        </div>
-
-        <div class="field @error('tanggal_final') has-error @enderror">
-            <label for="tanggal_final">Tanggal final *</label>
-            <input type="date" id="tanggal_final" name="tanggal_final" value="{{ $date('tanggal_final') }}" required>
-            <div style="font-size:12px;color:var(--muted);margin-top:6px">Hari terakhir lomba. Bimbingan terkait selesai otomatis setelah tanggal ini.</div>
-            @error('tanggal_final') <div class="error-text">{{ $message }}</div> @enderror
-        </div>
+    <div class="field @error('tanggal_final') has-error @enderror">
+        <label for="tanggal_final">Tanggal final *</label>
+        <input type="date" id="tanggal_final" name="tanggal_final" value="{{ $date('tanggal_final') }}" required>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Hari terakhir lomba. Bimbingan terkait selesai otomatis setelah tanggal ini.</div>
+        @error('tanggal_final') <div class="error-text">{{ $message }}</div> @enderror
     </div>
 
     <div class="field @error('link_pendaftaran') has-error @enderror">
@@ -109,7 +106,7 @@
 
     <div class="field @error('deskripsi') has-error @enderror">
         <label for="deskripsi">Deskripsi &amp; ketentuan peserta *</label>
-        <textarea id="deskripsi" name="deskripsi" required>{{ $val('deskripsi') }}</textarea>
+        <textarea id="deskripsi" name="deskripsi" required rows="6" data-autogrow style="min-height:160px;overflow:hidden;resize:none">{{ $val('deskripsi') }}</textarea>
         @error('deskripsi') <div class="error-text">{{ $message }}</div> @enderror
     </div>
 
@@ -129,6 +126,23 @@
     </div>
 </form>
 
+@push('scripts')
+<script>
+    // Kotak teks otomatis membesar mengikuti isi, jadi tidak perlu scroll di dalam kotak.
+    (function () {
+        function grow(el) {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 2 + 'px';
+        }
+        document.querySelectorAll('textarea[data-autogrow]').forEach(function (el) {
+            grow(el);
+            el.addEventListener('input', function () { grow(el); });
+            window.addEventListener('resize', function () { grow(el); });
+        });
+    })();
+</script>
+@endpush
+
 @if ($method === 'POST')
     @push('scripts')
     <script>
@@ -138,9 +152,7 @@
             var btn = document.getElementById('submitBtn');
             var labels = {
                 dipublikasikan: 'Publikasikan lomba',
-                diproses: 'Simpan lomba',
-                draf: 'Simpan sebagai draf',
-                pending: 'Simpan lomba'
+                draf: 'Simpan sebagai draf'
             };
             function sync() { btn.textContent = labels[status.value] || 'Simpan lomba'; }
             status.addEventListener('change', sync);

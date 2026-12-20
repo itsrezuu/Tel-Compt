@@ -4,13 +4,12 @@
 
 
 @section('content')
-<header class="kc-head">
-    <div>
-        <h2>Kelola Basis Pengetahuan &amp; Galeri Prestasi</h2>
-        <p>Kelola artikel dan atur publikasi prestasi yang telah diverifikasi.</p>
-    </div>
+<x-admin.hero eyebrow="Kelola konten" title="Kelola Basis Pengetahuan & Galeri Prestasi"
+    subtitle="Kelola artikel dan atur publikasi prestasi yang telah diverifikasi." />
+
+<div class="kc-head" style="justify-content:flex-end">
     <a class="kc-add" href="{{ route('admin.konten.create') }}">＋ Tambah konten</a>
-</header>
+</div>
 
 <div class="kc-label">Konten terkurasi</div>
 
