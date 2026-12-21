@@ -8,30 +8,12 @@
 @include('partials.tag-editor-styles')
 <style>
     .profile-container {
-        max-width: 1000px;
-        margin: 0 auto;
-    }
-
-    .profile-heading {
-        margin-bottom: 22px;
-    }
-
-    .profile-heading h2 {
-        margin: 0 0 6px;
-        font-size: 23px;
-        font-weight: 700;
-        color: #1b2559;
-    }
-
-    .profile-heading p {
-        margin: 0;
-        color: #71809f;
-        font-size: 14px;
+        width: 100%;
     }
 
     .profile-card {
         background: #fff;
-        border: 1px solid #dfe6f1;
+        border: 1px solid var(--line);
         border-radius: 12px;
         padding: 26px;
         margin-bottom: 20px;
@@ -50,8 +32,8 @@
         width: 65px;
         height: 65px;
         border-radius: 50%;
-        background: #edf4ff;
-        color: #2563eb;
+        background: #f0efff;
+        color: var(--primary);
         display: grid;
         place-items: center;
         font-size: 22px;
@@ -62,19 +44,19 @@
     .identity h3 {
         margin: 0 0 5px;
         font-size: 18px;
-        color: #1b2559;
+        color: var(--ink);
     }
 
     .identity p {
         margin: 0;
-        color: #71809f;
+        color: var(--muted);
         font-size: 14px;
     }
 
     .section-title {
         font-size: 16px;
         font-weight: 700;
-        color: #1b2559;
+        color: var(--ink);
         margin: 0 0 18px;
     }
 
@@ -92,23 +74,23 @@
 
     .form-control {
         width: 100%;
-        border: 1px solid #dfe6f1;
+        border: 1px solid var(--line);
         border-radius: 8px;
         padding: 11px 13px;
         font-size: 14px;
-        color: #1b2559;
+        color: var(--ink);
         background: #fff;
     }
 
     .form-control:focus {
         outline: none;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(81, 68, 197, .12);
     }
 
     .form-control[readonly] {
         background: #fff;
-        color: #1b2559;
+        color: var(--ink);
         cursor: default;
     }
 
@@ -120,7 +102,7 @@
     .field-hint {
         margin-top: 6px;
         font-size: 13px;
-        color: #71809f;
+        color: var(--muted);
     }
 
     .form-actions {
@@ -132,16 +114,16 @@
 
     .btn-save {
         border: none;
-        background: #2563eb;
+        background: var(--primary);
         color: white;
         border-radius: 8px;
-        padding: 11px 20px;
+        padding: 12px 16px;
         font-weight: 600;
         font-size: 14px;
     }
 
     .btn-save:hover {
-        background: #1d4ed8;
+        background: var(--primary-dark);
     }
 
     .error-message {
@@ -165,10 +147,11 @@
 @section('content')
 <div class="profile-container">
 
-    <div class="profile-heading">
-        <h2>Profil Saya</h2>
-        <p>Kelola informasi profil dan bidang minat kompetisi Anda.</p>
-    </div>
+    <x-mahasiswa.page-hero
+        kicker="Akun mahasiswa"
+        title="Profil Saya"
+        description="Kelola informasi profil dan bidang minat kompetisi Anda."
+    />
 
     <form method="POST" action="{{ route('mahasiswa.profil.update') }}">
         @csrf

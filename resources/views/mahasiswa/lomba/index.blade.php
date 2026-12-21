@@ -9,8 +9,11 @@
 
 @section('content')
 <div class="katalog">
-    <h1 class="page-title">Katalog lomba</h1>
-    <p class="page-sub">Informasi lomba terkurasi. Temukan kompetisi berdasarkan kategori dan tingkatnya.</p>
+    <x-mahasiswa.page-hero
+        kicker="Peluang kompetisi"
+        title="Katalog lomba"
+        description="Informasi lomba terkurasi. Temukan kompetisi berdasarkan kategori dan tingkatnya."
+    />
 
     <form method="GET" action="{{ route('mahasiswa.lomba.index') }}" class="card filter-card" role="search">
         <div class="search-box">

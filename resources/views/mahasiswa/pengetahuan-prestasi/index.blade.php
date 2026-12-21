@@ -4,13 +4,11 @@
 
 @push('styles')
 <style>
-.pp-head h2{margin:0 0 6px;font-size:27px;letter-spacing:-.3px}
-.pp-head p{margin:0 0 24px;color:var(--muted)}
 .pp-search{display:grid;gap:8px;margin-bottom:24px}
 .pp-search label{font-weight:600}
-.pp-search input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit}
+.pp-search input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
 .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.pp-card{padding:24px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+.pp-card{padding:24px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
 .pp-card h3{margin:0 0 17px;font-size:18px}
 .pp-entry{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 .pp-entry:last-child{padding:0;margin:0;border:0}
@@ -20,22 +18,23 @@
 .pp-entry .summary{margin:0 0 14px;line-height:1.55}
 .pp-entry .rank{font-size:24px;color:var(--ink);margin:16px 0 8px}
 .pp-entry .competition{font-size:17px;margin:0 0 10px}
-.pp-btn{display:inline-flex;align-items:center;min-height:43px;padding:0 15px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-weight:600}
+.pp-btn{display:inline-flex;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:600}
 .pp-btn:hover{border-color:var(--primary);color:var(--primary)}
 .pp-empty{padding:20px 0;color:var(--muted)}
 .pp-pager{display:flex;justify-content:flex-end;margin-top:18px}
 .pp-foot{margin-top:26px;color:var(--muted);font-size:13px}
 .pp-footer{margin-top:38px;color:var(--muted);font-size:13px}
 @media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.pp-head h2{font-size:23px}.pp-card{padding:19px}}
+@media(max-width:640px){.pp-card{padding:19px}}
 </style>
 @endpush
 
 @section('content')
-<header class="pp-head">
-    <h2>Basis Pengetahuan &amp; Galeri Prestasi</h2>
-    <p>Pembelajaran dan pencapaian yang telah ditinjau HIMA.</p>
-</header>
+<x-mahasiswa.page-hero
+    kicker="Referensi mahasiswa"
+    title="Basis Pengetahuan & Galeri Prestasi"
+    description="Pembelajaran dan pencapaian yang telah ditinjau HIMA."
+/>
 
 <form class="pp-search" method="GET" action="{{ route('mahasiswa.pengetahuan.index') }}">
     <label for="q">Cari pengetahuan atau prestasi</label>

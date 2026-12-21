@@ -6,15 +6,12 @@
 <style>
 .pa-wrap{max-width:920px}
 .pa-back{display:inline-flex;margin-bottom:20px;color:var(--primary);font-weight:600}
-.pa-card{padding:28px;border:1px solid var(--line);border-radius:11px;background:#fff}
-.pa-tag{display:inline-flex;padding:4px 9px;border-radius:6px;background:#effbf3;color:#14803f;font-size:13px;font-weight:600}
-.pa-card h2{margin:16px 0 6px;font-size:30px}
-.pa-card h3{margin:0 0 18px;font-size:20px}
+.pa-card{padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .pa-meta{color:var(--muted);font-size:14px}
 .pa-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
 .pa-section h4{margin:0 0 10px;font-size:16px}
 .pa-section p{line-height:1.75;white-space:pre-line}
-@media(max-width:640px){.pa-card{padding:20px}.pa-card h2{font-size:24px}}
+@media(max-width:640px){.pa-card{padding:20px}}
 </style>
 @endpush
 
@@ -24,10 +21,14 @@
         ← Kembali ke Pengetahuan &amp; Prestasi
     </a>
 
+    <x-mahasiswa.page-hero
+        compact
+        kicker="Terverifikasi HIMA"
+        :title="$pengajuan->prestasi_hasil"
+        :description="$pengajuan->lomba"
+    />
+
     <article class="pa-card">
-        <span class="pa-tag">Terverifikasi HIMA</span>
-        <h2>{{ $pengajuan->prestasi_hasil }}</h2>
-        <h3>{{ $pengajuan->lomba }}</h3>
 
         <p class="pa-meta">
             {{ $pengajuan->mahasiswa?->name }} · {{ $pengajuan->peserta_tim }}<br>

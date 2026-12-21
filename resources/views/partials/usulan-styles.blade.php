@@ -1,9 +1,6 @@
 {{-- Gaya bersama untuk halaman usulan (admin & mahasiswa). Di-include dari dalam @section('content'). --}}
 @push('styles')
 <style>
-    .page-head h2 { font-size: 28px; font-weight: 700; margin: 0 0 6px; color: var(--ink); letter-spacing: -.2px; }
-    .page-head p { margin: 0; color: var(--muted); font-size: 15px; }
-    .page-head p a:hover { text-decoration: underline; }
 
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-top: 24px; }
     .card h3 { margin: 0 0 16px; font-size: 18px; font-weight: 600; }
@@ -86,7 +83,6 @@
     .hint-text { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
 
     @media (max-width: 700px) {
-        .page-head h2 { font-size: 24px; }
         .detail { grid-template-columns: 1fr; gap: 4px; }
         .detail dd { margin-bottom: 12px; }
         .card { padding: 18px; }

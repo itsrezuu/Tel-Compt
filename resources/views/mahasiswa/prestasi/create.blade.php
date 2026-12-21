@@ -6,10 +6,12 @@
 @section('content')
 @include('mahasiswa.prestasi._styles')
 
-<div class="prestasi-page-head">
-    <h2>Kirim prestasi &amp; arsip pengalaman</h2>
-    <p>Dokumentasikan hasil, bukti dan pembelajaran untuk ditinjau HIMA.</p>
-</div>
+<x-mahasiswa.page-hero
+    compact
+    kicker="Prestasi & arsip"
+    title="Kirim prestasi & arsip pengalaman"
+    description="Dokumentasikan hasil, bukti dan pembelajaran untuk ditinjau HIMA."
+/>
 
 <form method="POST" action="{{ route('mahasiswa.prestasi.store') }}" class="prestasi-card" enctype="multipart/form-data">
     @csrf

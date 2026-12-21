@@ -9,18 +9,20 @@
 
 @section('content')
 <div class="lomba-saya">
-    <section class="ls-hero" aria-labelledby="ls-title">
-        <div class="ls-hero-copy">
-            <span class="ls-eyebrow">Ruang kompetisi kamu</span>
-            <h1 id="ls-title">Lomba Saya</h1>
-            <p>Pantau kompetisi pilihanmu, cek jadwal, dan lanjutkan ke informasi pendaftaran.</p>
-            <p class="ls-summary">{{ $stats['total'] }} lomba tersimpan di daftar kamu.</p>
-        </div>
-        <a href="{{ route('mahasiswa.lomba.index') }}" class="ls-button ls-button-light">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            Jelajahi katalog
-        </a>
-    </section>
+    <x-mahasiswa.page-hero
+        title-id="ls-title"
+        kicker="Ruang kompetisi kamu"
+        title="Lomba Saya"
+        description="Pantau kompetisi pilihanmu, cek jadwal, dan lanjutkan ke informasi pendaftaran."
+    >
+        <p class="ls-summary">{{ $stats['total'] }} lomba tersimpan di daftar kamu.</p>
+        <x-slot:actions>
+            <a href="{{ route('mahasiswa.lomba.index') }}" class="page-hero-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Jelajahi katalog
+            </a>
+        </x-slot:actions>
+    </x-mahasiswa.page-hero>
 
     @if (session('success'))
         <div class="ls-flash" role="status">
