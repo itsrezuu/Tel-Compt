@@ -2,18 +2,8 @@
 @section('title', 'Prestasi · '.$pengajuan->prestasi_hasil)
 @section('page_title', 'Galeri Prestasi')
 
-@push('styles')
-<style>
-.pa-wrap{max-width:920px}
-.pa-back{display:inline-flex;margin-bottom:20px;color:var(--primary);font-weight:600}
-.pa-card{padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.pa-meta{color:var(--muted);font-size:14px}
-.pa-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
-.pa-section h4{margin:0 0 10px;font-size:16px}
-.pa-section p{line-height:1.75;white-space:pre-line}
-@media(max-width:640px){.pa-card{padding:20px}}
-</style>
-@endpush
+@include('mahasiswa.pengetahuan-prestasi._story-styles')
+@include('mahasiswa.pengetahuan-prestasi._article-styles')
 
 @section('content')
 <div class="pa-wrap">
@@ -21,31 +11,50 @@
         ← Kembali ke Pengetahuan &amp; Prestasi
     </a>
 
-    <x-mahasiswa.page-hero
-        compact
-        kicker="Terverifikasi HIMA"
-        :title="$pengajuan->prestasi_hasil"
-        :description="$pengajuan->lomba"
-    />
+    <article class="pa-article">
+        <div class="pp-cover pa-cover">
+            <span class="pp-cover-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </span>
+            @if ($pengajuan->tanggal_pencapaian)
+                <span class="pp-date">
+                    <span class="day">{{ $pengajuan->tanggal_pencapaian->locale('id')->translatedFormat('d M') }}</span>
+                    <span class="year">{{ $pengajuan->tanggal_pencapaian->format('Y') }}</span>
+                </span>
+            @endif
+        </div>
 
-    <article class="pa-card">
+        <div class="pa-body">
+            <span class="pp-kind prestasi">{{ $pengajuan->prestasi_hasil }} · Terverifikasi HIMA</span>
+            <h2 class="pa-title">{{ $pengajuan->judul_arsip ?: $pengajuan->prestasi_hasil.' · '.$pengajuan->lomba }}</h2>
 
-        <p class="pa-meta">
-            {{ $pengajuan->mahasiswa?->name }} · {{ $pengajuan->peserta_tim }}<br>
-            {{ $pengajuan->tanggal_pencapaian?->translatedFormat('d M Y') }}
-            · Diverifikasi {{ $pengajuan->ditinjau_pada?->translatedFormat('d M Y') }}
-        </p>
+            <p class="pp-meta">
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Oleh {{ $pengajuan->mahasiswa?->name ?? $pengajuan->peserta_tim }}
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    {{ $pengajuan->peserta_tim }}
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8-4 3-4-3-1-8Z"/></svg>
+                    {{ $pengajuan->lomba }}
+                </span>
+                @if ($pengajuan->ditinjau_pada)
+                    <span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                        Diverifikasi {{ $pengajuan->ditinjau_pada->locale('id')->translatedFormat('d M Y') }}
+                    </span>
+                @endif
+            </p>
+            <hr class="pp-rule">
 
-        <section class="pa-section">
-            <h4>Pengalaman mengikuti lomba</h4>
-            <p>{{ $pengajuan->pengalaman_proses }}</p>
-        </section>
-
-        <section class="pa-section">
-            <h4>Pembelajaran dan saran</h4>
-            <p>{{ $pengajuan->pembelajaran_saran }}</p>
-        </section>
-
+            <section class="pa-section">
+                <h3>Pengalaman mengikuti lomba</h3>
+                <p>{{ $pengajuan->pengalaman_proses }}</p>
+            </section>
+        </div>
     </article>
 </div>
 @endsection

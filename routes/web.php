@@ -75,10 +75,6 @@ Route::prefix('pengetahuan-prestasi')
         Route::get('/prestasi/{pengajuan}', [PengetahuanPrestasiController::class, 'showAchievement'])
             ->whereNumber('pengajuan')
             ->name('prestasi');
-        Route::get('/prestasi/{pengajuan}/berkas/{jenis}', [PengetahuanPrestasiController::class, 'downloadAchievementFile'])
-            ->whereNumber('pengajuan')
-            ->whereIn('jenis', ['bukti', 'keluaran'])
-            ->name('berkas');
     });
 
 require __DIR__.'/usulan.php';

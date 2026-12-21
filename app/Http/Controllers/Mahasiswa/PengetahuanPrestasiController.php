@@ -8,10 +8,9 @@ use App\Models\PengajuanPrestasi;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PengetahuanPrestasiController extends Controller
 {
@@ -19,8 +18,11 @@ class PengetahuanPrestasiController extends Controller
     {
         $this->mahasiswa();
         $search = trim($request->string('q')->toString());
+        $jenis = in_array($request->query('jenis'), ['prestasi', 'pengetahuan'], true)
+            ? $request->query('jenis')
+            : 'semua';
 
-        $articles = BasisPengetahuan::query()
+        $articles = $jenis === 'prestasi' ? collect() : BasisPengetahuan::query()
             ->where('status', BasisPengetahuan::STATUS_DIPUBLIKASIKAN)
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $matches) use ($search): void {
@@ -32,10 +34,19 @@ class PengetahuanPrestasiController extends Controller
                 });
             })
             ->latest('published_at')
-            ->paginate(4, ['*'], 'arsip_page')
-            ->withQueryString();
+            ->get()
+            ->map(fn (BasisPengetahuan $article): array => [
+                'jenis' => 'pengetahuan',
+                'label' => $article->kategori ?: 'Pengetahuan',
+                'judul' => $article->judul,
+                'penulis' => $article->kontributor ?: 'Tim Tel-Compt',
+                'lomba' => $article->lomba,
+                'ringkasan' => $article->ringkasan,
+                'tanggal' => $article->published_at,
+                'url' => route('mahasiswa.pengetahuan.artikel', $article),
+            ]);
 
-        $achievements = PengajuanPrestasi::query()
+        $achievements = $jenis === 'pengetahuan' ? collect() : PengajuanPrestasi::query()
             ->with('mahasiswa:id,name')
             ->where('status', PengajuanPrestasi::STATUS_DISETUJUI)
             ->where('persetujuan_publikasi', true)
@@ -50,12 +61,35 @@ class PengetahuanPrestasiController extends Controller
                 });
             })
             ->latest('tanggal_pencapaian')
-            ->paginate(4, ['*'], 'prestasi_page')
-            ->withQueryString();
+            ->get()
+            ->map(fn (PengajuanPrestasi $achievement): array => [
+                'jenis' => 'prestasi',
+                'label' => $achievement->prestasi_hasil,
+                'judul' => $achievement->judul_arsip ?: $achievement->prestasi_hasil.' · '.$achievement->lomba,
+                'penulis' => $achievement->mahasiswa?->name ?? $achievement->peserta_tim,
+                'lomba' => $achievement->lomba,
+                'ringkasan' => $achievement->pengalaman_proses,
+                'tanggal' => $achievement->tanggal_pencapaian,
+                'url' => route('mahasiswa.pengetahuan.prestasi', $achievement),
+            ]);
+
+        $items = $articles->concat($achievements)
+            ->sortByDesc(fn (array $item) => $item['tanggal']?->timestamp ?? 0)
+            ->values();
+
+        $perPage = 9;
+        $page = LengthAwarePaginator::resolveCurrentPage();
+        $stories = new LengthAwarePaginator(
+            $items->forPage($page, $perPage)->values(),
+            $items->count(),
+            $perPage,
+            $page,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
 
         return view(
             'mahasiswa.pengetahuan-prestasi.index',
-            compact('articles', 'achievements', 'search')
+            compact('stories', 'search', 'jenis')
         );
     }
 
@@ -85,32 +119,6 @@ class PengetahuanPrestasiController extends Controller
         return view(
             'mahasiswa.pengetahuan-prestasi.achievement',
             compact('pengajuan')
-        );
-    }
-
-    public function downloadAchievementFile(
-        Request $request,
-        PengajuanPrestasi $pengajuan,
-        string $jenis
-    ): StreamedResponse {
-        $this->mahasiswa();
-
-        abort_unless($this->achievementIsPublished($pengajuan), 404);
-
-        $path = match ($jenis) {
-            'bukti' => $pengajuan->bukti_pendukung_path,
-            'keluaran' => $pengajuan->keluaran_lomba_path,
-            default => null,
-        };
-
-        abort_unless(
-            is_string($path) && Storage::disk('local')->exists($path),
-            404
-        );
-
-        return Storage::disk('local')->download(
-            $path,
-            $jenis.'.'.pathinfo($path, PATHINFO_EXTENSION)
         );
     }
 

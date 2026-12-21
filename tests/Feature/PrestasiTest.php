@@ -28,7 +28,6 @@ function scrum30Payload(array $overrides = []): array
         'keluaran_lomba' => UploadedFile::fake()->create('prototype.png', 240, 'image/png'),
         'judul_arsip' => 'Menguji aksesibilitas prototipe',
         'pengalaman_proses' => 'Tim menyusun tugas dan menguji navigasi dengan peserta.',
-        'pembelajaran_saran' => 'Dokumentasikan temuan sejak awal.',
         'dokumen_pengalaman' => UploadedFile::fake()->create('catatan.pdf', 80, 'application/pdf'),
         'persetujuan_publikasi' => '1',
     ], $overrides);
@@ -68,7 +67,8 @@ it('allows only signed in mahasiswa to open the form and their submission histor
         ->assertSee('Data prestasi')
         ->assertSee('Bukti pendukung')
         ->assertSee('Keluaran lomba')
-        ->assertSee('Pembelajaran &amp; saran', false);
+        ->assertSee('Pengalaman &amp; proses', false)
+        ->assertDontSee('Pembelajaran &amp; saran', false);
 
     $this->get('/riwayat-pengajuan')
         ->assertOk()
@@ -177,7 +177,6 @@ it('requires the fields marked required in the submission form', function (): vo
             'keluaran_lomba',
             'judul_arsip',
             'pengalaman_proses',
-            'pembelajaran_saran',
             'persetujuan_publikasi',
         ]);
 
