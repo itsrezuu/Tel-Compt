@@ -71,14 +71,9 @@
 
         <div class="prestasi-field @error('pengalaman_proses') has-error @enderror">
             <label for="pengalaman_proses">Pengalaman &amp; proses *</label>
-            <textarea id="pengalaman_proses" name="pengalaman_proses" required>{{ old('pengalaman_proses') }}</textarea>
+            <textarea id="pengalaman_proses" name="pengalaman_proses" aria-describedby="pengalaman_proses_hint" required>{{ old('pengalaman_proses') }}</textarea>
+            <div class="hint" id="pengalaman_proses_hint">Ceritakan proses, tantangan, dan pelajaran yang kamu dapat.</div>
             @error('pengalaman_proses') <div class="error-text">{{ $message }}</div> @enderror
-        </div>
-
-        <div class="prestasi-field @error('pembelajaran_saran') has-error @enderror">
-            <label for="pembelajaran_saran">Pembelajaran &amp; saran *</label>
-            <textarea id="pembelajaran_saran" name="pembelajaran_saran" required>{{ old('pembelajaran_saran') }}</textarea>
-            @error('pembelajaran_saran') <div class="error-text">{{ $message }}</div> @enderror
         </div>
 
         <div class="prestasi-field @error('dokumen_pengalaman') has-error @enderror">

@@ -15,9 +15,6 @@
 .pa-section{margin-top:22px}
 .pa-section h3{margin:0 0 8px;color:var(--ink);font-size:16px}
 .pa-section p,.pa-text{margin:0;color:#3f4a66;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
-.pa-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.pa-file{display:inline-flex;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:600}
-.pa-file:hover{border-color:var(--primary);color:var(--primary)}
 @media(max-width:640px){.pa-cover{aspect-ratio:16/10}.pa-body{padding:20px}}
 </style>
 @endpush

@@ -12,14 +12,10 @@
     </a>
 
     <article class="pa-article">
-        <div class="pp-cover pa-cover {{ $cover ? '' : 'is-prestasi' }}">
-            @if ($cover)
-                <img src="{{ $cover }}" alt="Foto prestasi {{ $pengajuan->prestasi_hasil }} di {{ $pengajuan->lomba }}">
-            @else
-                <span class="pp-cover-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                </span>
-            @endif
+        <div class="pp-cover pa-cover">
+            <span class="pp-cover-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </span>
             @if ($pengajuan->tanggal_pencapaian)
                 <span class="pp-date">
                     <span class="day">{{ $pengajuan->tanggal_pencapaian->locale('id')->translatedFormat('d M') }}</span>
@@ -58,22 +54,6 @@
                 <h3>Pengalaman mengikuti lomba</h3>
                 <p>{{ $pengajuan->pengalaman_proses }}</p>
             </section>
-
-            <section class="pa-section">
-                <h3>Pembelajaran dan saran</h3>
-                <p>{{ $pengajuan->pembelajaran_saran }}</p>
-            </section>
-
-            @if ($pengajuan->bukti_pendukung_path || $pengajuan->keluaran_lomba_path)
-                <div class="pa-files">
-                    @if ($pengajuan->bukti_pendukung_path)
-                        <a class="pa-file" href="{{ route('mahasiswa.pengetahuan.berkas', [$pengajuan, 'bukti']) }}">Unduh bukti prestasi</a>
-                    @endif
-                    @if ($pengajuan->keluaran_lomba_path)
-                        <a class="pa-file" href="{{ route('mahasiswa.pengetahuan.berkas', [$pengajuan, 'keluaran']) }}">Unduh keluaran lomba</a>
-                    @endif
-                </div>
-            @endif
         </div>
     </article>
 </div>

@@ -46,7 +46,6 @@ class PrestasiController extends Controller
             'keluaran_lomba' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
             'judul_arsip' => ['required', 'string', 'max:255'],
             'pengalaman_proses' => ['required', 'string'],
-            'pembelajaran_saran' => ['required', 'string'],
             'dokumen_pengalaman' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
             'persetujuan_publikasi' => ['required', 'accepted'],
         ], [
@@ -62,7 +61,6 @@ class PrestasiController extends Controller
             'keluaran_lomba.max' => 'Ukuran keluaran lomba maksimal 10 MB.',
             'judul_arsip.required' => 'Judul arsip wajib diisi.',
             'pengalaman_proses.required' => 'Pengalaman dan proses wajib diisi.',
-            'pembelajaran_saran.required' => 'Pembelajaran dan saran wajib diisi.',
             'dokumen_pengalaman.mimes' => 'Dokumen pengalaman harus berupa PDF, JPG, JPEG, atau PNG.',
             'dokumen_pengalaman.max' => 'Ukuran dokumen pengalaman maksimal 10 MB.',
             'persetujuan_publikasi.accepted' => 'Persetujuan publikasi wajib dicentang.',
@@ -97,7 +95,6 @@ class PrestasiController extends Controller
                     'keluaran_lomba_path' => $storedPaths['keluaran_lomba'],
                     'judul_arsip' => $validated['judul_arsip'],
                     'pengalaman_proses' => $validated['pengalaman_proses'],
-                    'pembelajaran_saran' => $validated['pembelajaran_saran'],
                     'dokumen_pengalaman_path' => $storedPaths['dokumen_pengalaman'] ?? null,
                     'persetujuan_publikasi' => true,
                     'status' => PengajuanPrestasi::STATUS_MENUNGGU_VERIFIKASI,

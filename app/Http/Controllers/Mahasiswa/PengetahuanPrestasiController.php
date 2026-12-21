@@ -10,9 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PengetahuanPrestasiController extends Controller
 {
@@ -45,7 +43,6 @@ class PengetahuanPrestasiController extends Controller
                 'lomba' => $article->lomba,
                 'ringkasan' => $article->ringkasan,
                 'tanggal' => $article->published_at,
-                'gambar' => null,
                 'url' => route('mahasiswa.pengetahuan.artikel', $article),
             ]);
 
@@ -71,9 +68,8 @@ class PengetahuanPrestasiController extends Controller
                 'judul' => $achievement->judul_arsip ?: $achievement->prestasi_hasil.' · '.$achievement->lomba,
                 'penulis' => $achievement->mahasiswa?->name ?? $achievement->peserta_tim,
                 'lomba' => $achievement->lomba,
-                'ringkasan' => $achievement->pengalaman_proses ?: $achievement->pembelajaran_saran,
+                'ringkasan' => $achievement->pengalaman_proses,
                 'tanggal' => $achievement->tanggal_pencapaian,
-                'gambar' => $this->coverUrl($achievement),
                 'url' => route('mahasiswa.pengetahuan.prestasi', $achievement),
             ]);
 
@@ -95,22 +91,6 @@ class PengetahuanPrestasiController extends Controller
             'mahasiswa.pengetahuan-prestasi.index',
             compact('stories', 'search', 'jenis')
         );
-    }
-
-    /**
-     * Foto bukti atau keluaran lomba dipakai sebagai sampul kartu bila berkasnya gambar.
-     */
-    private function coverUrl(PengajuanPrestasi $pengajuan): ?string
-    {
-        foreach (['bukti' => $pengajuan->bukti_pendukung_path, 'keluaran' => $pengajuan->keluaran_lomba_path] as $jenis => $path) {
-            $extension = strtolower(pathinfo((string) $path, PATHINFO_EXTENSION));
-
-            if (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)) {
-                return route('mahasiswa.pengetahuan.berkas', [$pengajuan, $jenis]);
-            }
-        }
-
-        return null;
     }
 
     public function showArticle(
@@ -135,37 +115,10 @@ class PengetahuanPrestasiController extends Controller
 
         abort_unless($this->achievementIsPublished($pengajuan), 404);
         $pengajuan->load('mahasiswa:id,name');
-        $cover = $this->coverUrl($pengajuan);
 
         return view(
             'mahasiswa.pengetahuan-prestasi.achievement',
-            compact('pengajuan', 'cover')
-        );
-    }
-
-    public function downloadAchievementFile(
-        Request $request,
-        PengajuanPrestasi $pengajuan,
-        string $jenis
-    ): StreamedResponse {
-        $this->mahasiswa();
-
-        abort_unless($this->achievementIsPublished($pengajuan), 404);
-
-        $path = match ($jenis) {
-            'bukti' => $pengajuan->bukti_pendukung_path,
-            'keluaran' => $pengajuan->keluaran_lomba_path,
-            default => null,
-        };
-
-        abort_unless(
-            is_string($path) && Storage::disk('local')->exists($path),
-            404
-        );
-
-        return Storage::disk('local')->download(
-            $path,
-            $jenis.'.'.pathinfo($path, PATHINFO_EXTENSION)
+            compact('pengajuan')
         );
     }
 

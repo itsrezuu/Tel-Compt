@@ -44,7 +44,9 @@
         <h3>Moderasi pengalaman</h3>
         <h4>{{ $pengajuan->judul_arsip }}</h4>
         <p>{{ $pengajuan->pengalaman_proses }}</p>
-        <p><strong>Pembelajaran:</strong> {{ $pengajuan->pembelajaran_saran }}</p>
+        @if ($pengajuan->pembelajaran_saran)
+            <p><strong>Pembelajaran:</strong> {{ $pengajuan->pembelajaran_saran }}</p>
+        @endif
 
         <div class="rv-document-group">
             <strong>Arsip pendukung</strong>

@@ -2,7 +2,6 @@
 @push('styles')
 <style>
 .pp-cover{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(120deg,#34278f 0%,#5144c5 58%,#756be0 100%)}
-.pp-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .pp-cover-icon{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.88)}
 .pp-cover-icon svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .pp-cover.is-pengetahuan{background:linear-gradient(120deg,#26326f 0%,#3f51b5 60%,#6f82e0 100%)}

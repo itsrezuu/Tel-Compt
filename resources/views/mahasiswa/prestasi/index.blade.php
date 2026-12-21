@@ -44,8 +44,10 @@
             <dd>{{ $pengajuan->peserta_tim }}</dd>
             <dt>Pengalaman &amp; proses</dt>
             <dd>{{ $pengajuan->pengalaman_proses }}</dd>
-            <dt>Pembelajaran &amp; saran</dt>
-            <dd>{{ $pengajuan->pembelajaran_saran }}</dd>
+            @if ($pengajuan->pembelajaran_saran)
+                <dt>Pembelajaran &amp; saran</dt>
+                <dd>{{ $pengajuan->pembelajaran_saran }}</dd>
+            @endif
         </dl>
 
         <div class="prestasi-links" aria-label="Berkas pengajuan">

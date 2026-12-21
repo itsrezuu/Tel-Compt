@@ -65,18 +65,14 @@
     <div class="pp-grid">
         @foreach ($stories as $story)
             <article class="pp-story">
-                <a href="{{ $story['url'] }}" class="pp-cover {{ $story['gambar'] ? '' : 'is-'.$story['jenis'] }}" tabindex="-1" aria-hidden="true">
-                    @if ($story['gambar'])
-                        <img src="{{ $story['gambar'] }}" alt="" loading="lazy">
-                    @else
-                        <span class="pp-cover-icon">
-                            @if ($story['jenis'] === 'prestasi')
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                            @else
-                                <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                            @endif
-                        </span>
-                    @endif
+                <a href="{{ $story['url'] }}" class="pp-cover is-{{ $story['jenis'] }}" tabindex="-1" aria-hidden="true">
+                    <span class="pp-cover-icon">
+                        @if ($story['jenis'] === 'prestasi')
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        @else
+                            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        @endif
+                    </span>
                     @if ($story['tanggal'])
                         <span class="pp-date">
                             <span class="day">{{ $story['tanggal']->locale('id')->translatedFormat('d M') }}</span>
