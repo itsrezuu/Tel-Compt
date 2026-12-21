@@ -11,12 +11,12 @@
 <div class="bm-page">
     @include('bimbingan._errors')
 
-    <div class="bm-head">
-        <div>
-            <h2>Ajukan bimbingan formal</h2>
-            <p>Kamu dapat mengajukan beberapa lomba sekaligus, satu pengajuan untuk setiap lomba.</p>
-        </div>
-    </div>
+    <x-mahasiswa.page-hero
+        compact
+        kicker="Bimbingan"
+        title="Ajukan bimbingan formal"
+        description="Kamu dapat mengajukan beberapa lomba sekaligus, satu pengajuan untuk setiap lomba."
+    />
 
     <form method="POST" action="{{ route('bimbingan.store') }}" class="bm-page bm-form">
         @csrf

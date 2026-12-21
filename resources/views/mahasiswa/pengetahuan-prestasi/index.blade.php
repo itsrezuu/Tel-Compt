@@ -4,8 +4,6 @@
 
 @push('styles')
 <style>
-.pp-head h2{margin:0 0 6px;font-size:27px;letter-spacing:-.3px}
-.pp-head p{margin:0 0 24px;color:var(--muted)}
 .pp-search{display:grid;gap:8px;margin-bottom:24px}
 .pp-search label{font-weight:600}
 .pp-search input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit}
@@ -27,15 +25,16 @@
 .pp-foot{margin-top:26px;color:var(--muted);font-size:13px}
 .pp-footer{margin-top:38px;color:var(--muted);font-size:13px}
 @media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.pp-head h2{font-size:23px}.pp-card{padding:19px}}
+@media(max-width:640px){.pp-card{padding:19px}}
 </style>
 @endpush
 
 @section('content')
-<header class="pp-head">
-    <h2>Basis Pengetahuan &amp; Galeri Prestasi</h2>
-    <p>Pembelajaran dan pencapaian yang telah ditinjau HIMA.</p>
-</header>
+<x-mahasiswa.page-hero
+    kicker="Referensi mahasiswa"
+    title="Basis Pengetahuan & Galeri Prestasi"
+    description="Pembelajaran dan pencapaian yang telah ditinjau HIMA."
+/>
 
 <form class="pp-search" method="GET" action="{{ route('mahasiswa.pengetahuan.index') }}">
     <label for="q">Cari pengetahuan atau prestasi</label>

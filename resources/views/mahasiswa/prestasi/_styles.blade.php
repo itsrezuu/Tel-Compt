@@ -1,7 +1,5 @@
 @push('styles')
 <style>
-    .prestasi-page-head h2 { color: var(--ink); font-size: 28px; font-weight: 700; letter-spacing: -.2px; margin: 0 0 6px; }
-    .prestasi-page-head p { color: var(--muted); font-size: 15px; margin: 0; }
     .prestasi-card, .prestasi-record { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-top: 24px; padding: 24px; }
     .prestasi-card h3, .prestasi-record h3 { font-size: 18px; font-weight: 600; margin: 0 0 20px; }
     .prestasi-grid { display: grid; gap: 0 16px; grid-template-columns: 1fr 1fr; }
@@ -45,7 +43,6 @@
     .prestasi-detail dd { margin: 0; white-space: pre-line; }
     .prestasi-empty { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--muted); margin-top: 24px; padding: 36px 20px; text-align: center; }
     @media (max-width: 700px) {
-        .prestasi-page-head h2 { font-size: 24px; }
         .prestasi-card, .prestasi-record { padding: 18px; }
         .prestasi-grid { grid-template-columns: 1fr; }
         .prestasi-detail { gap: 4px; grid-template-columns: 1fr; }

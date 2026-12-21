@@ -15,15 +15,18 @@
 
     <div>
         <p class="bm-crumb"><a href="{{ route('bimbingan.index') }}">Bimbingan</a> / Informasi topik dan tim</p>
-        <div class="bm-head">
-            <h2>Bimbingan {{ $item->kode }} · {{ ucfirst($item->status) }}</h2>
-            <div class="bm-actions">
+        <x-mahasiswa.page-hero
+            compact
+            kicker="Detail bimbingan"
+            :title="'Bimbingan '.$item->kode.' · '.ucfirst($item->status)"
+        >
+            <x-slot:actions>
                 @if ($item->archived_at)
                     <span class="bm-badge arsip">Arsip riwayat</span>
                 @endif
                 @include('bimbingan._status', ['status' => $item->status])
-            </div>
-        </div>
+            </x-slot:actions>
+        </x-mahasiswa.page-hero>
     </div>
 
     @include('bimbingan._banner', ['status' => $item->status, 'auto' => $item->ditolak_otomatis, 'untuk' => 'mahasiswa', 'arsip' => (bool) $item->archived_at, 'selesaiOtomatis' => (bool) $item->selesai_otomatis])

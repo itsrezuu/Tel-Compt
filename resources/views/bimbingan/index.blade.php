@@ -9,10 +9,7 @@
     @include('bimbingan._styles')
     <style>
         .bm-directory-page { display: grid; gap: 28px; }
-        .bm-directory-hero { padding: clamp(24px, 4vw, 42px); border-radius: 20px; color: #fff; background: linear-gradient(125deg, #33208f 0%, #4338ca 58%, #315fd7 100%); box-shadow: 0 18px 40px rgba(49, 46, 129, .16); }
-        .bm-directory-eyebrow { margin: 0 0 10px; color: #d9d6ff; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-        .bm-directory-hero h2 { margin: 0; color: #fff; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; }
-        .bm-directory-intro { max-width: 680px; margin: 10px 0 24px; color: #e6e8ff; line-height: 1.6; }
+        .bm-directory-page .page-hero { margin-bottom: 0; }
         .bm-directory-search { max-width: 780px; }
         .bm-directory-search label { display: block; margin-bottom: 8px; color: #fff; font-size: .9rem; font-weight: 700; }
         .bm-directory-search-row { display: flex; gap: 10px; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(25, 25, 80, .16); }
@@ -56,7 +53,6 @@
         @media (max-width: 1100px) { .bm-lecturer-grid { grid-template-columns: 1fr; } }
         @media (max-width: 680px) {
             .bm-directory-page { gap: 22px; }
-            .bm-directory-hero { border-radius: 15px; }
             .bm-directory-search-row { flex-direction: column; }
             .bm-directory-search button { width: 100%; }
             .bm-lecturer-card { grid-template-columns: 1fr; }
@@ -75,10 +71,12 @@
     @include('bimbingan._errors')
 
     <div class="bm-directory-page">
-        <section class="bm-directory-hero" aria-labelledby="bm-directory-title">
-            <p class="bm-directory-eyebrow">Bimbingan mahasiswa</p>
-            <h2 id="bm-directory-title">Temukan Dosen Pembimbing</h2>
-            <p class="bm-directory-intro">Pilih dosen sesuai bidang yang kamu butuhkan. Cari berdasarkan nama atau keahlian yang tercantum pada profil dosen.</p>
+        <x-mahasiswa.page-hero
+            title-id="bm-directory-title"
+            kicker="Bimbingan mahasiswa"
+            title="Temukan Dosen Pembimbing"
+            description="Pilih dosen sesuai bidang yang kamu butuhkan. Cari berdasarkan nama atau keahlian yang tercantum pada profil dosen."
+        >
             <form class="bm-directory-search" method="GET" action="{{ route('bimbingan.index') }}" role="search">
                 <label for="bm-lecturer-search">Cari dosen</label>
                 <div class="bm-directory-search-row">
@@ -94,7 +92,7 @@
             @unless ($adaLombaTersedia)
                 <p class="bm-directory-unavailable">Saat ini belum ada lomba yang tersedia untuk pengajuan baru.</p>
             @endunless
-        </section>
+        </x-mahasiswa.page-hero>
 
         <section class="bm-directory-section" aria-labelledby="bm-lecturer-list-title">
             <div class="bm-directory-section-head">

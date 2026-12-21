@@ -6,34 +6,10 @@
 @push('styles')
 <style>
     .beranda { display: flex; flex-direction: column; gap: 21px; }
-    .beranda-hero {
-        display: flex; align-items: center; justify-content: space-between; gap: 26px;
-        padding: 29px 31px; border-radius: 17px; color: #fff;
-        background: linear-gradient(120deg, #34278f 0%, #5144c5 58%, #756be0 100%);
-        position: relative; overflow: hidden; box-shadow: 0 14px 32px rgba(50, 40, 155, .16);
-    }
-    .beranda-hero::after {
-        content: ''; position: absolute; width: 270px; height: 270px; right: 10%; top: -190px;
-        border: 1px solid rgba(255,255,255,.14); border-radius: 50%;
-        box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 58px rgba(255,255,255,.035);
-        pointer-events: none;
-    }
-    .hero-copy { position: relative; z-index: 1; }
-    .hero-kicker { margin: 0 0 7px; color: #d8d4ff; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .hero-title { margin: 0; color: #fff; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.03em; }
-    .hero-description { max-width: 620px; margin: 10px 0 0; color: #e6e3ff; font-size: 15px; }
-    .hero-brand { white-space: nowrap; }
-    .hero-date { margin: 13px 0 0; color: #d0ccff; font-size: 13px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .hero-button {
-        min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        padding: 9px 14px; border-radius: 9px; font-size: 13px; font-weight: 700;
-        transition: transform .16s ease, background .16s ease;
-    }
-    .hero-button:hover { transform: translateY(-1px); }
-    .hero-button.primary { color: #30258c; background: #fff; }
-    .hero-button.secondary { color: #fff; border: 1px solid rgba(255,255,255,.38); background: rgba(255,255,255,.08); }
-    .hero-button svg, .shortcut-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .beranda .page-hero { margin-bottom: 0; }
+    .hero-date { margin: 0; color: #d0ccff; font-size: 13px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .shortcut-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 13px; }
     .summary-card {
@@ -126,9 +102,6 @@
     }
     @media (max-width: 600px) {
         .beranda { gap: 15px; }
-        .beranda-hero { align-items: flex-start; padding: 23px 19px; }
-        .hero-title { font-size: 25px; }
-        .hero-description { font-size: 13px; }
         .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
         .summary-card { gap: 9px; padding: 12px 10px; }
         .summary-icon { width: 31px; height: 31px; flex-basis: 31px; }
@@ -148,24 +121,24 @@
 
 @section('content')
 <div class="beranda">
-    <section class="beranda-hero" aria-labelledby="beranda-title">
-        <div class="hero-copy">
-            <p class="hero-kicker">Ruang prestasi mahasiswa</p>
-            <h2 class="hero-title" id="beranda-title">Selamat datang, {{ $mahasiswa->name }}</h2>
-            <p class="hero-description">Temukan peluang kompetisi, pantau pengajuan, dan lanjutkan langkahmu bersama <span class="hero-brand">TEL-COMPT</span>.</p>
-            <p class="hero-date">{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y') }}</p>
-            <div class="hero-actions">
-                <a href="{{ route('mahasiswa.lomba.index') }}" class="hero-button primary">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8-4 3-4-3-1-8Z"/><path d="M7 6H4v3c0 2 1 3 4 3M17 6h3v3c0 2-1 3-4 3"/></svg>
-                    Jelajahi lomba
-                </a>
-                <a href="{{ route('mahasiswa.prestasi.create') }}" class="hero-button secondary">
-                    Catat prestasi
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-            </div>
+    <x-mahasiswa.page-hero
+        title-id="beranda-title"
+        kicker="Ruang prestasi mahasiswa"
+        :title="'Selamat datang, '.$mahasiswa->name"
+        description="Temukan peluang kompetisi, pantau pengajuan, dan lanjutkan langkahmu bersama TEL-COMPT."
+    >
+        <p class="hero-date">{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y') }}</p>
+        <div class="hero-actions">
+            <a href="{{ route('mahasiswa.lomba.index') }}" class="page-hero-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8-4 3-4-3-1-8Z"/><path d="M7 6H4v3c0 2 1 3 4 3M17 6h3v3c0 2-1 3-4 3"/></svg>
+                Jelajahi lomba
+            </a>
+            <a href="{{ route('mahasiswa.prestasi.create') }}" class="page-hero-btn ghost">
+                Catat prestasi
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
         </div>
-    </section>
+    </x-mahasiswa.page-hero>
 
     <section class="summary-grid" aria-label="Ringkasan aktivitas">
         @foreach ($ringkasan as $item)

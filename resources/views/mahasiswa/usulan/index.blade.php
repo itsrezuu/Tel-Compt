@@ -6,10 +6,9 @@
 @section('content')
 @include('partials.usulan-styles')
 
-<div class="page-head">
-    <h2>Riwayat usulan</h2>
-    <p><a href="{{ route('mahasiswa.usulan.create') }}">Usulkan Lomba</a> / Riwayat usulan</p>
-</div>
+<x-mahasiswa.page-hero kicker="Usulkan lomba" title="Riwayat usulan">
+    <x-slot:description-html><a href="{{ route('mahasiswa.usulan.create') }}">Usulkan Lomba</a> / Riwayat usulan</x-slot:description-html>
+</x-mahasiswa.page-hero>
 
 <div class="table-wrap" style="margin-top: 24px">
     <table class="data-table">

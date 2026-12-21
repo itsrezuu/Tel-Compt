@@ -11,6 +11,13 @@
 <div class="katalog">
     <a href="{{ route('mahasiswa.lomba.index') }}" class="back-link">← Kembali ke katalog</a>
 
+    <x-mahasiswa.page-hero
+        compact
+        kicker="Detail lomba"
+        :title="$lomba->judul_lomba"
+        :description="$lomba->penyelenggara"
+    />
+
     <article class="card detail">
         <div class="comp-top">
             <span class="tag">{{ $lomba->kategori }} · {{ $lomba->tingkat }}</span>
@@ -23,9 +30,6 @@
                 </button>
             </form>
         </div>
-
-        <h1 class="detail-title">{{ $lomba->judul_lomba }}</h1>
-        <p class="comp-org">{{ $lomba->penyelenggara }}</p>
 
         <dl class="detail-meta">
             <div><dt>Batas daftar</dt><dd>{{ $lomba->batas_label }}</dd></div>

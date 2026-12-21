@@ -11,21 +11,6 @@
         margin: 0 auto;
     }
 
-    .history-heading {
-        margin-bottom: 24px;
-    }
-
-    .history-heading h2 {
-        margin-bottom: 8px;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    .history-heading p {
-        color: #64748b;
-        margin: 0;
-    }
-
     .history-summary {
         display: flex;
         gap: 12px;
@@ -180,12 +165,11 @@
 
 <div class="history-page">
 
-    <div class="history-heading">
-        <h2>Riwayat Aktivitas</h2>
-        <p>
-            Pantau seluruh aktivitasmu di Tel-Compt dalam satu halaman.
-        </p>
-    </div>
+    <x-mahasiswa.page-hero
+        kicker="Jejak aktivitas"
+        title="Riwayat Aktivitas"
+        description="Pantau seluruh aktivitasmu di Tel-Compt dalam satu halaman."
+    />
 
     <div class="history-summary">
         <div class="history-summary-card">

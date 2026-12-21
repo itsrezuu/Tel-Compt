@@ -6,14 +6,15 @@
 @section('content')
 @include('mahasiswa.prestasi._styles')
 
-<div class="prestasi-page-head">
-    <h2>Arsip &amp; riwayat pengajuan</h2>
-    <p>Daftar prestasi dan pengalaman yang sudah kamu kirim.</p>
-</div>
-
-<div class="prestasi-actions" style="margin-top: 20px">
-    <a href="{{ route('mahasiswa.prestasi.create') }}" class="prestasi-btn primary">Kirim prestasi</a>
-</div>
+<x-mahasiswa.page-hero
+    kicker="Prestasi & arsip"
+    title="Arsip & riwayat pengajuan"
+    description="Daftar prestasi dan pengalaman yang sudah kamu kirim."
+>
+    <x-slot:actions>
+        <a href="{{ route('mahasiswa.prestasi.create') }}" class="page-hero-btn">Kirim prestasi</a>
+    </x-slot:actions>
+</x-mahasiswa.page-hero>
 
 @forelse ($pengajuans as $pengajuan)
     @php

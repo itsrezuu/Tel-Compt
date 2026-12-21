@@ -6,10 +6,16 @@
 @section('content')
 @include('partials.usulan-styles')
 
-<div class="page-head">
-    <h2>Usulkan lomba</h2>
-    <p>Tambahkan informasi yang belum ada. HIMA akan meninjau sebelum publikasi.</p>
-</div>
+<x-mahasiswa.page-hero
+    compact
+    kicker="Usulkan lomba"
+    title="Usulkan lomba"
+    description="Tambahkan informasi yang belum ada. HIMA akan meninjau sebelum publikasi."
+>
+    <x-slot:actions>
+        <a href="{{ route('mahasiswa.usulan.index') }}" class="page-hero-btn ghost">Riwayat usulan</a>
+    </x-slot:actions>
+</x-mahasiswa.page-hero>
 
 <form method="POST" action="{{ route('mahasiswa.usulan.store') }}" class="card" novalidate>
     @csrf

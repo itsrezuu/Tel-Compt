@@ -12,23 +12,6 @@
         margin: 0 auto;
     }
 
-    .profile-heading {
-        margin-bottom: 22px;
-    }
-
-    .profile-heading h2 {
-        margin: 0 0 6px;
-        font-size: 23px;
-        font-weight: 700;
-        color: #1b2559;
-    }
-
-    .profile-heading p {
-        margin: 0;
-        color: #71809f;
-        font-size: 14px;
-    }
-
     .profile-card {
         background: #fff;
         border: 1px solid #dfe6f1;
@@ -165,10 +148,11 @@
 @section('content')
 <div class="profile-container">
 
-    <div class="profile-heading">
-        <h2>Profil Saya</h2>
-        <p>Kelola informasi profil dan bidang minat kompetisi Anda.</p>
-    </div>
+    <x-mahasiswa.page-hero
+        kicker="Akun mahasiswa"
+        title="Profil Saya"
+        description="Kelola informasi profil dan bidang minat kompetisi Anda."
+    />
 
     <form method="POST" action="{{ route('mahasiswa.profil.update') }}">
         @csrf

@@ -178,6 +178,75 @@
         .flash.error { background: #fdecec; color: #a62121; border: 1px solid #f5c2c2; }
         .overlay { display: none; position: fixed; inset: 0; background: rgba(15, 18, 50, .45); z-index: 35; }
 
+        /* Kartu judul halaman (komponen x-mahasiswa.page-hero), mengikuti desain Beranda dan Pusat Notifikasi */
+        .page-hero {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 145px;
+            overflow: hidden;
+            margin: 0 0 20px;
+            padding: 28px 30px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 17px;
+            color: #fff;
+            background: linear-gradient(120deg, #34278f 0%, #5144c5 58%, #756be0 100%);
+            box-shadow: 0 14px 32px rgba(50, 40, 155, .16);
+        }
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            top: -185px;
+            right: 10%;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 28px rgba(255, 255, 255, .04), 0 0 0 58px rgba(255, 255, 255, .035);
+            pointer-events: none;
+        }
+        .page-hero-copy { position: relative; z-index: 1; min-width: 0; max-width: 760px; }
+        .page-hero-kicker { margin: 0 0 6px; color: #d8d4ff; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .page-hero .page-hero-title { margin: 0; color: #fff; font-size: var(--type-display, 28px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; overflow-wrap: anywhere; }
+        .page-hero-desc { margin: 8px 0 0; color: #eeefff; font-size: 15px; line-height: 1.55; }
+        .page-hero-desc a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+        .page-hero-body { margin-top: 18px; }
+        .page-hero-actions { position: relative; z-index: 1; display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .page-hero.is-compact { min-height: 0; padding: 20px 24px; border-radius: 14px; box-shadow: 0 10px 24px rgba(50, 40, 155, .12); }
+        .page-hero.is-compact::after { display: none; }
+        .page-hero.is-compact .page-hero-title { font-size: var(--type-page-title, 24px); }
+        .page-hero.is-compact .page-hero-desc { margin-top: 6px; font-size: 14px; }
+        .page-hero-btn {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 9px;
+            color: #30258c;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .16s ease, background .16s ease;
+        }
+        .page-hero-btn:hover { background: #f0efff; transform: translateY(-1px); }
+        .page-hero-btn.ghost { border-color: rgba(255, 255, 255, .38); color: #fff; background: rgba(255, 255, 255, .08); }
+        .page-hero-btn.ghost:hover { background: rgba(255, 255, 255, .16); }
+        .page-hero-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 680px) {
+            .page-hero { flex-direction: column; align-items: flex-start; gap: 18px; min-height: 0; padding: 23px 19px; border-radius: 15px; }
+            .page-hero::after { top: -160px; right: -145px; }
+            .page-hero .page-hero-title { font-size: 26px; }
+            .page-hero.is-compact { padding: 18px 19px; }
+            .page-hero.is-compact .page-hero-title { font-size: 22px; }
+        }
+
         @media (max-width: 900px) {
             .sidebar { transform: translateX(-100%); }
             body.sidebar-open .sidebar { transform: translateX(0); }
