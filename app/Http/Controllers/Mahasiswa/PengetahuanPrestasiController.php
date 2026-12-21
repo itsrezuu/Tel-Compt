@@ -135,10 +135,11 @@ class PengetahuanPrestasiController extends Controller
 
         abort_unless($this->achievementIsPublished($pengajuan), 404);
         $pengajuan->load('mahasiswa:id,name');
+        $cover = $this->coverUrl($pengajuan);
 
         return view(
             'mahasiswa.pengetahuan-prestasi.achievement',
-            compact('pengajuan')
+            compact('pengajuan', 'cover')
         );
     }
 
