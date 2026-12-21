@@ -247,13 +247,13 @@
     .admin-hima .kf-actions a, .admin-hima .kf-actions button { min-width: 125px; }
 
     /* Notifications, limited to this role */
-    .notification-page-heading { display: flex; max-width: 1100px; align-items: center; justify-content: space-between; gap: 16px; margin: 0 auto 15px; }
+    .notification-page-heading { display: flex; max-width: 1450px; align-items: center; justify-content: space-between; gap: 16px; margin: 0 auto 15px; }
     .notification-page-kicker { margin: 0 0 5px; color: #7165d5; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .notification-page-heading h2 { margin: 0; color: var(--ink); font-size: clamp(24px,2.4vw,30px); letter-spacing: -.03em; }
     .notification-page-heading p:last-child { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
     .notification-unread-summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #dedbfa; border-radius: 10px; color: var(--admin-purple); background: #f7f6ff; font-size: 15px; }
     .notification-unread-summary strong { font-size: 20px; }
-    .notification-center.notification-center--admin-hima { max-width: 1100px; margin: 0 auto; }
+    .notification-center.notification-center--admin-hima { max-width: 1450px; margin: 0 auto; }
     .notification-center--admin-hima .notification-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: var(--admin-shadow); }
     .notification-center--admin-hima .notification-filters { display: flex; gap: 7px; flex-wrap: wrap; }
     .notification-center--admin-hima .notification-filters a { display: inline-flex; min-height: 42px; align-items: center; padding: 9px 13px; border: 1px solid #e1e6f0; border-radius: 9px; color: #62708a; background: #fff; font-size: 15px; font-weight: 700; }

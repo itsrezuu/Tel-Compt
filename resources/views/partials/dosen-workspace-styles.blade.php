@@ -219,19 +219,7 @@
     .role-dosen .pager a, .role-dosen .pager span { min-width: 34px; height: 36px; padding: 0 10px; border-radius: 8px; border-color: #e3e8f2; color: #526078; font-size: 14px; }
     .role-dosen .pager a:hover { border-color: #c9c5f6; color: #5144bc; }
     .role-dosen .pager .current { border-color: #5144c5; color: #fff; background: #5144c5; }
-    .notification-center.notification-center--dosen { max-width: 1100px; margin: 0 auto; }
-    .notification-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1100px; margin: 0 auto 15px; }
-    .notification-page-kicker { margin: 0 0 5px; color: #7165d5; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .notification-page-heading h2 { margin: 0; color: var(--dosen-ink); font-size: clamp(24px, 2.4vw, 29px); letter-spacing: -.03em; }
-    .notification-page-heading p:last-child { margin: 6px 0 0; color: #78859c; font-size: 15px; }
-    .notification-unread-summary { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #dedbfa; border-radius: 10px; color: #5144bc; background: #f7f6ff; font-size: 14px; }
-    .notification-unread-summary strong { font-size: 17px; }
-    .notification-unread-summary span { color: #716aab; }
-    .notification-center--dosen .notification-toolbar { margin-bottom: 16px; padding: 15px; border: 1px solid #e3e8f2; border-radius: 13px; background: #fff; box-shadow: 0 3px 12px rgba(31,47,89,.025); }
-    .notification-center--dosen .notification-filters { gap: 7px; }
-    .notification-center--dosen .notification-filters a { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 11px; border-color: #e6eaf3; border-radius: 9px; color: #697790; background: #fff; font-size: 14px; font-weight: 700; }
-    .notification-center--dosen .notification-filters a.active { border-color: #d8d4ff; color: #5144bc; background: #f3f2ff; }
-    .notification-center--dosen .notification-state { display: inline-flex; margin: 0 0 6px; padding: 3px 7px; border-radius: 999px; color: #5144bc; background: #f0efff; font-size: 13px; font-weight: 700; }
+    .notification-center.notification-center--dosen { max-width: 1450px; margin: 0 auto; }
 
     @media (max-width: 1100px) {
         .dosen-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

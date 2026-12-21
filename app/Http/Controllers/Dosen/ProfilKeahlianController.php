@@ -70,7 +70,7 @@ class ProfilKeahlianController extends Controller
         // Validasi data profil, tag, foto, dan permintaan hapus foto.
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'deskripsi_keahlian' => ['required', 'string'],
+            'deskripsi_keahlian' => ['nullable', 'string'],
 
             'tags' => ['required', 'array', 'min:1'],
             'tags.*' => [
@@ -142,8 +142,11 @@ class ProfilKeahlianController extends Controller
 
                 $profileData = [
                     'name' => $validated['name'],
-                    'deskripsi_keahlian' => $validated['deskripsi_keahlian'],
                 ];
+
+                if (array_key_exists('deskripsi_keahlian', $validated)) {
+                    $profileData['deskripsi_keahlian'] = $validated['deskripsi_keahlian'];
+                }
 
                 // Perbarui lokasi foto jika ada foto baru.
                 if ($newPhotoPath !== null) {
