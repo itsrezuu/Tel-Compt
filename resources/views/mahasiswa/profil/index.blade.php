@@ -8,13 +8,12 @@
 @include('partials.tag-editor-styles')
 <style>
     .profile-container {
-        max-width: 1000px;
-        margin: 0 auto;
+        width: 100%;
     }
 
     .profile-card {
         background: #fff;
-        border: 1px solid #dfe6f1;
+        border: 1px solid var(--line);
         border-radius: 12px;
         padding: 26px;
         margin-bottom: 20px;
@@ -45,19 +44,19 @@
     .identity h3 {
         margin: 0 0 5px;
         font-size: 18px;
-        color: #1b2559;
+        color: var(--ink);
     }
 
     .identity p {
         margin: 0;
-        color: #71809f;
+        color: var(--muted);
         font-size: 14px;
     }
 
     .section-title {
         font-size: 16px;
         font-weight: 700;
-        color: #1b2559;
+        color: var(--ink);
         margin: 0 0 18px;
     }
 
@@ -75,11 +74,11 @@
 
     .form-control {
         width: 100%;
-        border: 1px solid #dfe6f1;
+        border: 1px solid var(--line);
         border-radius: 8px;
         padding: 11px 13px;
         font-size: 14px;
-        color: #1b2559;
+        color: var(--ink);
         background: #fff;
     }
 
@@ -91,7 +90,7 @@
 
     .form-control[readonly] {
         background: #fff;
-        color: #1b2559;
+        color: var(--ink);
         cursor: default;
     }
 
@@ -103,7 +102,7 @@
     .field-hint {
         margin-top: 6px;
         font-size: 13px;
-        color: #71809f;
+        color: var(--muted);
     }
 
     .form-actions {
@@ -118,7 +117,7 @@
         background: var(--primary);
         color: white;
         border-radius: 8px;
-        padding: 11px 20px;
+        padding: 12px 16px;
         font-weight: 600;
         font-size: 14px;
     }

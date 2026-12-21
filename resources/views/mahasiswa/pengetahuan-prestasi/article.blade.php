@@ -6,7 +6,7 @@
 <style>
 .pd-wrap{max-width:920px}
 .pd-back{display:inline-flex;margin-bottom:20px;color:var(--primary);font-weight:600}
-.pd-card{padding:28px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.pd-card{padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .pd-meta{color:var(--muted);font-size:14px}
 .pd-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--primary);background:#f7f9fc;line-height:1.6}
 .pd-body{line-height:1.8;overflow-wrap:anywhere}

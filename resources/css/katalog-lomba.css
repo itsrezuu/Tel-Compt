@@ -1,5 +1,5 @@
 .katalog {
-  --ink:#1b2150; --muted:#6b7090; --line:#e3e6f0; --bg:#f8f9fc;
+  --bg:var(--page);
   --blue:#5144c5; --blue-soft:#f0efff; --disabled:#e6e9f1;
   color: var(--ink);
   font-size: 14px;

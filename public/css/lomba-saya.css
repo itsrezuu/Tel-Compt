@@ -1,7 +1,7 @@
 .lomba-saya {
-    --ls-ink: #1b2559;
-    --ls-muted: #71809f;
-    --ls-line: #e1e7f0;
+    --ls-ink: var(--ink);
+    --ls-muted: var(--muted);
+    --ls-line: var(--line);
     --ls-primary: #5144c5;
     --ls-blue: #5144c5;
     max-width: 1400px;

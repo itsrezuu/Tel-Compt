@@ -6,7 +6,7 @@
 <style>
 .pa-wrap{max-width:920px}
 .pa-back{display:inline-flex;margin-bottom:20px;color:var(--primary);font-weight:600}
-.pa-card{padding:28px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.pa-card{padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .pa-meta{color:var(--muted);font-size:14px}
 .pa-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
 .pa-section h4{margin:0 0 10px;font-size:16px}
