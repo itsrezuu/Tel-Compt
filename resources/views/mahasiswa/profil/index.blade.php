@@ -33,8 +33,8 @@
         width: 65px;
         height: 65px;
         border-radius: 50%;
-        background: #edf4ff;
-        color: #2563eb;
+        background: #f0efff;
+        color: var(--primary);
         display: grid;
         place-items: center;
         font-size: 22px;
@@ -85,8 +85,8 @@
 
     .form-control:focus {
         outline: none;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(81, 68, 197, .12);
     }
 
     .form-control[readonly] {
@@ -115,7 +115,7 @@
 
     .btn-save {
         border: none;
-        background: #2563eb;
+        background: var(--primary);
         color: white;
         border-radius: 8px;
         padding: 11px 20px;
@@ -124,7 +124,7 @@
     }
 
     .btn-save:hover {
-        background: #1d4ed8;
+        background: var(--primary-dark);
     }
 
     .error-message {

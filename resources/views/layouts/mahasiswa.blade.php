@@ -17,8 +17,8 @@
             --sidebar-active: rgba(255, 255, 255, .16);
             --sidebar-hover: rgba(255, 255, 255, .08);
             --sidebar-text: #d8d6f5;
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
+            --primary: #5144c5;
+            --primary-dark: #4236ac;
             --ink: #1b2559;
             --muted: #71809f;
             --line: #dfe6f1;
@@ -165,7 +165,7 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: #edf4ff;
+            background: #f0efff;
             color: var(--primary);
             font-size: 14px;
             font-weight: 700;

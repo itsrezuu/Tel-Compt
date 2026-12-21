@@ -62,7 +62,7 @@
         align-items: center;
         justify-content: center;
         border-radius: 10px;
-        background: #eef2ff;
+        background: #f0efff;
         color: #172b5c;
         font-size: 19px;
     }
@@ -124,7 +124,7 @@
     }
 
     .history-link {
-        color: #2563eb;
+        color: var(--primary);
         text-decoration: none;
         font-size: 14px;
         font-weight: 600;
