@@ -90,7 +90,12 @@
                 </div>
             </form>
             @unless ($adaLombaTersedia)
-                <p class="bm-directory-unavailable">Saat ini belum ada lomba yang tersedia untuk pengajuan baru.</p>
+                <p class="bm-directory-unavailable">
+                    Saat ini belum ada lomba baru yang tersedia.
+                    @if ($adaPengajuanDitolak)
+                        Buka pengajuan yang ditolak di bagian Pengajuan Saya untuk mengirim ulang ke dosen lain.
+                    @endif
+                </p>
             @endunless
         </x-mahasiswa.page-hero>
 
@@ -207,7 +212,7 @@
         <div class="bm-applications-head">
             <div>
                 <h2 id="bm-applications-title">Pengajuan Saya</h2>
-                <p>Satu pengajuan untuk setiap lomba. Pengajuan untuk lomba lain dapat berjalan bersamaan.</p>
+                <p>Satu pengajuan aktif untuk setiap lomba. Jika ditolak, kamu dapat mengajukan lagi ke dosen lain dari halaman detail.</p>
             </div>
         </div>
 
@@ -253,7 +258,13 @@
 
             <div>
                 <a href="{{ route('bimbingan.show', $item) }}" class="bm-link">
-                    {{ $item->status === Bimbingan::DISETUJUI ? 'Buka detail & log →' : 'Lihat detail →' }}
+                    @if ($item->status === Bimbingan::DISETUJUI)
+                        Buka detail &amp; log →
+                    @elseif ($item->status === Bimbingan::DITOLAK && ! $item->archived_at)
+                        Ajukan ulang ke dosen lain →
+                    @else
+                        Lihat detail →
+                    @endif
                 </a>
             </div>
         </article>

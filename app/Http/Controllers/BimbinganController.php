@@ -8,16 +8,20 @@ use App\Models\Lomba;
 use App\Models\User;
 use App\Notifications\ActivityNotification;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class BimbinganController extends Controller
 {
+    private const EMAIL_DOSEN_TIDAK_DITAMPILKAN = 'dosen.demo@example.test';
+
     public function index(Request $request): View
     {
         $this->pastikanRole($request, ['mahasiswa']);
@@ -29,12 +33,14 @@ class BimbinganController extends Controller
             ->latest()
             ->latest('bimbingan_id')
             ->get();
+        $adaPengajuanDitolak = $items->contains(
+            static fn (Bimbingan $item): bool => $item->status === Bimbingan::DITOLAK && $item->archived_at === null,
+        );
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
         ]);
         $search = trim($validated['q'] ?? '');
-        $lecturerQuery = User::query()
-            ->whereIn('role', ['dosen', 'kaprodi'])
+        $lecturerQuery = $this->queryDosenTersedia()
             ->with('keahlian')
             ->select(['id', 'name', 'role', 'nim_nip', 'program_studi', 'deskripsi_keahlian', 'foto_profil']);
 
@@ -53,7 +59,7 @@ class BimbinganController extends Controller
             ->withQueryString();
         $adaLombaTersedia = $this->lombaOptions($mahasiswaId) !== [];
 
-        return view('bimbingan.index', compact('items', 'adaLombaTersedia', 'lecturers', 'search'));
+        return view('bimbingan.index', compact('items', 'adaLombaTersedia', 'adaPengajuanDitolak', 'lecturers', 'search'));
     }
 
     public function show(Request $request, Bimbingan $bimbingan): View
@@ -74,8 +80,7 @@ class BimbinganController extends Controller
             && $item->status === Bimbingan::DISETUJUI
             && ! in_array($konsultasiTerakhir?->status, [Konsultasi::MENUNGGU, Konsultasi::DITOLAK], true);
         $dosenList = $item->status === Bimbingan::DITOLAK && $item->archived_at === null
-            ? User::query()
-                ->whereIn('role', ['dosen', 'kaprodi'])
+            ? $this->queryDosenTersedia((int) $item->dosen_id)
                 ->orderBy('name')
                 ->get(['id', 'name'])
             : collect();
@@ -95,8 +100,7 @@ class BimbinganController extends Controller
         Bimbingan::tolakKadaluarsa();
 
         $user = $request->user();
-        $dosenList = User::query()
-            ->whereIn('role', ['dosen', 'kaprodi'])
+        $dosenList = $this->queryDosenTersedia()
             ->orderBy('name')
             ->get(['id', 'name']);
         $requestedDosenId = $request->integer('dosen_id');
@@ -139,7 +143,7 @@ class BimbinganController extends Controller
                 'integer',
                 Rule::exists('lomba', 'lomba_id')->where('status_publikasi', 'dipublikasikan'),
             ],
-            'dosen_id' => ['required', Rule::exists('users', 'id')->whereIn('role', ['dosen', 'kaprodi'])],
+            'dosen_id' => $this->aturanDosenTujuan(),
             'topik_judul' => ['required', 'string', 'max:150'],
             'ringkasan_kebutuhan' => ['required', 'string', 'max:1500'],
             'nama_tim' => ['required', 'string', 'max:100'],
@@ -451,7 +455,7 @@ class BimbinganController extends Controller
         abort_unless((int) $bimbingan->mahasiswa_id === (int) $request->user()->getKey(), 403);
 
         $data = $request->validate([
-            'dosen_id' => ['required', Rule::exists('users', 'id')->whereIn('role', ['dosen', 'kaprodi'])],
+            'dosen_id' => $this->aturanDosenTujuan((int) $bimbingan->dosen_id),
         ]);
 
         $pengajuan = DB::transaction(function () use ($request, $bimbingan, $data): Bimbingan {
@@ -473,16 +477,34 @@ class BimbinganController extends Controller
                 ]);
             }
 
-            $pengajuan->update([
+            $anggotaTimIds = $pengajuan->anggotaTim()
+                ->pluck('users.id')
+                ->map(static fn (mixed $id): int => (int) $id)
+                ->all();
+
+            $pengajuan->archived_at = now();
+            $pengajuan->save();
+
+            $pengajuanBaru = Bimbingan::create([
+                'mahasiswa_id' => $user->getKey(),
                 'dosen_id' => $data['dosen_id'],
+                'lomba_id' => $pengajuan->lomba_id,
+                'topik_judul' => $pengajuan->topik_judul,
+                'ringkasan_kebutuhan' => $pengajuan->ringkasan_kebutuhan,
+                'nama_tim' => $pengajuan->nama_tim,
+                'ketua_tim' => $pengajuan->ketua_tim,
+                'anggota_tim' => $pengajuan->anggota_tim,
+                'rencana_kegiatan' => $pengajuan->rencana_kegiatan,
                 'status' => Bimbingan::MENUNGGU,
                 'catatan_dosen' => null,
                 'ditolak_otomatis' => false,
+                'selesai_otomatis' => false,
                 'batas_respons_at' => now()->addHours(Bimbingan::BATAS_RESPONS_JAM),
                 'responded_at' => null,
             ]);
+            $pengajuanBaru->anggotaTim()->sync($anggotaTimIds);
 
-            return $pengajuan->refresh();
+            return $pengajuanBaru;
         });
 
         User::find($pengajuan->dosen_id)?->notify(new ActivityNotification(
@@ -494,7 +516,7 @@ class BimbinganController extends Controller
         ));
 
         return redirect()->route('bimbingan.show', $pengajuan)
-            ->with('success', 'Pengajuan yang sama berhasil diajukan ulang kepada dosen pilihanmu.');
+            ->with('success', 'Pengajuan baru berhasil dikirim kepada dosen lain. Riwayat penolakan sebelumnya tetap tersimpan.');
     }
 
     /**
@@ -521,6 +543,38 @@ class BimbinganController extends Controller
     private function pastikanRole(Request $request, array $roles): void
     {
         abort_unless($request->user() && in_array($request->user()->role, $roles, true), 403);
+    }
+
+    private function queryDosenTersedia(?int $dosenDikecualikan = null): Builder
+    {
+        $query = User::query()
+            ->whereIn('role', ['dosen', 'kaprodi'])
+            ->where('email', '<>', self::EMAIL_DOSEN_TIDAK_DITAMPILKAN);
+
+        if ($dosenDikecualikan !== null) {
+            $query->where('id', '<>', $dosenDikecualikan);
+        }
+
+        return $query;
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: Exists}
+     */
+    private function aturanDosenTujuan(?int $dosenDikecualikan = null): array
+    {
+        return [
+            'required',
+            'integer',
+            Rule::exists('users', 'id')->where(static function (QueryBuilder $query) use ($dosenDikecualikan): void {
+                $query->whereIn('role', ['dosen', 'kaprodi'])
+                    ->where('email', '<>', self::EMAIL_DOSEN_TIDAK_DITAMPILKAN);
+
+                if ($dosenDikecualikan !== null) {
+                    $query->where('id', '<>', $dosenDikecualikan);
+                }
+            }),
+        ];
     }
 
     private function pastikanPemilik(Request $request, Bimbingan $bimbingan): void

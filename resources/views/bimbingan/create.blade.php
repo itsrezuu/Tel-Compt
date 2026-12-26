@@ -583,13 +583,7 @@
         trigger.form?.addEventListener('submit', (event) => {
             const labels = memberInputs().map((input) => input.dataset.memberLabel);
 
-            if (labels.length === 0) {
-                event.preventDefault();
-                error.textContent = 'Pilih minimal satu anggota tim sebelum mengirim pengajuan.';
-                error.hidden = false;
-                trigger.setAttribute('aria-invalid', 'true');
-                setOpen(true, true);
-            } else if (selectedInformationLength(labels) > 1000) {
+            if (selectedInformationLength(labels) > 1000) {
                 event.preventDefault();
                 error.textContent = 'Informasi anggota tim tidak boleh lebih dari 1000 karakter.';
                 error.hidden = false;
