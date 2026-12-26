@@ -32,12 +32,14 @@
                 <span>Lihat bukti pendukung</span><strong>Unduh berkas privat →</strong>
             </a>
         </div>
+        @if ($pengajuan->keluaran_lomba_path)
         <div class="rv-document-group">
             <strong>Keluaran lomba</strong>
             <a class="rv-file" href="{{ route('admin.verifikasi.berkas', [$pengajuan, 'keluaran-lomba']) }}">
                 <span>Lihat keluaran lomba</span><strong>Unduh berkas privat →</strong>
             </a>
         </div>
+        @endif
     </section>
 
     <section class="rv-card">
@@ -78,12 +80,6 @@
             <span>Bukti sesuai nama, lomba dan hasil</span>
         </label>
         @error('bukti_sesuai')<span class="rv-error">{{ $message }}</span>@enderror
-
-        <label class="rv-check">
-            <input type="checkbox" name="keluaran_lomba_tersedia" value="1" required @checked(old('keluaran_lomba_tersedia', $pengajuan->keluaran_lomba_tersedia))>
-            <span>Keluaran lomba tersedia</span>
-        </label>
-        @error('keluaran_lomba_tersedia')<span class="rv-error">{{ $message }}</span>@enderror
 
         <label class="rv-check">
             <input type="checkbox" name="pengalaman_layak" value="1" @checked(old('pengalaman_layak', $pengajuan->pengalaman_layak))>

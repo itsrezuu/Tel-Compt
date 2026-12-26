@@ -25,7 +25,6 @@ function scrum30Payload(array $overrides = []): array
         'tanggal_pencapaian' => '2025-11-20',
         'peserta_tim' => 'Nadia Pramesti · Tim Akses',
         'bukti_pendukung' => UploadedFile::fake()->create('sertifikat.pdf', 120, 'application/pdf'),
-        'keluaran_lomba' => UploadedFile::fake()->create('prototype.png', 240, 'image/png'),
         'judul_arsip' => 'Menguji aksesibilitas prototipe',
         'pengalaman_proses' => 'Tim menyusun tugas dan menguji navigasi dengan peserta.',
         'dokumen_pengalaman' => UploadedFile::fake()->create('catatan.pdf', 80, 'application/pdf'),
@@ -66,7 +65,8 @@ it('allows only signed in mahasiswa to open the form and their submission histor
         ->assertOk()
         ->assertSee('Data prestasi')
         ->assertSee('Bukti pendukung')
-        ->assertSee('Keluaran lomba')
+        ->assertSee('Bukti pendukung mengikuti lomba')
+        ->assertDontSee('Keluaran lomba')
         ->assertSee('Pengalaman &amp; proses', false)
         ->assertDontSee('Pembelajaran &amp; saran', false);
 
@@ -103,7 +103,6 @@ it('stores a mahasiswa submission, its private files, consent, and initial verif
 
     Storage::disk('local')->assertExists([
         $pengajuan->bukti_pendukung_path,
-        $pengajuan->keluaran_lomba_path,
         $pengajuan->dokumen_pengalaman_path,
     ]);
 
@@ -174,7 +173,6 @@ it('requires the fields marked required in the submission form', function (): vo
             'tanggal_pencapaian',
             'peserta_tim',
             'bukti_pendukung',
-            'keluaran_lomba',
             'judul_arsip',
             'pengalaman_proses',
             'persetujuan_publikasi',
@@ -202,9 +200,9 @@ it('rejects an uploaded file larger than ten megabytes', function (): void {
 
     $this->actingAs($mahasiswa)
         ->post('/prestasi-arsip', scrum30Payload([
-            'keluaran_lomba' => UploadedFile::fake()->create('keluaran.pdf', 10241, 'application/pdf'),
+            'bukti_pendukung' => UploadedFile::fake()->create('bukti.pdf', 10241, 'application/pdf'),
         ]))
-        ->assertSessionHasErrors('keluaran_lomba');
+        ->assertSessionHasErrors('bukti_pendukung');
 
     $this->assertDatabaseCount('pengajuan_prestasi', 0);
 });

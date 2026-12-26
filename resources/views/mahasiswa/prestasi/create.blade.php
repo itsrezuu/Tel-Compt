@@ -46,17 +46,10 @@
         </div>
 
         <div class="prestasi-field @error('bukti_pendukung') has-error @enderror">
-            <label for="bukti_pendukung">Bukti pendukung *</label>
+            <label for="bukti_pendukung">Bukti pendukung mengikuti lomba *</label>
             <input type="file" id="bukti_pendukung" name="bukti_pendukung" accept=".pdf,.jpg,.jpeg,.png" required>
             <div class="hint">Pilih berkas PDF, JPG atau PNG. Maks. 10 MB.</div>
             @error('bukti_pendukung') <div class="error-text">{{ $message }}</div> @enderror
-        </div>
-
-        <div class="prestasi-field @error('keluaran_lomba') has-error @enderror">
-            <label for="keluaran_lomba">Keluaran lomba *</label>
-            <input type="file" id="keluaran_lomba" name="keluaran_lomba" accept=".pdf,.jpg,.jpeg,.png" required>
-            <div class="hint">Pilih berkas PDF, JPG atau PNG. Maks. 10 MB.</div>
-            @error('keluaran_lomba') <div class="error-text">{{ $message }}</div> @enderror
         </div>
     </section>
 
@@ -102,7 +95,7 @@
         <div class="prestasi-banner" role="status">
             <div>
                 <div class="title">Dokumen diterima · {{ $pengajuanTerbaru->nomor_pengajuan }}</div>
-                <div class="desc">Bukti, keluaran lomba dan pengalaman tersimpan. HIMA akan memverifikasi prestasi dan memoderasi arsip sebelum publikasi.</div>
+                <div class="desc">Bukti dan pengalaman tersimpan. HIMA akan memverifikasi prestasi dan memoderasi arsip sebelum publikasi.</div>
             </div>
         </div>
         <span class="prestasi-badge">{{ $pengajuanTerbaru->status_label }}</span>

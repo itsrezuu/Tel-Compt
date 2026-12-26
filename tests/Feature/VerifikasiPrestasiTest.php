@@ -102,7 +102,7 @@ it('approves the achievement, keeps an unapproved archive pending, and honors st
     $record = scrum31Pengajuan($student);
 
     $this->actingAs($admin)->patch('/admin-hima/verifikasi/'.$record->getKey().'/setujui', [
-        'bukti_sesuai' => '1', 'keluaran_lomba_tersedia' => '1', 'publikasikan_prestasi' => '1', 'catatan_keputusan' => 'Catatan persetujuan dari textarea bersama.',
+        'bukti_sesuai' => '1', 'publikasikan_prestasi' => '1', 'catatan_keputusan' => 'Catatan persetujuan dari textarea bersama.',
     ])->assertRedirect(route('admin.verifikasi.show', $record));
 
     expect($record->fresh()->status)->toBe('disetujui');
@@ -114,7 +114,7 @@ it('approves the achievement, keeps an unapproved archive pending, and honors st
 
     $recordTanpaConsent = scrum31Pengajuan($student, ['persetujuan_publikasi' => false]);
     $this->patch('/admin-hima/verifikasi/'.$recordTanpaConsent->getKey().'/setujui', [
-        'bukti_sesuai' => '1', 'keluaran_lomba_tersedia' => '1', 'pengalaman_layak' => '1',
+        'bukti_sesuai' => '1', 'pengalaman_layak' => '1',
         'publikasikan_prestasi' => '1', 'publikasikan_arsip' => '1',
     ])->assertRedirect();
     expect($recordTanpaConsent->fresh()->publikasikan_prestasi)->toBeFalse();
@@ -127,7 +127,7 @@ it('publishes an archive only after a separate moderation approval', function ()
     $admin = scrum31User('admin');
 
     $this->actingAs($admin)->patch('/admin-hima/verifikasi/'.$record->getKey().'/setujui', [
-        'bukti_sesuai' => '1', 'keluaran_lomba_tersedia' => '1', 'pengalaman_layak' => '1', 'publikasikan_arsip' => '1',
+        'bukti_sesuai' => '1', 'pengalaman_layak' => '1', 'publikasikan_arsip' => '1',
     ])->assertRedirect();
 
     expect($record->fresh()->status)->toBe('disetujui');
@@ -157,7 +157,7 @@ it('requires decision evidence and a rejection reason and notifies the student',
     $admin = scrum31User('admin');
     $record = scrum31Pengajuan($student);
 
-    $this->actingAs($admin)->patch('/admin-hima/verifikasi/'.$record->getKey().'/setujui', [])->assertSessionHasErrors(['bukti_sesuai', 'keluaran_lomba_tersedia']);
+    $this->actingAs($admin)->patch('/admin-hima/verifikasi/'.$record->getKey().'/setujui', [])->assertSessionHasErrors(['bukti_sesuai']);
     expect($record->fresh()->status)->toBe('menunggu_verifikasi');
     $this->patch('/admin-hima/verifikasi/'.$record->getKey().'/tolak', [])->assertSessionHasErrors('catatan_keputusan');
     $this->patch('/admin-hima/verifikasi/'.$record->getKey().'/tolak', ['catatan_keputusan' => 'Bukti hasil tidak cocok.'])->assertRedirect();
