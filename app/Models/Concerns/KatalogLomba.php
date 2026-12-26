@@ -15,8 +15,8 @@ use Illuminate\Database\Eloquent\Builder;
  */
 trait KatalogLomba
 {
-    // Samakan dengan pilihan di form Admin HIMA (admin-hima/lomba/_form.blade.php)
-    public const KATEGORI = ['Teknologi', 'Desain', 'Bisnis', 'Karya tulis'];
+    // Sumber tunggal kategori: dipakai form Admin HIMA dan filter mahasiswa
+    public const KATEGORI = ['Teknologi', 'Data & AI', 'Robotika', 'Desain', 'Bisnis', 'Karya tulis', 'Sains', 'Debat & bahasa'];
 
     public const TINGKAT = ['Nasional', 'Regional', 'Internasional', 'Internal kampus'];
 

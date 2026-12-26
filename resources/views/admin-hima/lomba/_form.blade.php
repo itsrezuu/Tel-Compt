@@ -10,7 +10,7 @@
     $val = fn ($f, $default = null) => old($f, $lomba?->{$f} ?? $default);
     $date = fn ($f) => old($f, $lomba?->{$f}?->format('Y-m-d'));
 
-    $kategoriOptions = ['Teknologi', 'Desain', 'Bisnis', 'Karya tulis'];
+    $kategoriOptions = \App\Models\Lomba::KATEGORI;
     $tingkatOptions  = ['Nasional', 'Regional', 'Internasional', 'Internal kampus'];
     // Jika data lama berisi nilai di luar daftar, tetap tampil di dropdown
     if ($lomba?->kategori) { $kategoriOptions = array_values(array_unique(array_merge($kategoriOptions, [$lomba->kategori]))); }
