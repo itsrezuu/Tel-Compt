@@ -320,7 +320,7 @@
             'icon' => '<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
         ],
         [
-            'label' => 'Pengetahuan & Prestasi',
+            'label' => 'Galeri Prestasi',
             'href' => url('/pengetahuan-prestasi'),
             'match' => 'pengetahuan-prestasi*',
             'icon' => '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',

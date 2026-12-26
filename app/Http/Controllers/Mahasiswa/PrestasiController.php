@@ -45,7 +45,7 @@ class PrestasiController extends Controller
             'bukti_pendukung' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
             'judul_arsip' => ['required', 'string', 'max:255'],
             'pengalaman_proses' => ['required', 'string'],
-            'dokumen_pengalaman' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+            'dokumen_pengalaman' => ['nullable', 'file', 'mimes:jpg,jpeg,png', 'max:10240'],
             'persetujuan_publikasi' => ['required', 'accepted'],
         ], [
             'lomba.required' => 'Nama lomba wajib diisi.',
@@ -57,8 +57,8 @@ class PrestasiController extends Controller
             'bukti_pendukung.max' => 'Ukuran bukti pendukung maksimal 10 MB.',
             'judul_arsip.required' => 'Judul arsip wajib diisi.',
             'pengalaman_proses.required' => 'Pengalaman dan proses wajib diisi.',
-            'dokumen_pengalaman.mimes' => 'Dokumen pengalaman harus berupa PDF, JPG, JPEG, atau PNG.',
-            'dokumen_pengalaman.max' => 'Ukuran dokumen pengalaman maksimal 10 MB.',
+            'dokumen_pengalaman.mimes' => 'Foto pengalaman harus berupa JPG, JPEG, atau PNG.',
+            'dokumen_pengalaman.max' => 'Ukuran foto pengalaman maksimal 10 MB.',
             'persetujuan_publikasi.accepted' => 'Persetujuan publikasi wajib dicentang.',
         ]);
 

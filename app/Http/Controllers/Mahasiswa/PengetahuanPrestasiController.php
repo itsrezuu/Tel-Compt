@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
-use App\Models\BasisPengetahuan;
 use App\Models\PengajuanPrestasi;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PengetahuanPrestasiController extends Controller
 {
@@ -18,35 +18,8 @@ class PengetahuanPrestasiController extends Controller
     {
         $this->mahasiswa();
         $search = trim($request->string('q')->toString());
-        $jenis = in_array($request->query('jenis'), ['prestasi', 'pengetahuan'], true)
-            ? $request->query('jenis')
-            : 'semua';
 
-        $articles = $jenis === 'prestasi' ? collect() : BasisPengetahuan::query()
-            ->where('status', BasisPengetahuan::STATUS_DIPUBLIKASIKAN)
-            ->when($search !== '', function (Builder $query) use ($search): void {
-                $query->where(function (Builder $matches) use ($search): void {
-                    $matches->where('judul', 'like', "%{$search}%")
-                        ->orWhere('kategori', 'like', "%{$search}%")
-                        ->orWhere('lomba', 'like', "%{$search}%")
-                        ->orWhere('kontributor', 'like', "%{$search}%")
-                        ->orWhere('ringkasan', 'like', "%{$search}%");
-                });
-            })
-            ->latest('published_at')
-            ->get()
-            ->map(fn (BasisPengetahuan $article): array => [
-                'jenis' => 'pengetahuan',
-                'label' => $article->kategori ?: 'Pengetahuan',
-                'judul' => $article->judul,
-                'penulis' => $article->kontributor ?: 'Tim Tel-Compt',
-                'lomba' => $article->lomba,
-                'ringkasan' => $article->ringkasan,
-                'tanggal' => $article->published_at,
-                'url' => route('mahasiswa.pengetahuan.artikel', $article),
-            ]);
-
-        $achievements = $jenis === 'pengetahuan' ? collect() : PengajuanPrestasi::query()
+        $stories = PengajuanPrestasi::query()
             ->with('mahasiswa:id,name')
             ->where('status', PengajuanPrestasi::STATUS_DISETUJUI)
             ->where('persetujuan_publikasi', true)
@@ -61,50 +34,11 @@ class PengetahuanPrestasiController extends Controller
                 });
             })
             ->latest('tanggal_pencapaian')
-            ->get()
-            ->map(fn (PengajuanPrestasi $achievement): array => [
-                'jenis' => 'prestasi',
-                'label' => $achievement->prestasi_hasil,
-                'judul' => $achievement->judul_arsip ?: $achievement->prestasi_hasil.' · '.$achievement->lomba,
-                'penulis' => $achievement->mahasiswa?->name ?? $achievement->peserta_tim,
-                'lomba' => $achievement->lomba,
-                'ringkasan' => $achievement->pengalaman_proses,
-                'tanggal' => $achievement->tanggal_pencapaian,
-                'url' => route('mahasiswa.pengetahuan.prestasi', $achievement),
-            ]);
+            ->latest('pengajuan_id')
+            ->paginate(9)
+            ->withQueryString();
 
-        $items = $articles->concat($achievements)
-            ->sortByDesc(fn (array $item) => $item['tanggal']?->timestamp ?? 0)
-            ->values();
-
-        $perPage = 9;
-        $page = LengthAwarePaginator::resolveCurrentPage();
-        $stories = new LengthAwarePaginator(
-            $items->forPage($page, $perPage)->values(),
-            $items->count(),
-            $perPage,
-            $page,
-            ['path' => $request->url(), 'query' => $request->query()]
-        );
-
-        return view(
-            'mahasiswa.pengetahuan-prestasi.index',
-            compact('stories', 'search', 'jenis')
-        );
-    }
-
-    public function showArticle(
-        Request $request,
-        BasisPengetahuan $article
-    ): View {
-        $this->mahasiswa();
-
-        abort_unless(
-            $article->status === BasisPengetahuan::STATUS_DIPUBLIKASIKAN,
-            404
-        );
-
-        return view('mahasiswa.pengetahuan-prestasi.article', compact('article'));
+        return view('mahasiswa.pengetahuan-prestasi.index', compact('stories', 'search'));
     }
 
     public function showAchievement(
@@ -120,6 +54,24 @@ class PengetahuanPrestasiController extends Controller
             'mahasiswa.pengetahuan-prestasi.achievement',
             compact('pengajuan')
         );
+    }
+
+    /** Foto pengalaman dari disk privat, hanya untuk prestasi yang tayang dan arsipnya disetujui. */
+    public function showPhoto(PengajuanPrestasi $pengajuan): StreamedResponse
+    {
+        $this->mahasiswa();
+
+        abort_unless(
+            $this->achievementIsPublished($pengajuan)
+                && $pengajuan->foto_publik_url !== null
+                && Storage::disk('local')->exists($pengajuan->dokumen_pengalaman_path),
+            404
+        );
+
+        return Storage::disk('local')->response($pengajuan->dokumen_pengalaman_path, null, [
+            'Cache-Control' => 'private, no-cache',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     private function achievementIsPublished(PengajuanPrestasi $pengajuan): bool

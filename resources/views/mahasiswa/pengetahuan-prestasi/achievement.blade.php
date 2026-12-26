@@ -8,14 +8,17 @@
 @section('content')
 <div class="pa-wrap">
     <a class="pa-back" href="{{ route('mahasiswa.pengetahuan.index') }}">
-        ← Kembali ke Pengetahuan &amp; Prestasi
+        ← Kembali ke Galeri Prestasi
     </a>
 
     <article class="pa-article">
-        <div class="pp-cover pa-cover">
+        <div class="pp-cover pa-cover {{ $pengajuan->foto_publik_url ? 'has-photo' : '' }}">
             <span class="pp-cover-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
             </span>
+            @if ($pengajuan->foto_publik_url)
+                <img class="pp-photo" src="{{ $pengajuan->foto_publik_url }}" alt="Foto pengalaman {{ $pengajuan->peserta_tim }} di {{ $pengajuan->lomba }}" onerror="this.remove()">
+            @endif
             @if ($pengajuan->tanggal_pencapaian)
                 <span class="pp-date">
                     <span class="day">{{ $pengajuan->tanggal_pencapaian->locale('id')->translatedFormat('d M') }}</span>
@@ -26,7 +29,7 @@
 
         <div class="pa-body">
             <span class="pp-kind prestasi">{{ $pengajuan->prestasi_hasil }} · Terverifikasi HIMA</span>
-            <h2 class="pa-title">{{ $pengajuan->judul_arsip ?: $pengajuan->prestasi_hasil.' · '.$pengajuan->lomba }}</h2>
+            <h2 class="pa-title">{{ $pengajuan->judul_publik }}</h2>
 
             <p class="pp-meta">
                 <span>
@@ -48,12 +51,15 @@
                     </span>
                 @endif
             </p>
-            <hr class="pp-rule">
 
-            <section class="pa-section">
-                <h3>Pengalaman mengikuti lomba</h3>
-                <p>{{ $pengajuan->pengalaman_proses }}</p>
-            </section>
+            @if ($pengajuan->cerita_publik)
+                <hr class="pp-rule">
+
+                <section class="pa-section">
+                    <h3>Pengalaman mengikuti lomba</h3>
+                    <p>{{ $pengajuan->cerita_publik }}</p>
+                </section>
+            @endif
         </div>
     </article>
 </div>

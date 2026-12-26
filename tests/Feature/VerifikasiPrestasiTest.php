@@ -109,30 +109,32 @@ it('approves the achievement, keeps an unapproved archive pending, and honors st
     expect($record->fresh()->status_arsip)->toBe('menunggu');
     expect($record->fresh()->catatan_keputusan)->toBe('Catatan persetujuan dari textarea bersama.');
     expect($record->fresh()->publikasikan_prestasi)->toBeTrue();
-    expect($record->fresh()->publikasikan_arsip)->toBeFalse();
     expect($student->notifications()->where('type', ActivityNotification::class)->count())->toBe(1);
 
     $recordTanpaConsent = scrum31Pengajuan($student, ['persetujuan_publikasi' => false]);
     $this->patch('/admin-hima/verifikasi/'.$recordTanpaConsent->getKey().'/setujui', [
         'bukti_sesuai' => '1', 'pengalaman_layak' => '1',
-        'publikasikan_prestasi' => '1', 'publikasikan_arsip' => '1',
+        'publikasikan_prestasi' => '1',
     ])->assertRedirect();
     expect($recordTanpaConsent->fresh()->publikasikan_prestasi)->toBeFalse();
-    expect($recordTanpaConsent->fresh()->publikasikan_arsip)->toBeFalse();
 });
 
-it('publishes an archive only after a separate moderation approval', function (): void {
+it('approves an archive through a separate moderation step', function (): void {
     $student = scrum31User('mahasiswa');
     $record = scrum31Pengajuan($student, ['status' => 'disetujui', 'status_arsip' => 'menunggu', 'publikasikan_prestasi' => true]);
     $admin = scrum31User('admin');
 
+    $this->actingAs($admin)->get(route('admin.verifikasi.show', $record))
+        ->assertOk()
+        ->assertSee('Publikasikan prestasi di Galeri Prestasi')
+        ->assertDontSee('Publikasikan pengalaman di Basis Pengetahuan');
+
     $this->actingAs($admin)->patch('/admin-hima/verifikasi/'.$record->getKey().'/setujui', [
-        'bukti_sesuai' => '1', 'pengalaman_layak' => '1', 'publikasikan_arsip' => '1',
+        'bukti_sesuai' => '1', 'pengalaman_layak' => '1',
     ])->assertRedirect();
 
     expect($record->fresh()->status)->toBe('disetujui');
     expect($record->fresh()->status_arsip)->toBe('disetujui');
-    expect($record->fresh()->publikasikan_arsip)->toBeTrue();
     expect($record->fresh()->publikasikan_prestasi)->toBeTrue();
     expect($student->notifications()->where('type', ActivityNotification::class)->count())->toBe(1);
 });
@@ -148,7 +150,6 @@ it('rejects an archive separately without reversing an approved achievement', fu
     expect($record->fresh()->status_arsip)->toBe('ditolak');
     expect($record->fresh()->catatan_keputusan)->toBe('Arsip memuat data pribadi peserta.');
     expect($record->fresh()->publikasikan_prestasi)->toBeTrue();
-    expect($record->fresh()->publikasikan_arsip)->toBeFalse();
     expect($student->notifications()->where('type', ActivityNotification::class)->count())->toBe(1);
 });
 
@@ -167,3 +168,87 @@ it('requires decision evidence and a rejection reason and notifies the student',
     expect($record->fresh()->publikasikan_prestasi)->toBeFalse();
     expect($student->notifications()->where('type', ActivityNotification::class)->firstOrFail()->data['type'])->toBe('prestasi_status');
 });
+
+it('shows the experience story publicly only after its archive is approved', function (string $statusArsip, bool $tampil): void {
+    $student = scrum31User('mahasiswa');
+    $record = scrum31Pengajuan($student, [
+        'status' => PengajuanPrestasi::STATUS_DISETUJUI,
+        'status_arsip' => $statusArsip,
+        'publikasikan_prestasi' => true,
+    ]);
+    $this->actingAs($student);
+
+    foreach ([route('mahasiswa.pengetahuan.index'), route('mahasiswa.pengetahuan.prestasi', $record)] as $url) {
+        $response = $this->get($url)->assertOk()->assertSee($record->lomba);
+
+        if ($tampil) {
+            $response->assertSee($record->judul_arsip)->assertSee($record->pengalaman_proses);
+        } else {
+            $response->assertDontSee($record->judul_arsip)->assertDontSee($record->pengalaman_proses);
+        }
+    }
+})->with([
+    'menunggu' => [PengajuanPrestasi::STATUS_ARSIP_MENUNGGU, false],
+    'ditolak' => [PengajuanPrestasi::STATUS_ARSIP_DITOLAK, false],
+    'disetujui' => [PengajuanPrestasi::STATUS_ARSIP_DISETUJUI, true],
+]);
+
+it('lets Admin HIMA manage only gallery achievements from the content page', function (): void {
+    $student = scrum31User('mahasiswa');
+    $published = scrum31Pengajuan($student, [
+        'lomba' => 'Lomba Tayang',
+        'status' => PengajuanPrestasi::STATUS_DISETUJUI,
+        'publikasikan_prestasi' => true,
+    ]);
+    scrum31Pengajuan($student, ['lomba' => 'Lomba Draf', 'status' => PengajuanPrestasi::STATUS_DISETUJUI]);
+    scrum31Pengajuan($student, ['lomba' => 'Lomba Belum Diverifikasi']);
+
+    $this->actingAs(scrum31User('admin'))
+        ->get(route('admin.konten.index'))
+        ->assertOk()
+        ->assertViewHas('counts', ['semua' => 2, 'dipublikasikan' => 1, 'draf' => 1])
+        ->assertSee('Lomba Tayang')
+        ->assertSee('Lomba Draf')
+        ->assertDontSee('Lomba Belum Diverifikasi')
+        ->assertDontSee('Basis Pengetahuan')
+        ->assertDontSee('Tambah konten');
+
+    $this->get(route('admin.konten.index', ['status' => 'draf', 'q' => 'Draf']))
+        ->assertOk()
+        ->assertSee('Lomba Draf')
+        ->assertDontSee('Lomba Tayang');
+
+    $this->patch(route('admin.konten.galeri.publikasi', $published))->assertRedirect();
+    expect($published->fresh()->publikasikan_prestasi)->toBeFalse();
+});
+
+it('serves the experience photo in the gallery only when it is approved and published', function (array $overrides, bool $tampil): void {
+    Storage::fake('local');
+    Storage::disk('local')->put('prestasi/foto.jpg', 'isi-foto');
+    Storage::disk('local')->put('prestasi/catatan.pdf', 'isi-pdf');
+    $record = scrum31Pengajuan(scrum31User('mahasiswa'), array_merge([
+        'status' => PengajuanPrestasi::STATUS_DISETUJUI,
+        'status_arsip' => PengajuanPrestasi::STATUS_ARSIP_DISETUJUI,
+        'publikasikan_prestasi' => true,
+        'dokumen_pengalaman_path' => 'prestasi/foto.jpg',
+    ], $overrides));
+    $photoUrl = route('mahasiswa.pengetahuan.foto', $record);
+
+    $this->get($photoUrl)->assertRedirect(route('login'));
+    $this->actingAs(scrum31User('mahasiswa'));
+
+    if ($tampil) {
+        $this->get($photoUrl)->assertOk()->assertStreamedContent('isi-foto');
+        $this->get(route('mahasiswa.pengetahuan.index'))->assertSee($photoUrl, false);
+        $this->get(route('mahasiswa.pengetahuan.prestasi', $record))->assertOk()->assertSee($photoUrl, false);
+    } else {
+        $this->get($photoUrl)->assertNotFound();
+        $this->get(route('mahasiswa.pengetahuan.index'))->assertOk()->assertDontSee($photoUrl, false);
+    }
+})->with([
+    'disetujui' => [[], true],
+    'arsip menunggu' => [['status_arsip' => PengajuanPrestasi::STATUS_ARSIP_MENUNGGU], false],
+    'publikasi ditarik' => [['publikasikan_prestasi' => false], false],
+    'dokumen lama berupa PDF' => [['dokumen_pengalaman_path' => 'prestasi/catatan.pdf'], false],
+    'tanpa foto' => [['dokumen_pengalaman_path' => null], false],
+]);

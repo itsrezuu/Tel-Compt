@@ -1,4 +1,4 @@
-{{-- Gaya halaman detail cerita (artikel pengetahuan dan prestasi). --}}
+{{-- Gaya halaman detail prestasi. --}}
 @push('styles')
 <style>
 .pa-wrap{max-width:860px;margin:0 auto}
@@ -6,6 +6,8 @@
 .pa-back:hover{text-decoration:underline}
 .pa-article{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}
 .pa-cover{aspect-ratio:16/7}
+.pa-cover.has-photo{aspect-ratio:16/9}
+.pa-cover .pp-photo{object-fit:contain}
 .pa-cover .pp-date{left:24px;bottom:20px}
 .pa-cover .pp-date .day{font-size:18px;padding:8px 16px}
 .pa-cover .pp-date .year{font-size:15px;padding:7px 16px}

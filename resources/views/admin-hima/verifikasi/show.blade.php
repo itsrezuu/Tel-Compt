@@ -51,10 +51,15 @@
         @endif
 
         <div class="rv-document-group">
-            <strong>Arsip pendukung</strong>
+            <strong>{{ $pengajuan->punya_foto ? 'Foto pengalaman' : 'Arsip pendukung' }}</strong>
+            @if ($pengajuan->punya_foto)
+                <img class="rv-photo" src="{{ route('admin.verifikasi.berkas', [$pengajuan, 'dokumen-pengalaman']) }}"
+                     alt="Foto pengalaman dari {{ $pengajuan->mahasiswa?->name }}" loading="lazy">
+                <p class="rv-muted">Foto ini tampil di Galeri Prestasi setelah arsip disetujui.</p>
+            @endif
             @if ($pengajuan->dokumen_pengalaman_path)
                 <a class="rv-file" href="{{ route('admin.verifikasi.berkas', [$pengajuan, 'dokumen-pengalaman']) }}">
-                    <span>Lihat arsip pengalaman</span><strong>Unduh berkas privat →</strong>
+                    <span>{{ $pengajuan->punya_foto ? 'Lihat ukuran penuh' : 'Lihat arsip pengalaman' }}</span><strong>{{ $pengajuan->punya_foto ? 'Unduh foto →' : 'Unduh berkas privat →' }}</strong>
                 </a>
             @else
                 <p class="rv-muted">Tidak ada dokumen tambahan.</p>
@@ -83,7 +88,7 @@
 
         <label class="rv-check">
             <input type="checkbox" name="pengalaman_layak" value="1" @checked(old('pengalaman_layak', $pengajuan->pengalaman_layak))>
-            <span>Pengalaman relevan dan tanpa data pribadi peserta</span>
+            <span>Pengalaman dan foto relevan, tanpa data pribadi peserta</span>
         </label>
 
         <div class="rv-field">
@@ -95,13 +100,6 @@
         <label class="rv-check">
             <input type="checkbox" name="publikasikan_prestasi" value="1" @checked(old('publikasikan_prestasi', $pengajuan->publikasikan_prestasi)) @disabled(!$pengajuan->persetujuan_publikasi || $pengajuan->status !== 'menunggu_verifikasi')>
             <span>Publikasikan prestasi di Galeri Prestasi
-                @unless ($pengajuan->persetujuan_publikasi)<small>(belum disetujui mahasiswa)</small>@endunless
-            </span>
-        </label>
-
-        <label class="rv-check">
-            <input type="checkbox" name="publikasikan_arsip" value="1" @checked(old('publikasikan_arsip', $pengajuan->publikasikan_arsip)) @disabled(!$pengajuan->persetujuan_publikasi)>
-            <span>Publikasikan pengalaman di Basis Pengetahuan
                 @unless ($pengajuan->persetujuan_publikasi)<small>(belum disetujui mahasiswa)</small>@endunless
             </span>
         </label>

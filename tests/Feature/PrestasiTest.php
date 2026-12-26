@@ -27,7 +27,7 @@ function scrum30Payload(array $overrides = []): array
         'bukti_pendukung' => UploadedFile::fake()->create('sertifikat.pdf', 120, 'application/pdf'),
         'judul_arsip' => 'Menguji aksesibilitas prototipe',
         'pengalaman_proses' => 'Tim menyusun tugas dan menguji navigasi dengan peserta.',
-        'dokumen_pengalaman' => UploadedFile::fake()->create('catatan.pdf', 80, 'application/pdf'),
+        'dokumen_pengalaman' => UploadedFile::fake()->image('foto-tim.jpg'),
         'persetujuan_publikasi' => '1',
     ], $overrides);
 }
@@ -260,4 +260,16 @@ it('escapes student supplied archive text in the history page', function (): voi
         ->assertOk()
         ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
         ->assertDontSee($judul, false);
+});
+
+it('accepts only photos as the public experience document', function (): void {
+    Storage::fake('local');
+
+    $this->actingAs(scrum30User())
+        ->post('/prestasi-arsip', scrum30Payload([
+            'dokumen_pengalaman' => UploadedFile::fake()->create('catatan.pdf', 80, 'application/pdf'),
+        ]))
+        ->assertSessionHasErrors('dokumen_pengalaman');
+
+    $this->assertDatabaseCount('pengajuan_prestasi', 0);
 });

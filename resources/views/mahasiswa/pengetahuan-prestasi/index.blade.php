@@ -1,6 +1,6 @@
 @extends('layouts.mahasiswa')
-@section('title', 'Pengetahuan & Prestasi')
-@section('page_title', 'Pengetahuan & Prestasi')
+@section('title', 'Galeri Prestasi')
+@section('page_title', 'Galeri Prestasi')
 
 @include('mahasiswa.pengetahuan-prestasi._story-styles')
 @push('styles')
@@ -10,10 +10,6 @@
 .pp-search label{font-weight:600}
 .pp-search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
 .pp-search input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(81,68,197,.12)}
-.pp-filters{display:flex;flex-wrap:wrap;gap:8px}
-.pp-filters a{display:inline-flex;min-height:44px;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-weight:700}
-.pp-filters a:hover{border-color:var(--primary);color:var(--primary)}
-.pp-filters a.active{border-color:#d8d4ff;background:#f3f2ff;color:#5144bc}
 
 .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,min(100%,320px));gap:20px}
 .pp-story{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;transition:box-shadow .18s ease,transform .18s ease}
@@ -38,73 +34,62 @@
 @section('content')
 <x-mahasiswa.page-hero
     kicker="Referensi mahasiswa"
-    title="Basis Pengetahuan & Galeri Prestasi"
+    title="Galeri Prestasi"
     description="Cerita prestasi dan arsip pengalaman mahasiswa yang telah ditinjau HIMA."
 />
 
 <div class="pp-toolbar">
     <form class="pp-search" method="GET" action="{{ route('mahasiswa.pengetahuan.index') }}">
-        <label for="q">Cari pengetahuan atau prestasi</label>
-        @if ($jenis !== 'semua')
-            <input type="hidden" name="jenis" value="{{ $jenis }}">
-        @endif
+        <label for="q">Cari prestasi</label>
         <input id="q" name="q" type="search" value="{{ $search }}"
-               placeholder="Cari judul, lomba atau nama mahasiswa">
+               placeholder="Cari hasil, lomba atau nama mahasiswa">
     </form>
-
-    <nav class="pp-filters" aria-label="Jenis konten">
-        @foreach (['semua' => 'Semua', 'prestasi' => 'Prestasi', 'pengetahuan' => 'Pengetahuan'] as $value => $label)
-            <a href="{{ route('mahasiswa.pengetahuan.index', array_filter(['q' => $search, 'jenis' => $value === 'semua' ? null : $value])) }}"
-               class="{{ $jenis === $value ? 'active' : '' }}"
-               @if ($jenis === $value) aria-current="page" @endif>{{ $label }}</a>
-        @endforeach
-    </nav>
 </div>
 
 @if ($stories->isEmpty())
     <div class="pp-empty">
-        {{ $search ? 'Tidak ada cerita yang cocok dengan pencarian.' : 'Belum ada prestasi atau arsip pengalaman yang dipublikasikan.' }}
+        {{ $search ? 'Tidak ada prestasi yang cocok dengan pencarian.' : 'Belum ada prestasi yang dipublikasikan.' }}
     </div>
 @else
     <div class="pp-grid">
         @foreach ($stories as $story)
+            @php
+                $url = route('mahasiswa.pengetahuan.prestasi', $story);
+            @endphp
             <article class="pp-story">
-                <a href="{{ $story['url'] }}" class="pp-cover is-{{ $story['jenis'] }}" tabindex="-1" aria-hidden="true">
+                <a href="{{ $url }}" class="pp-cover" tabindex="-1" aria-hidden="true">
                     <span class="pp-cover-icon">
-                        @if ($story['jenis'] === 'prestasi')
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                        @else
-                            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                        @endif
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                     </span>
-                    @if ($story['tanggal'])
+                    @if ($story->foto_publik_url)
+                        <img class="pp-photo" src="{{ $story->foto_publik_url }}" alt="" loading="lazy" onerror="this.remove()">
+                    @endif
+                    @if ($story->tanggal_pencapaian)
                         <span class="pp-date">
-                            <span class="day">{{ $story['tanggal']->locale('id')->translatedFormat('d M') }}</span>
-                            <span class="year">{{ $story['tanggal']->format('Y') }}</span>
+                            <span class="day">{{ $story->tanggal_pencapaian->locale('id')->translatedFormat('d M') }}</span>
+                            <span class="year">{{ $story->tanggal_pencapaian->format('Y') }}</span>
                         </span>
                     @endif
                 </a>
 
                 <div class="pp-body">
-                    <span class="pp-kind {{ $story['jenis'] }}">
-                        {{ $story['jenis'] === 'prestasi' ? $story['label'] : 'Pengetahuan · '.$story['label'] }}
-                    </span>
-                    <h3><a href="{{ $story['url'] }}">{{ $story['judul'] }}</a></h3>
+                    <span class="pp-kind prestasi">{{ $story->prestasi_hasil }}</span>
+                    <h3><a href="{{ $url }}">{{ $story->judul_publik }}</a></h3>
                     <p class="pp-meta">
                         <span>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                            Oleh {{ $story['penulis'] }}
+                            Oleh {{ $story->mahasiswa?->name ?? $story->peserta_tim }}
                         </span>
-                        @if ($story['lomba'])
+                        @if ($story->lomba)
                             <span>
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8-4 3-4-3-1-8Z"/></svg>
-                                {{ $story['lomba'] }}
+                                {{ $story->lomba }}
                             </span>
                         @endif
                     </p>
                     <hr class="pp-rule">
-                    <p class="pp-excerpt">{{ \Illuminate\Support\Str::limit($story['ringkasan'], 170) }}</p>
-                    <a class="pp-more" href="{{ $story['url'] }}">
+                    <p class="pp-excerpt">{{ \Illuminate\Support\Str::limit($story->cerita_publik ?? 'Prestasi ini telah diverifikasi HIMA.', 170) }}</p>
+                    <a class="pp-more" href="{{ $url }}">
                         Baca selengkapnya
                         <span aria-hidden="true">→</span>
                     </a>

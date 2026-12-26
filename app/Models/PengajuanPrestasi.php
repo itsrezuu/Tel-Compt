@@ -45,7 +45,6 @@ class PengajuanPrestasi extends Model
         'pengalaman_layak',
         'catatan_keputusan',
         'publikasikan_prestasi',
-        'publikasikan_arsip',
         'ditinjau_oleh',
         'ditinjau_pada',
     ];
@@ -57,7 +56,6 @@ class PengajuanPrestasi extends Model
         'keluaran_lomba_tersedia' => 'boolean',
         'pengalaman_layak' => 'boolean',
         'publikasikan_prestasi' => 'boolean',
-        'publikasikan_arsip' => 'boolean',
         'ditinjau_pada' => 'datetime',
     ];
 
@@ -69,6 +67,38 @@ class PengajuanPrestasi extends Model
     public function getNomorPengajuanAttribute(): string
     {
         return 'P-'.str_pad((string) $this->getKey(), 3, '0', STR_PAD_LEFT);
+    }
+
+    /** Judul untuk halaman publik. Judul arsip baru dipakai setelah arsipnya disetujui. */
+    public function getJudulPublikAttribute(): string
+    {
+        return $this->status_arsip === self::STATUS_ARSIP_DISETUJUI && filled($this->judul_arsip)
+            ? $this->judul_arsip
+            : $this->prestasi_hasil.' · '.$this->lomba;
+    }
+
+    /** Cerita pengalaman untuk halaman publik. Null selama arsipnya belum disetujui. */
+    public function getCeritaPublikAttribute(): ?string
+    {
+        return $this->status_arsip === self::STATUS_ARSIP_DISETUJUI ? $this->pengalaman_proses : null;
+    }
+
+    /** True bila dokumen pengalaman berupa foto. Pengajuan lama bisa berisi PDF. */
+    public function getPunyaFotoAttribute(): bool
+    {
+        return in_array(
+            strtolower(pathinfo((string) $this->dokumen_pengalaman_path, PATHINFO_EXTENSION)),
+            ['jpg', 'jpeg', 'png'],
+            true,
+        );
+    }
+
+    /** Alamat foto untuk Galeri Prestasi. Null bila tidak ada foto atau arsipnya belum disetujui. */
+    public function getFotoPublikUrlAttribute(): ?string
+    {
+        return $this->status_arsip === self::STATUS_ARSIP_DISETUJUI && $this->punya_foto
+            ? route('mahasiswa.pengetahuan.foto', $this)
+            : null;
     }
 
     public function getStatusLabelAttribute(): string

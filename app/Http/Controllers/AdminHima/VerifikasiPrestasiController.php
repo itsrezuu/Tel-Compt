@@ -94,7 +94,6 @@ class VerifikasiPrestasiController extends Controller
             'pengalaman_layak' => ['nullable', 'boolean'],
             'catatan_keputusan' => ['nullable', 'string', 'max:2000'],
             'publikasikan_prestasi' => ['sometimes', 'boolean'],
-            'publikasikan_arsip' => ['sometimes', 'boolean'],
         ], [
             'bukti_sesuai.accepted' => 'Bukti harus dinyatakan sesuai sebelum prestasi disetujui.',
         ]);
@@ -107,7 +106,6 @@ class VerifikasiPrestasiController extends Controller
                 'bukti_sesuai' => true,
                 'pengalaman_layak' => $arsipLayak,
                 'catatan_keputusan' => $data['catatan_keputusan'] ?? null,
-                'publikasikan_arsip' => $bolehPublikasi && $arsipLayak && $request->boolean('publikasikan_arsip'),
                 'ditinjau_oleh' => $request->user()->getKey(),
                 'ditinjau_pada' => now(),
             ];
@@ -152,7 +150,6 @@ class VerifikasiPrestasiController extends Controller
             'status' => $penolakanPrestasi ? PengajuanPrestasi::STATUS_DITOLAK : PengajuanPrestasi::STATUS_DISETUJUI,
             'status_arsip' => PengajuanPrestasi::STATUS_ARSIP_DITOLAK,
             'catatan_keputusan' => $data['catatan_keputusan'],
-            'publikasikan_arsip' => false,
             'ditinjau_oleh' => $request->user()->getKey(),
             'ditinjau_pada' => now(),
         ];

@@ -70,15 +70,15 @@
         </div>
 
         <div class="prestasi-field @error('dokumen_pengalaman') has-error @enderror">
-            <label for="dokumen_pengalaman">Dokumen pengalaman</label>
-            <input type="file" id="dokumen_pengalaman" name="dokumen_pengalaman" accept=".pdf,.jpg,.jpeg,.png">
-            <div class="hint">Opsional. Pilih berkas PDF, JPG atau PNG. Maks. 10 MB.</div>
+            <label for="dokumen_pengalaman">Foto pengalaman (akan ditampilkan di Galeri Prestasi)</label>
+            <input type="file" id="dokumen_pengalaman" name="dokumen_pengalaman" accept=".jpg,.jpeg,.png" aria-describedby="dokumen_pengalaman_hint">
+            <div class="hint" id="dokumen_pengalaman_hint">Opsional. JPG atau PNG, maks. 10 MB. Foto tampil setelah disetujui HIMA; jika kosong, dipakai gambar bawaan. Jangan unggah foto yang memuat data pribadi.</div>
             @error('dokumen_pengalaman') <div class="error-text">{{ $message }}</div> @enderror
         </div>
 
         <label class="prestasi-consent">
             <input type="checkbox" name="persetujuan_publikasi" value="1" @checked(old('persetujuan_publikasi')) required>
-            <span>Saya menyatakan bukti dan arsip sesuai pengajuan serta mengizinkan publikasi konten yang disetujui di Galeri Prestasi dan Basis Pengetahuan.</span>
+            <span>Saya menyatakan bukti dan arsip sesuai pengajuan serta mengizinkan publikasi konten yang disetujui di Galeri Prestasi.</span>
         </label>
         @error('persetujuan_publikasi') <div class="error-text">{{ $message }}</div> @enderror
 

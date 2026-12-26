@@ -48,17 +48,6 @@ Route::prefix('admin-hima/konten')
     ->middleware('auth')
     ->group(function () {
         Route::get('/', [KontenController::class, 'index'])->name('index');
-        Route::get('/create', [KontenController::class, 'create'])->name('create');
-        Route::post('/', [KontenController::class, 'store'])->name('store');
-        Route::get('/{article}/edit', [KontenController::class, 'edit'])
-            ->whereNumber('article')
-            ->name('edit');
-        Route::put('/{article}', [KontenController::class, 'update'])
-            ->whereNumber('article')
-            ->name('update');
-        Route::patch('/{article}/publikasi', [KontenController::class, 'toggleArticlePublication'])
-            ->whereNumber('article')
-            ->name('publikasi');
         Route::patch('/galeri/{pengajuan}/publikasi', [KontenController::class, 'toggleAchievementPublication'])
             ->whereNumber('pengajuan')
             ->name('galeri.publikasi');
@@ -69,12 +58,12 @@ Route::prefix('pengetahuan-prestasi')
     ->middleware('auth')
     ->group(function () {
         Route::get('/', [PengetahuanPrestasiController::class, 'index'])->name('index');
-        Route::get('/arsip/{article}', [PengetahuanPrestasiController::class, 'showArticle'])
-            ->whereNumber('article')
-            ->name('artikel');
         Route::get('/prestasi/{pengajuan}', [PengetahuanPrestasiController::class, 'showAchievement'])
             ->whereNumber('pengajuan')
             ->name('prestasi');
+        Route::get('/prestasi/{pengajuan}/foto', [PengetahuanPrestasiController::class, 'showPhoto'])
+            ->whereNumber('pengajuan')
+            ->name('foto');
     });
 
 require __DIR__.'/usulan.php';

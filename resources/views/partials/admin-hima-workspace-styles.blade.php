@@ -219,6 +219,7 @@
     .admin-hima .rv-card p { color: #53617a; font-size: 15px; line-height: 1.65; }
     .admin-hima .rv-document-group { margin-top: 16px; color: #46536c; }
     .admin-hima .rv-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 9px 0 14px; padding: 13px; border: 1px dashed #cfd7e6; border-radius: 10px; color: #46536c; background: #fbfcff; overflow-wrap: anywhere; }
+    .admin-hima .rv-photo { display: block; width: 100%; max-height: 320px; margin: 9px 0; border: 1px solid #e2e8f2; border-radius: 10px; background: #f6f8fc; object-fit: contain; }
     .admin-hima .rv-file:hover { border-color: #bdb7f0; background: #faf9ff; }
     .admin-hima .rv-file strong { color: var(--admin-purple); }
     .admin-hima .rv-section-heading { margin-bottom: 16px; }

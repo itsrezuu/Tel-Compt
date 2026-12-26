@@ -56,7 +56,7 @@
                 <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'keluaran-lomba']) }}">Unduh keluaran lomba</a>
             @endif
             @if ($pengajuan->dokumen_pengalaman_path)
-                <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'dokumen-pengalaman']) }}">Unduh dokumen pengalaman</a>
+                <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'dokumen-pengalaman']) }}">{{ $pengajuan->punya_foto ? 'Unduh foto pengalaman' : 'Unduh dokumen pengalaman' }}</a>
             @endif
         </div>
     </article>
