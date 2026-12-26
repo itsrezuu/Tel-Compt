@@ -14,7 +14,7 @@
 @endphp
 
 <x-admin.hero eyebrow="Verifikasi & arsip" title="Verifikasi prestasi & moderasi arsip"
-    subtitle="Periksa bukti prestasi, keluaran lomba dan kelayakan pengalaman untuk publikasi." />
+    subtitle="Periksa bukti prestasi dan kelayakan pengalaman untuk publikasi." />
 
 <nav class="vh-tabs" aria-label="Filter status">
     @foreach ($labels as $key => $label)

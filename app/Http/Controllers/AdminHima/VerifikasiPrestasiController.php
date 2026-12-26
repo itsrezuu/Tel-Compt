@@ -91,14 +91,12 @@ class VerifikasiPrestasiController extends Controller
 
         $data = $request->validate([
             'bukti_sesuai' => ['required', 'accepted'],
-            'keluaran_lomba_tersedia' => ['required', 'accepted'],
             'pengalaman_layak' => ['nullable', 'boolean'],
             'catatan_keputusan' => ['nullable', 'string', 'max:2000'],
             'publikasikan_prestasi' => ['sometimes', 'boolean'],
             'publikasikan_arsip' => ['sometimes', 'boolean'],
         ], [
             'bukti_sesuai.accepted' => 'Bukti harus dinyatakan sesuai sebelum prestasi disetujui.',
-            'keluaran_lomba_tersedia.accepted' => 'Keluaran lomba harus tersedia sebelum prestasi disetujui.',
         ]);
 
         $statusAwal = $pengajuan->status;
@@ -107,7 +105,6 @@ class VerifikasiPrestasiController extends Controller
         DB::transaction(function () use ($pengajuan, $data, $statusAwal, $arsipLayak, $bolehPublikasi, $request): void {
             $attributes = [
                 'bukti_sesuai' => true,
-                'keluaran_lomba_tersedia' => true,
                 'pengalaman_layak' => $arsipLayak,
                 'catatan_keputusan' => $data['catatan_keputusan'] ?? null,
                 'publikasikan_arsip' => $bolehPublikasi && $arsipLayak && $request->boolean('publikasikan_arsip'),

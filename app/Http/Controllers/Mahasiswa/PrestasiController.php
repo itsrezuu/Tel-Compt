@@ -43,7 +43,6 @@ class PrestasiController extends Controller
             'tanggal_pencapaian' => ['required', 'date'],
             'peserta_tim' => ['required', 'string', 'max:255'],
             'bukti_pendukung' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
-            'keluaran_lomba' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
             'judul_arsip' => ['required', 'string', 'max:255'],
             'pengalaman_proses' => ['required', 'string'],
             'dokumen_pengalaman' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
@@ -56,9 +55,6 @@ class PrestasiController extends Controller
             'bukti_pendukung.required' => 'Bukti pendukung wajib diunggah.',
             'bukti_pendukung.mimes' => 'Bukti pendukung harus berupa PDF, JPG, JPEG, atau PNG.',
             'bukti_pendukung.max' => 'Ukuran bukti pendukung maksimal 10 MB.',
-            'keluaran_lomba.required' => 'Keluaran lomba wajib diunggah.',
-            'keluaran_lomba.mimes' => 'Keluaran lomba harus berupa PDF, JPG, JPEG, atau PNG.',
-            'keluaran_lomba.max' => 'Ukuran keluaran lomba maksimal 10 MB.',
             'judul_arsip.required' => 'Judul arsip wajib diisi.',
             'pengalaman_proses.required' => 'Pengalaman dan proses wajib diisi.',
             'dokumen_pengalaman.mimes' => 'Dokumen pengalaman harus berupa PDF, JPG, JPEG, atau PNG.',
@@ -66,7 +62,7 @@ class PrestasiController extends Controller
             'persetujuan_publikasi.accepted' => 'Persetujuan publikasi wajib dicentang.',
         ]);
 
-        $fileFields = ['bukti_pendukung', 'keluaran_lomba', 'dokumen_pengalaman'];
+        $fileFields = ['bukti_pendukung', 'dokumen_pengalaman'];
         $storedPaths = [];
 
         try {
@@ -92,7 +88,6 @@ class PrestasiController extends Controller
                     'tanggal_pencapaian' => $validated['tanggal_pencapaian'],
                     'peserta_tim' => $validated['peserta_tim'],
                     'bukti_pendukung_path' => $storedPaths['bukti_pendukung'],
-                    'keluaran_lomba_path' => $storedPaths['keluaran_lomba'],
                     'judul_arsip' => $validated['judul_arsip'],
                     'pengalaman_proses' => $validated['pengalaman_proses'],
                     'dokumen_pengalaman_path' => $storedPaths['dokumen_pengalaman'] ?? null,

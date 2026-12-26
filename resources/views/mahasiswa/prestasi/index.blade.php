@@ -52,7 +52,9 @@
 
         <div class="prestasi-links" aria-label="Berkas pengajuan">
             <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'bukti-pendukung']) }}">Unduh bukti pendukung</a>
-            <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'keluaran-lomba']) }}">Unduh keluaran lomba</a>
+            @if ($pengajuan->keluaran_lomba_path)
+                <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'keluaran-lomba']) }}">Unduh keluaran lomba</a>
+            @endif
             @if ($pengajuan->dokumen_pengalaman_path)
                 <a class="prestasi-link" href="{{ route('mahasiswa.prestasi.berkas', ['pengajuan' => $pengajuan->getKey(), 'jenis' => 'dokumen-pengalaman']) }}">Unduh dokumen pengalaman</a>
             @endif
