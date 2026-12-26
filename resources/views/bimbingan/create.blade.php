@@ -38,7 +38,7 @@
                 <div class="bm-banner warn" role="status">
                     <div>
                         <strong>Tidak ada lomba baru yang tersedia</strong>
-                        <p>Setiap lomba yang sudah memiliki pengajuan hanya dapat diajukan ulang dari halaman detailnya jika ditolak.</p>
+                        <p>Lomba yang pengajuannya masih menunggu, disetujui, atau selesai tidak dapat diajukan lagi.</p>
                     </div>
                 </div>
             @endif
@@ -165,7 +165,7 @@
                 <button type="submit" class="bm-btn bm-btn-primary" @disabled(empty($lombaOptions))>Kirim permintaan bimbingan</button>
                 <a href="{{ route('bimbingan.index') }}" class="bm-btn bm-btn-ghost">Batal</a>
             </div>
-            <p class="bm-hint">Dosen punya waktu 1 hari untuk memutuskan. Jika tidak direspons, pengajuan ditolak otomatis dan kamu dapat mengajukan ulang pengajuan yang sama.</p>
+            <p class="bm-hint">Dosen punya waktu 1 hari untuk memutuskan. Jika tidak direspons, pengajuan ditolak otomatis dan kamu dapat mengajukan bimbingan lagi.</p>
         </section>
     </form>
 </div>

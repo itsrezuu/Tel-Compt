@@ -14,7 +14,6 @@ Route::get('/bimbingan/buat', [BimbinganController::class, 'create'])->name('bim
 Route::post('/bimbingan', [BimbinganController::class, 'store'])->name('bimbingan.store');
 Route::get('/bimbingan/cari-mahasiswa', [BimbinganController::class, 'cariMahasiswa'])->name('bimbingan.mahasiswa-search');
 Route::get('/bimbingan/{bimbingan}', [BimbinganController::class, 'show'])->whereNumber('bimbingan')->name('bimbingan.show');
-Route::patch('/bimbingan/{bimbingan}/ajukan-ulang', [BimbinganController::class, 'ajukanUlang'])->whereNumber('bimbingan')->name('bimbingan.ajukan-ulang');
 Route::get('/bimbingan/{bimbingan}/log-cetak', [BimbinganController::class, 'cetakLog'])->whereNumber('bimbingan')->name('bimbingan.cetak-log');
 
 // Mahasiswa: konsultasi ke pembimbing (hanya bimbingan yang disetujui)

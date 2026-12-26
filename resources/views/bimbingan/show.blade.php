@@ -52,31 +52,8 @@
             <p class="bm-hint">Bimbingan ini selesai otomatis setelah {{ Bimbingan::formatWaktu($item->tanggal_akhir_lomba) }}, saat lomba terkait berakhir.</p>
         @endif
 
-        @if ($item->status === Bimbingan::DITOLAK && ! $item->archived_at)
-            <div class="bm-sublist">
-                <h4>Ajukan ulang ke dosen lain</h4>
-                <p class="bm-text">Isi pengajuan dan lomba tetap sama. Pengajuan baru dibuat agar riwayat penolakan ini tetap tersimpan.</p>
-                @if ($dosenList->isNotEmpty())
-                    <form method="POST" action="{{ route('bimbingan.ajukan-ulang', $item) }}">
-                        @csrf
-                        @method('PATCH')
-                        <div class="bm-field">
-                            <label class="bm-label" for="dosen_id">Dosen tujuan *</label>
-                            <select id="dosen_id" name="dosen_id" class="bm-select" required>
-                                <option value="">Pilih dosen</option>
-                                @foreach ($dosenList as $dosen)
-                                    <option value="{{ $dosen->id }}" @selected(old('dosen_id') == $dosen->id)>{{ $dosen->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <button type="submit" class="bm-btn bm-btn-primary">Kirim pengajuan baru</button>
-                    </form>
-                @else
-                    <p class="bm-hint">Belum ada dosen lain yang tersedia untuk menerima pengajuan ini.</p>
-                @endif
-            </div>
-        @elseif ($item->archived_at)
-            <p class="bm-meta">Pengajuan ini disimpan sebagai riwayat arsip dan tidak dapat diajukan ulang.</p>
+        @if ($item->archived_at)
+            <p class="bm-meta">Pengajuan ini disimpan sebagai riwayat arsip.</p>
         @endif
     </section>
 

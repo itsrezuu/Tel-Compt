@@ -88,7 +88,7 @@ it('allows a student to apply to different competitions with the same lecturer a
 
     $this->post(route('bimbingan.store'), bimbinganLifecyclePayload($student, $lecturer, (int) $firstCompetition->getKey()))
         ->assertSessionHasErrors([
-            'lomba_id' => 'Kamu sudah memiliki pengajuan untuk lomba ini. Pengajuan yang ditolak dapat diajukan ulang dari halaman detailnya.',
+            'lomba_id' => 'Kamu sudah memiliki pengajuan untuk lomba ini.',
         ]);
 
     $this->assertDatabaseCount('bimbingan', 2);
@@ -130,34 +130,52 @@ it('rejects a bimbingan application when the published lomba registration deadli
     $this->assertDatabaseCount('bimbingan', 0);
 });
 
-it('resubmits the same rejected application to another lecturer', function (): void {
+it('reopens the application button after a rejection and archives the rejected application', function (): void {
     $student = bimbinganLifecycleUser('mahasiswa');
     $oldLecturer = bimbinganLifecycleUser('dosen');
     $newLecturer = bimbinganLifecycleUser('kaprodi');
     $competition = bimbinganLifecycleLomba('Kompetisi Ulang');
-    $application = bimbinganLifecycleCreate($student, $oldLecturer, Bimbingan::DITOLAK, (int) $competition->getKey());
+    $rejected = bimbinganLifecycleCreate($student, $oldLecturer, Bimbingan::DITOLAK, (int) $competition->getKey());
 
     $this->actingAs($student)
-        ->get(route('bimbingan.show', $application))
+        ->get(route('bimbingan.show', $rejected))
         ->assertOk()
-        ->assertSee('Ajukan ulang pengajuan yang sama');
+        ->assertDontSee('Ajukan ulang')
+        ->assertDontSee('Kirim pengajuan baru');
 
-    $this->patch(route('bimbingan.ajukan-ulang', $application), [
-        'dosen_id' => $newLecturer->getKey(),
-    ])->assertRedirect(route('bimbingan.show', $application))
-        ->assertSessionHas('success', 'Pengajuan yang sama berhasil diajukan ulang kepada dosen pilihanmu.');
+    $this->get(route('bimbingan.index'))
+        ->assertOk()
+        ->assertViewHas('adaLombaTersedia', true)
+        ->assertSee(route('bimbingan.create', ['dosen_id' => $newLecturer->getKey()]), false);
 
-    $updated = $application->fresh();
+    $this->post(route('bimbingan.store'), bimbinganLifecyclePayload($student, $newLecturer, (int) $competition->getKey()))
+        ->assertRedirect(route('bimbingan.index'))
+        ->assertSessionHasNoErrors();
 
-    expect((int) $updated->getKey())->toBe((int) $application->getKey());
-    expect((int) $updated->dosen_id)->toBe((int) $newLecturer->getKey());
-    expect($updated->status)->toBe(Bimbingan::MENUNGGU);
-    expect($updated->catatan_dosen)->toBeNull();
-    expect($updated->responded_at)->toBeNull();
-    expect($updated->batas_respons_at->isFuture())->toBeTrue();
-    $this->assertDatabaseCount('bimbingan', 1);
-    expect($newLecturer->notifications()->firstOrFail()->data['title'])->toBe('Permintaan bimbingan diajukan ulang');
+    $current = Bimbingan::query()->whereNull('archived_at')->sole();
+
+    expect($rejected->fresh()->archived_at)->not->toBeNull()
+        ->and($rejected->fresh()->status)->toBe(Bimbingan::DITOLAK)
+        ->and((int) $current->dosen_id)->toBe((int) $newLecturer->getKey())
+        ->and($current->status)->toBe(Bimbingan::MENUNGGU);
+    $this->assertDatabaseCount('bimbingan', 2);
+
+    $this->get(route('bimbingan.index'))
+        ->assertOk()
+        ->assertViewHas('adaLombaTersedia', false);
 });
+
+it('keeps the application button locked while an application is still current', function (string $status): void {
+    $student = bimbinganLifecycleUser('mahasiswa');
+    $lecturer = bimbinganLifecycleUser('dosen');
+    $competition = bimbinganLifecycleLomba('Kompetisi Berjalan');
+    bimbinganLifecycleCreate($student, $lecturer, $status, (int) $competition->getKey());
+
+    $this->actingAs($student)
+        ->get(route('bimbingan.index'))
+        ->assertOk()
+        ->assertViewHas('adaLombaTersedia', false);
+})->with([Bimbingan::MENUNGGU, Bimbingan::DISETUJUI, Bimbingan::SELESAI]);
 
 it('blocks a second request for a completed competition but accepts another competition', function (): void {
     $student = bimbinganLifecycleUser('mahasiswa');
@@ -200,7 +218,7 @@ it('retains archived applications and allows one current application for the sam
     $this->get(route('bimbingan.show', $archived))
         ->assertOk()
         ->assertSee('disimpan sebagai riwayat arsip')
-        ->assertDontSee('Ajukan ulang pengajuan yang sama');
+        ->assertDontSee('Ajukan ulang');
 
     $this->assertDatabaseCount('bimbingan', 2);
     expect($archived->fresh()->archived_at)->not->toBeNull();

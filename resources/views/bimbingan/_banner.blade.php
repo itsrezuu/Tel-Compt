@@ -40,9 +40,9 @@
                 @elseif ($untuk === 'dosen')
                     Keputusan telah tercatat. Mahasiswa menerima notifikasi dan dapat melihat arahan pada riwayat.
                 @elseif ($arsip)
-                    Pengajuan ini tersimpan sebagai arsip riwayat dan tidak dapat diajukan ulang.
+                    Pengajuan ini tersimpan sebagai arsip riwayat.
                 @else
-                    Kamu dapat mengajukan ulang pengajuan yang sama kepada dosen pilihanmu, atau mengajukan lomba lain.
+                    Kamu dapat mengajukan bimbingan lagi lewat tombol Ajukan Bimbingan di halaman Bimbingan.
                 @endif
             </p>
         </div>

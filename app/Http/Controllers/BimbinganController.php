@@ -33,9 +33,6 @@ class BimbinganController extends Controller
             ->latest()
             ->latest('bimbingan_id')
             ->get();
-        $adaPengajuanDitolak = $items->contains(
-            static fn (Bimbingan $item): bool => $item->status === Bimbingan::DITOLAK && $item->archived_at === null,
-        );
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
         ]);
@@ -59,7 +56,7 @@ class BimbinganController extends Controller
             ->withQueryString();
         $adaLombaTersedia = $this->lombaOptions($mahasiswaId) !== [];
 
-        return view('bimbingan.index', compact('items', 'adaLombaTersedia', 'adaPengajuanDitolak', 'lecturers', 'search'));
+        return view('bimbingan.index', compact('items', 'adaLombaTersedia', 'lecturers', 'search'));
     }
 
     public function show(Request $request, Bimbingan $bimbingan): View
@@ -79,18 +76,12 @@ class BimbinganController extends Controller
         $bisaKonsultasi = $item->archived_at === null
             && $item->status === Bimbingan::DISETUJUI
             && ! in_array($konsultasiTerakhir?->status, [Konsultasi::MENUNGGU, Konsultasi::DITOLAK], true);
-        $dosenList = $item->status === Bimbingan::DITOLAK && $item->archived_at === null
-            ? $this->queryDosenTersedia((int) $item->dosen_id)
-                ->orderBy('name')
-                ->get(['id', 'name'])
-            : collect();
 
         return view('bimbingan.show', compact(
             'item',
             'daftarKonsultasi',
             'bisaKonsultasi',
             'konsultasiPerluRevisi',
-            'dosenList',
         ));
     }
 
@@ -216,17 +207,23 @@ class BimbinganController extends Controller
                 ]);
             }
 
-            $sudahAdaPengajuan = Bimbingan::query()
+            $pengajuanSebelumnya = Bimbingan::query()
                 ->where('mahasiswa_id', $user->getKey())
                 ->where('lomba_id', $data['lomba_id'])
                 ->whereNull('archived_at')
                 ->lockForUpdate()
-                ->exists();
+                ->first();
 
-            if ($sudahAdaPengajuan) {
+            if ($pengajuanSebelumnya !== null && $pengajuanSebelumnya->status !== Bimbingan::DITOLAK) {
                 throw ValidationException::withMessages([
-                    'lomba_id' => 'Kamu sudah memiliki pengajuan untuk lomba ini. Pengajuan yang ditolak dapat diajukan ulang dari halaman detailnya.',
+                    'lomba_id' => 'Kamu sudah memiliki pengajuan untuk lomba ini.',
                 ]);
+            }
+
+            // Pengajuan yang ditolak diarsipkan agar riwayatnya tersimpan dan lomba yang sama bisa diajukan lagi.
+            if ($pengajuanSebelumnya !== null) {
+                $pengajuanSebelumnya->archived_at = now();
+                $pengajuanSebelumnya->save();
             }
 
             $baru = Bimbingan::create($data + [
@@ -449,77 +446,9 @@ class BimbinganController extends Controller
             ->with('success', 'Bimbingan ditandai selesai.');
     }
 
-    public function ajukanUlang(Request $request, Bimbingan $bimbingan): RedirectResponse
-    {
-        $this->pastikanRole($request, ['mahasiswa']);
-        abort_unless((int) $bimbingan->mahasiswa_id === (int) $request->user()->getKey(), 403);
-
-        $data = $request->validate([
-            'dosen_id' => $this->aturanDosenTujuan((int) $bimbingan->dosen_id),
-        ]);
-
-        $pengajuan = DB::transaction(function () use ($request, $bimbingan, $data): Bimbingan {
-            $user = User::query()
-                ->whereKey($request->user()->getKey())
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            $pengajuan = Bimbingan::query()
-                ->whereKey($bimbingan->getKey())
-                ->where('mahasiswa_id', $user->getKey())
-                ->whereNull('archived_at')
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            if ($pengajuan->status !== Bimbingan::DITOLAK) {
-                throw ValidationException::withMessages([
-                    'dosen_id' => 'Hanya pengajuan yang ditolak yang dapat diajukan ulang.',
-                ]);
-            }
-
-            $anggotaTimIds = $pengajuan->anggotaTim()
-                ->pluck('users.id')
-                ->map(static fn (mixed $id): int => (int) $id)
-                ->all();
-
-            $pengajuan->archived_at = now();
-            $pengajuan->save();
-
-            $pengajuanBaru = Bimbingan::create([
-                'mahasiswa_id' => $user->getKey(),
-                'dosen_id' => $data['dosen_id'],
-                'lomba_id' => $pengajuan->lomba_id,
-                'topik_judul' => $pengajuan->topik_judul,
-                'ringkasan_kebutuhan' => $pengajuan->ringkasan_kebutuhan,
-                'nama_tim' => $pengajuan->nama_tim,
-                'ketua_tim' => $pengajuan->ketua_tim,
-                'anggota_tim' => $pengajuan->anggota_tim,
-                'rencana_kegiatan' => $pengajuan->rencana_kegiatan,
-                'status' => Bimbingan::MENUNGGU,
-                'catatan_dosen' => null,
-                'ditolak_otomatis' => false,
-                'selesai_otomatis' => false,
-                'batas_respons_at' => now()->addHours(Bimbingan::BATAS_RESPONS_JAM),
-                'responded_at' => null,
-            ]);
-            $pengajuanBaru->anggotaTim()->sync($anggotaTimIds);
-
-            return $pengajuanBaru;
-        });
-
-        User::find($pengajuan->dosen_id)?->notify(new ActivityNotification(
-            'Permintaan bimbingan diajukan ulang',
-            "{$pengajuan->nama_tim} mengajukan ulang bimbingan untuk lomba {$pengajuan->lomba_judul}.",
-            'bimbingan_dibuat',
-            (int) $pengajuan->getKey(),
-            route('dosen.bimbingan.show', $pengajuan),
-        ));
-
-        return redirect()->route('bimbingan.show', $pengajuan)
-            ->with('success', 'Pengajuan baru berhasil dikirim kepada dosen lain. Riwayat penolakan sebelumnya tetap tersimpan.');
-    }
-
     /**
+     * Lomba yang masih bisa diajukan. Lomba dengan pengajuan ditolak tetap tersedia.
+     *
      * @return array<int, string> [lomba_id => judul_lomba]
      */
     private function lombaOptions(int $mahasiswaId): array
@@ -527,6 +456,7 @@ class BimbinganController extends Controller
         $usedLombaIds = Bimbingan::query()
             ->where('mahasiswa_id', $mahasiswaId)
             ->whereNull('archived_at')
+            ->where('status', '<>', Bimbingan::DITOLAK)
             ->whereNotNull('lomba_id')
             ->pluck('lomba_id')
             ->all();
@@ -545,34 +475,24 @@ class BimbinganController extends Controller
         abort_unless($request->user() && in_array($request->user()->role, $roles, true), 403);
     }
 
-    private function queryDosenTersedia(?int $dosenDikecualikan = null): Builder
+    private function queryDosenTersedia(): Builder
     {
-        $query = User::query()
+        return User::query()
             ->whereIn('role', ['dosen', 'kaprodi'])
             ->where('email', '<>', self::EMAIL_DOSEN_TIDAK_DITAMPILKAN);
-
-        if ($dosenDikecualikan !== null) {
-            $query->where('id', '<>', $dosenDikecualikan);
-        }
-
-        return $query;
     }
 
     /**
      * @return array{0: string, 1: string, 2: Exists}
      */
-    private function aturanDosenTujuan(?int $dosenDikecualikan = null): array
+    private function aturanDosenTujuan(): array
     {
         return [
             'required',
             'integer',
-            Rule::exists('users', 'id')->where(static function (QueryBuilder $query) use ($dosenDikecualikan): void {
+            Rule::exists('users', 'id')->where(static function (QueryBuilder $query): void {
                 $query->whereIn('role', ['dosen', 'kaprodi'])
                     ->where('email', '<>', self::EMAIL_DOSEN_TIDAK_DITAMPILKAN);
-
-                if ($dosenDikecualikan !== null) {
-                    $query->where('id', '<>', $dosenDikecualikan);
-                }
             }),
         ];
     }

@@ -92,9 +92,6 @@
             @unless ($adaLombaTersedia)
                 <p class="bm-directory-unavailable">
                     Saat ini belum ada lomba baru yang tersedia.
-                    @if ($adaPengajuanDitolak)
-                        Buka pengajuan yang ditolak di bagian Pengajuan Saya untuk mengirim ulang ke dosen lain.
-                    @endif
                 </p>
             @endunless
         </x-mahasiswa.page-hero>
@@ -212,7 +209,7 @@
         <div class="bm-applications-head">
             <div>
                 <h2 id="bm-applications-title">Pengajuan Saya</h2>
-                <p>Satu pengajuan aktif untuk setiap lomba. Jika ditolak, kamu dapat mengajukan lagi ke dosen lain dari halaman detail.</p>
+                <p>Satu pengajuan aktif untuk setiap lomba. Jika ditolak, kamu dapat mengajukan lagi lewat tombol Ajukan Bimbingan pada daftar dosen.</p>
             </div>
         </div>
 
@@ -253,15 +250,13 @@
             @endif
 
             @if ($item->archived_at)
-                <p class="bm-meta">Pengajuan lama ini disimpan sebagai riwayat dan tidak dapat diajukan ulang.</p>
+                <p class="bm-meta">Pengajuan lama ini disimpan sebagai riwayat.</p>
             @endif
 
             <div>
                 <a href="{{ route('bimbingan.show', $item) }}" class="bm-link">
                     @if ($item->status === Bimbingan::DISETUJUI)
                         Buka detail &amp; log →
-                    @elseif ($item->status === Bimbingan::DITOLAK && ! $item->archived_at)
-                        Ajukan ulang ke dosen lain →
                     @else
                         Lihat detail →
                     @endif
